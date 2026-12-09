@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hraz – privacy policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="demo/app/icons/toolbar32.png">
+<link rel="stylesheet" href="demo/app/styles.css">
+<style>
+  .site-foot { max-width: 760px; margin: 40px auto 0; padding: 20px 0 0; border-top: 2px solid var(--line); color: var(--muted); font-size: 14px; }
+  .site-foot a { color: var(--muted); }
+  body { padding: 40px 24px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 48px; margin-bottom: 8px; }
+  h2 { font-size: 26px; margin: 36px 0 10px; }
+  p, li { color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+  li { margin: 4px 0; }
+  b { color: var(--text); }
+  .lang { margin: 40px 0 0; padding-top: 24px; border-top: 2px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy</h1>
+  <p>Last updated: 8 December 2026. Applies to the Hraz browser extension (Chrome, Firefox and other browsers).</p>
+
+  <h2>The short version</h2>
+  <p><b>Hraz collects nothing.</b> No accounts, no analytics, no tracking, no ads. Everything the extension knows stays in your own browser and never leaves it.</p>
+
+  <h2>What is stored, and where</h2>
+  <ul>
+    <li>Your settings: lists of sites, their levels, limits, focus schedules, language, chosen woods and decorations.</li>
+    <li>Your statistics: minutes on listed sites per day (and per hour for hour-based limits), focus minutes, how often you turned back, the optional reason you picked at the gate, and your logs and medals.</li>
+  </ul>
+  <p>All of it is kept with the browser's local extension storage on your device. Hraz has no server and sends none of it anywhere. In Settings → Data you can download a backup or reset your progress at any time. Removing the extension deletes everything.</p>
+
+  <h2>Why it needs its permissions</h2>
+  <ul>
+    <li><b>Access to all sites, declarativeNetRequest:</b> to send a site you listed to the Hraz gate before it opens. Hraz does not read or change the content of any page.</li>
+    <li><b>tabs:</b> to know which listed site is open in the active tab, so limits can count minutes and a focus session can close a site that is already open.</li>
+    <li><b>storage:</b> to keep your settings and statistics locally.</li>
+    <li><b>alarms, idle:</b> to tick once a minute and not count time while you are away from the computer.</li>
+    <li><b>notifications:</b> to tell you when a focus session ends.</li>
+  </ul>
+
+  <h2>Links that leave the extension</h2>
+  <p>The only outside links are the optional support buttons (Buy Me a Coffee, Liberapay) and the hrot.org link next to “Made by”. They open in a new tab only when you click them. Crypto addresses are just copied to your clipboard.</p>
+  <p>The optional Share button draws a picture of your dam, wood, decoration or medal right in your browser. Nothing is sent anywhere unless you share, copy or download it yourself.</p>
+
+  <h2>Contact</h2>
+  <p>Questions: <a href="https://hrot.org/contact.html">hrot.org/contact.html</a>. Source code: <a href="https://github.com/qrust44/qrust44.github.io/tree/main/hraz">github.com/qrust44/qrust44.github.io/tree/main/hraz</a>.</p>
+
+  <div class="lang" lang="cs">
+    <h1>Soukromí</h1>
+    <p><b>Hraz nic nesbírá.</b> Žádné účty, analytika, sledování ani reklamy. Nastavení i statistiky (minuty na webech ze seznamu, soustředění, odolání, nepovinný důvod z brány, klády a medaile) jsou uložené jen v místním úložišti tvého prohlížeče a nikam se neposílají. Hraz nemá žádný server. V Nastavení → Data si kdykoli stáhneš zálohu nebo vynuluješ postup. Odebráním rozšíření se smaže všechno.</p>
+    <p>Oprávnění: přístup ke všem webům a declarativeNetRequest kvůli přesměrování webů ze seznamu na bránu (obsah stránek Hraz nečte ani nemění), tabs kvůli počítání minut na aktivní kartě a zavření webu při soustředění, storage kvůli místnímu ukládání, alarms a idle kvůli počítání po minutách jen když jsi u počítače, notifications kvůli oznámení konce soustředění.</p>
+    <p>Jediné odkazy ven jsou nepovinná tlačítka podpory (Buy Me a Coffee, Liberapay) a odkaz na hrot.org u „Vytvořili“, otevřou se jen když na ně klikneš.</p>
+    <p>Nepovinné tlačítko Sdílet nakreslí obrázek tvé hráze, dřeva, dekorace nebo medaile přímo v prohlížeči. Nikam nic neodchází, dokud ho nesdílíš, nezkopíruješ nebo nestáhneš.</p>
+  </div>
+</main>
+<footer class="site-foot">© 2026 Hraz · <a href="https://hrot.org/">hrot.org</a></footer>
+</body>
+</html>

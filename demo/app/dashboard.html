@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hraz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 100vh; }
+  aside { border-right: 2px solid var(--line); padding: 22px 0; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: #02050a; }
+  aside .brand { padding: 0 22px 26px; }
+  aside nav { display: flex; flex-direction: column; }
+  aside nav a { text-decoration: none; padding: 10px 22px; color: var(--muted); font-size: 17px; display: flex; gap: 12px; align-items: center; }
+  aside nav a::before { content: ""; width: 8px; height: 8px; background: transparent; }
+  aside nav a:hover { color: var(--text); }
+  aside nav a.on { color: var(--text); background: linear-gradient(90deg, #0a1d36, transparent); }
+  aside nav a.on::before { background: var(--blue2); }
+  aside .bottom { margin-top: auto; padding: 0 22px; }
+  .page-logs { flex: none; text-align: right; }
+  .page-logs .ph { font-size: 34px; margin-top: 4px; }
+  main { padding: 34px 48px 90px; max-width: 1060px; width: 100%; min-width: 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
+  .head h1 { font-size: 52px; margin-top: 6px; }
+  .head > div:first-child { flex: 1; min-width: 0; }
+  .head p { color: var(--muted); margin-top: 12px; max-width: 600px; }
+  .lock { color: var(--wood); padding: 10px 14px; margin: 2px 2px 24px; --bc: #4d3519; background: #120c05; }
+  .hero { position: relative; margin: 2px; }
+  .hero .cap { position: absolute; left: 20px; right: 20px; top: 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; pointer-events: none; text-shadow: 0 2px 0 #000; }
+  .hero .cap > div:first-child { flex: 1; min-width: 0; }
+  .hero .cap h2 { font-size: 40px; margin-top: 6px; }
+  .hero .cap .ph { font-size: 30px; }
+  .hero .prog { padding: 12px 0 0; }
+  @media (max-width: 480px) { .hero .cap { flex-direction: column; gap: 2px; left: 14px; right: 14px; top: 12px; } .hero .cap > div:first-child { flex: none; width: 100%; } .hero .cap > div:last-child { text-align: left !important; } .hero .cap h2 { font-size: 30px; } .hero .cap .ph { font-size: 22px; } }
+  .kpis { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 12px; margin-top: 18px; padding: 2px; }
+  @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { padding: 16px 18px; background: var(--panel); }
+  .kpi .ph { font-size: 34px; margin: 10px 0 6px; color: var(--ka); }
+  .kpi { --ka: var(--text); background: linear-gradient(var(--ka), var(--ka)) top / 100% 4px no-repeat, linear-gradient(color-mix(in srgb, var(--ka) 9%, var(--panel)), var(--panel)); }
+  .kpi .label { color: color-mix(in srgb, var(--ka) 70%, var(--muted)); }
+  .kpi .bar.v i { background: var(--ka); }
+  .k-dist { --ka: #f08a5d; --bc: #5a2a17; } .k-res { --ka: var(--ok); --bc: #1d4a2c; } .k-foc { --ka: var(--blue2); --bc: #1b4a78; } .k-str { --ka: var(--wood); --bc: #4d3519; }
+  .sec { margin-top: 36px; }
+  .sec > .label, .sec > .row > .label { margin-bottom: 12px; color: var(--text); font-weight: 600; font-size: 16px; }
+  .legend { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+  .urow { display: grid; grid-template-columns: 210px 1fr 100px; gap: 16px; align-items: center; padding: 12px 0; border-top: 2px solid var(--line); }
+  .group { padding: 20px; background: var(--panel); margin: 2px 2px 14px; }
+  .group .name { font: 600 22px var(--body); background: none; box-shadow: none; padding: 2px 6px; margin-left: -6px; width: 100%; }
+  .group .name:hover, .group .name:focus { box-shadow: 0 -2px 0 var(--line2), 0 2px 0 var(--line2), -2px 0 0 var(--line2), 2px 0 0 var(--line2); }
+  .domains { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; border-top: 2px solid var(--line); }
+  .sch-edit { display: grid; gap: 16px; }
+  .collect { padding: 16px 18px; background: var(--panel); margin: 2px 2px 12px; }
+  .collect .ph { font-size: 26px; }
+  .bar.big { height: 14px; margin-top: 10px; } .bar.big > i { background: repeating-linear-gradient(90deg, var(--c) 0 10px, transparent 10px 12px); }
+  .goals { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding: 2px; }
+  .goal { padding: 16px 18px; background: var(--panel); }
+  .goal .row { align-items: center; gap: 14px; }
+  .goal .ph { font-size: 26px; margin: 4px 0 2px; }
+  .goal .bar { height: 12px; margin-top: 12px; } .goal .bar > i { background: repeating-linear-gradient(90deg, var(--c) 0 8px, transparent 8px 10px); }
+  .stage .bar { height: 6px; margin-top: 8px; }
+  .achs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; padding: 2px; }
+  .ach { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; padding: 14px 16px; background: var(--panel); position: relative; }
+  .shr { position: absolute; top: 8px; right: 8px; margin: 0; padding: 3px 7px; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .shr:hover { color: var(--text); }
+  .hero-share { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .ach .medal { width: 44px; height: 44px; display: grid; place-items: center; }
+  .ach .medal svg { width: 44px; height: 44px; }
+  .ach .bar { margin-top: 8px; } .ach .bar > i { --c: var(--tc); }
+  .ach .tiers { display: flex; gap: 4px; margin-top: 6px; } .ach .tiers i { width: 10px; height: 4px; background: var(--line2); } 
+  .t0 { --tc: var(--muted); } .t1 { --tc: #d08a4e; } .t2 { --tc: #c9d6e3; } .t3 { --tc: #ffd166; } .t4 { --tc: #9ff3ff; }
+  .ach.t4 { --bc: #2a7d8c; }
+  .ach .tiers i.m1 { background: #d08a4e; } .ach .tiers i.m2 { background: #c9d6e3; } .ach .tiers i.m3 { background: #ffd166; } .ach .tiers i.m4 { background: #9ff3ff; }
+  .woodc .bar { margin-top: 10px; height: 6px; }
+  .woodc.next { --bc: var(--wood); }
+  .dslot + .dslot { margin-top: 22px; }
+  .dslot > .label { margin-bottom: 10px; }
+  .coins { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+  .coin { padding: 14px 16px; background: var(--panel); display: grid; gap: 8px; }
+  .coin code { font-size: 12px; line-height: 1.5; word-break: break-all; color: var(--text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; background: var(--bg); border: solid var(--bg); border-width: 6px 8px; }
+  .coin button.sm { padding: 4px 10px; font-size: 13px; }
+  .made { display: flex; flex-wrap: wrap; align-items: center; gap: 0 5px; margin-top: 16px; font-size: 12px; color: var(--muted); text-decoration: none; }
+  .made:hover { color: var(--text); }
+  .made img { image-rendering: pixelated; margin: -4px 0; }
+  .side-sup { display: block; margin: 0 0 14px; padding: 9px 10px; text-align: center; font-size: 14px; }
+  #why { padding: 18px 20px; }
+  .wrow { display: grid; grid-template-columns: minmax(150px, 220px) 1fr 70px; gap: 14px; align-items: center; padding: 7px 0; }
+  .wrow .bar > i { --c: var(--wc); }
+  .why-note { margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--line); }
+  .woodc { --bc: color-mix(in srgb, var(--rc) 35%, var(--line)); }
+  .woodc .rar { font-size: 12px; color: var(--rc); margin-top: 8px; }
+  .woodc .nm { margin-top: 2px !important; }
+  .woodc.locked .rar { opacity: .7; }
+  .woodc .use { margin: 10px 0 0; padding: 6px 8px; font-size: 13px; width: 100%; font-weight: 400; color: var(--muted); }
+  .woodc .use.on { background: color-mix(in srgb, var(--wood) 22%, var(--panel)); color: var(--wood); --bc: var(--wood); }
+  .stages { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; padding: 2px; }
+  .stage { background: var(--panel); overflow: hidden; }
+  .stage .mini { height: 96px; overflow: hidden; }
+  .stage .txt { padding: 8px 10px 10px; }
+  .stage.locked .mini { filter: grayscale(1) brightness(.45); }
+  .stage.locked .txt { color: var(--faint); }
+  .stage.cur { --bc: var(--wood); }
+  .woods { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 2px; }
+  .woodc { padding: 16px 14px; background: var(--panel); position: relative; }
+  .woodc .nm { font-size: 18px; font-weight: 600; margin-top: 10px; }
+  .woodc.locked { color: var(--faint); }
+  @media (max-width: 1100px) { .goals { grid-template-columns: 1fr; } }
+  .adv summary { cursor: pointer; padding: 12px 0; border-top: 2px solid var(--line); list-style: none; } .adv summary::before { content: '▸ '; } .adv[open] summary::before { content: '▾ '; }
+  .set { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; border-top: 2px solid var(--line); }
+  @media (max-width: 900px) { body { grid-template-columns: minmax(0, 1fr); } aside { position: static; height: auto; } main { padding: 24px; } .stages { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 560px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="ph" data-nowrap>HRAZ</span></div>
+  <nav id="nav"></nav>
+  <div class="bottom"><a class="btn side-sup" href="#podpora" data-i="d.supSide"></a><a class="made" href="https://hrot.org/" target="_blank" rel="noopener"><span data-i="d.madeBy"></span> <img src="icons/hrot-star.svg" width="17" height="23" alt=""> Hrot <span data-i="d.and"></span> Claude</a></div>
+</aside>
+<main>
+  <div class="lock pxbox hidden" id="lockNote" data-i="d.lock"></div>
+
+  <!-- PŘEHLED -->
+  <div data-page="prehled">
+    <div class="head"><div><div class="label" id="date"></div><h1 id="hello"></h1></div><div id="liveTag"></div></div>
+    <div id="heroWrap">
+      <div class="hero pxbox"><div class="cap"><div><div class="label" id="heroStage"></div><h2 id="heroName"></h2></div>
+        <div style="text-align:right"><div class="ph wood" id="heroLogs" data-nowrap data-low="#7a4a1c" style="display:inline-block"></div><div class="label" id="heroNext"></div></div></div>
+        <div id="hero"></div></div>
+      <div class="prog"><div class="bar w"><i id="heroBar"></i></div></div>
+      <div class="hero-share"><button class="sm" id="shareDam" data-i="sh.dam"></button></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="sec">
+      <div class="row spread"><div class="label" data-i="d.week"></div><span class="legend" id="legend"></span></div>
+      <div class="panel" id="week"></div>
+    </div>
+    <div class="sec">
+      <div class="label" data-i="d.byGroup"></div>
+      <div id="byGroup"></div>
+    </div>
+    <div class="sec" id="whySec">
+      <div class="row spread"><div class="label" data-i="d.why"></div><span class="seg sm" id="whyRange"><button data-r="7">7 d</button><button data-r="30">30 d</button><button data-r="365">365 d</button></span></div>
+      <div class="panel" id="why"></div>
+    </div>
+  </div>
+
+  <!-- WEBY -->
+  <div data-page="weby" class="hidden">
+    <div class="head"><div><h1 data-i="d.sitesTitle"></h1><p data-i="d.sitesLead"></p></div><button class="solid" id="addGroup" data-i="d.newList"></button></div>
+    <div id="groupList"></div>
+  </div>
+
+  <!-- PLÁNY -->
+  <div data-page="plany" class="hidden">
+    <div class="head"><div><h1 data-i="d.schTitle"></h1><p data-i="d.schLead"></p></div><button class="solid" id="addSch" data-i="d.newSch"></button></div>
+    <div id="schList"></div>
+    <div class="panel hidden" id="schEditor" style="margin-top:20px">
+      <h3 id="schEditTitle" style="margin-bottom:16px"></h3>
+      <div class="sch-edit">
+        <input type="text" id="sName" data-i-ph="d.schNamePh">
+        <div class="chips" id="sDays"></div>
+        <div class="row gap16"><label class="row small"><span data-i="d.from"></span> <input type="time" id="sStart" value="08:00"></label><label class="row small"><span data-i="d.to"></span> <input type="time" id="sEnd" value="16:00"></label></div>
+        <div><div class="label" style="margin-bottom:10px" data-i="d.whatClose"></div><div class="chips" id="sGroups"></div></div>
+        <label class="switch"><span><b data-i="p.deep"></b> <span class="muted small" data-i="d.deepSch"></span></span><input type="checkbox" id="sDeep"></label>
+        <div class="row"><button class="solid" id="sSave" data-i="d.save"></button><button id="sCancel" data-i="d.cancel"></button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAVBA -->
+  <div data-page="stavba" class="hidden">
+    <div class="head"><div><h1 data-i="d.damTitle"></h1><p data-i="d.damLead"></p></div><div class="page-logs"><div class="label" data-i="d.logs"></div><div class="ph wood" id="pageLogs" data-nowrap data-low="#7a4a1c">0</div></div></div>
+    <div class="goals" id="goals"></div>
+    <div class="sec"><div class="label" data-i="d.stages"></div><div class="stages" id="stages"></div>
+      <div class="row wrap-row small" style="margin-top:12px"><button id="shareDam2" data-i="sh.dam"></button><button id="damReset" data-i="d.damReset"></button><span class="faint" data-i="d.damResetNote"></span></div></div>
+    <div class="sec"><div class="row spread"><div class="label" data-i="d.woods"></div><span class="label" id="woodCount"></span></div><p class="small muted" style="margin:-4px 0 12px" data-i="d.woodsNote"></p><div class="woods" id="woods"></div></div>
+    <div class="sec"><div class="row spread"><div class="label" data-i="d.decos"></div><span class="label" id="decoCount"></span></div><p class="small muted" style="margin:-4px 0 12px" data-i="d.decosNote"></p><div id="decos"></div></div>
+    <div class="collect pxbox" style="margin-top:34px" id="collect"></div>
+    <div class="sec"><div class="row spread"><div class="label" data-i="d.ach"></div><span class="label" id="achCount"></span></div><p class="small muted" style="margin:-4px 0 12px;max-width:720px" id="achLead"></p><div class="achs" id="achs"></div></div>
+  </div>
+
+  <!-- NASTAVENÍ -->
+  <div data-page="nastaveni" class="hidden">
+    <div class="head"><div><h1 data-i="d.setTitle"></h1></div></div>
+    <div class="sec" style="margin-top:0"><div class="label" data-i="lang"></div><div id="langPick"></div></div>
+    <div class="sec"><div class="label" data-i="d.features"></div><div id="featureList"></div></div>
+    <div class="sec" id="setBreath"><div class="label" data-i="d.breath"></div>
+      <div class="set"><span data-i="d.bBase"></span><span class="row small"><input type="number" id="bBase" min="0" max="60"> s</span></div>
+      <div class="set"><span data-i="d.bStep"></span><span class="row small"><input type="number" id="bStep" min="0" max="30"> s</span></div>
+      <div class="set"><span data-i="d.bMax"></span><span class="row small"><input type="number" id="bMax" min="1" max="120"> s</span></div>
+    </div>
+    <div class="sec" id="setLimits"><div class="label" data-i="d.limSet"></div>
+      <div class="set"><span data-i="d.extMin"></span><span class="row small"><input type="number" id="setExt" min="0" max="60"> min</span></div>
+    </div>
+    <div class="sec" id="setFocus"><div class="label" data-i="d.focusSet"></div>
+      <label class="switch set"><span><b data-i="d.longFocus"></b><br><span class="small muted" data-i="d.longFocusD"></span></span><input type="checkbox" id="setLong"></label>
+      <details class="adv"><summary class="small muted" data-i="d.advanced"></summary>
+        <label class="switch set"><span><b data-i="d.anyFocus"></b><br><span class="small muted" data-i="d.anyFocusD"></span></span><input type="checkbox" id="setAny"></label>
+      </details>
+      <div class="set"><span data-i="d.goalSet"></span><span class="row small"><input type="number" id="setGoal" min="10" max="900"> min</span></div>
+      <div class="set"><span data-i="d.breakLen"></span><span class="row small"><input type="number" id="setBreak" min="1" max="60"> min</span></div>
+      <div class="set"><span data-i="d.breaksN"></span><span class="row small"><input type="number" id="setBreaks" min="0" max="20"></span></div>
+    </div>
+    <div class="sec"><div class="label" data-i="d.data"></div>
+      <div class="row wrap-row"><button id="exportBtn" data-i="d.export"></button><label class="btn"><span data-i="d.import"></span><input type="file" id="importFile" accept="application/json" hidden></label><button id="rerun" data-i="d.rerun"></button></div>
+      <details class="small" style="margin-top:14px"><summary class="faint" data-i="d.dangerZone"></summary>
+        <p class="muted" style="max-width:600px" data-i="d.progressResetLead"></p><button id="progressReset" class="danger" data-i="d.progressReset"></button></details>
+    </div>
+    <div class="sec" id="podporaSec"><div class="label" data-i="d.support"></div>
+      <p class="muted" style="max-width:600px;margin-bottom:14px" data-i="d.supportLead"></p>
+      <div id="donate"></div>
+    </div>
+  </div>
+</main>
+<script src="../shim.js"></script>
+  <script src="i18n.js"></script>
+<script src="shared.js"></script>
+<script src="pixel.js"></script>
+<script src="share.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

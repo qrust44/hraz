@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hraz – build a dam against distraction</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hraz is a free browser extension that slows you down before distracting sites, sets limits, blocks and runs focus sessions. Every minute of focus adds a log to your pixel dam.">
+<meta property="og:title" content="Hraz – build a dam against distraction">
+<meta property="og:description" content="A free, private site blocker for Chrome and Firefox. Every minute of focus adds a log to your dam.">
+<meta property="og:image" content="https://hraz.hrot.org/store/en/marquee-1400x560.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Hraz: a pixel log dam against distraction">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hrot">
+<meta property="og:url" content="https://hraz.hrot.org/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="demo/app/icons/toolbar32.png">
+<link rel="stylesheet" href="demo/app/styles.css">
+<style>
+  body { margin: 0; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  header.top .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-size: 22px; font-weight: 600; letter-spacing: 2px; }
+  header.top .brand img { image-rendering: pixelated; }
+  .hero { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: center; padding: 24px 0 40px; }
+  .hero h1 { font-size: 64px; line-height: 1.05; margin: 0 0 18px; }
+  .hero .lead { font-size: 20px; color: var(--muted); line-height: 1.55; margin: 0 0 28px; }
+  .hero .dam { height: 420px; position: relative; box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line); overflow: hidden; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta a { text-decoration: none; }
+  .cta .soon { opacity: .55; pointer-events: none; }
+  .note { margin-top: 14px; font-size: 14px; color: var(--faint, #6f86a3); }
+  section { padding: 56px 0; border-top: 2px solid var(--line); }
+  section h2 { font-size: 40px; margin: 0 0 10px; }
+  section .sub { color: var(--muted); font-size: 18px; max-width: 760px; line-height: 1.55; margin: 0 0 30px; }
+  .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .feat .pxbox { padding: 18px; }
+  .feat h3 { margin: 0 0 8px; font-size: 20px; }
+  .feat p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 15px; }
+  .shots { display: grid; gap: 40px; }
+  .shot { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: center; }
+  .shot:nth-child(even) { grid-template-columns: 1.6fr 1fr; }
+  .shot:nth-child(even) .txt { order: 2; }
+  .shot img { width: 100%; height: auto; display: block; box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line); }
+  .shot h3 { font-size: 28px; margin: 0 0 10px; }
+  .shot p { color: var(--muted); line-height: 1.6; margin: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .two .pxbox { padding: 24px; }
+  .two h3 { font-size: 26px; margin: 0 0 10px; }
+  .two p { color: var(--muted); line-height: 1.6; margin: 0 0 16px; }
+  footer { border-top: 2px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+  .langsw button { padding: 6px 12px; }
+  @media (max-width: 860px) {
+    .hero, .shot, .shot:nth-child(even), .two { grid-template-columns: 1fr; }
+    .shot:nth-child(even) .txt { order: 0; }
+    .feat { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 46px; }
+    .hero .dam { height: 300px; }
+  }
+  @media (max-width: 520px) { .feat { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="demo/app/icons/toolbar32.png" width="32" height="32" alt="">HRAZ</a>
+    <span class="seg sm langsw"><button data-l="en">EN</button><button data-l="cs">CS</button></span>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="cta" id="cta"></div>
+      <div class="note" data-t="free"></div>
+    </div>
+    <div class="dam" id="dam"></div>
+  </div>
+
+  <section>
+    <h2 data-t="levelsT"></h2>
+    <p class="sub" data-t="levelsS"></p>
+    <div class="feat" id="feat"></div>
+  </section>
+
+  <section>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="pxbox"><h3 data-t="privT"></h3><p data-t="privS"></p><a class="btn" href="privacy.html" data-t="privL"></a></div>
+      <div class="pxbox"><h3 data-t="supT"></h3><p data-t="supS"></p><a class="btn" href="https://buymeacoffee.com/hrot" target="_blank" rel="noopener">Buy Me a Coffee</a> <a class="btn" href="https://liberapay.com/qRust44/" target="_blank" rel="noopener">Liberapay</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Hraz · <a href="https://hrot.org/">hrot.org</a></span>
+    <span><a href="privacy.html" data-t="privacy"></a> · <a href="https://hrot.org/contact.html" data-t="contact"></a> · <a href="demo/" data-t="demo"></a></span>
+  </footer>
+</div>
+
+<script src="demo/app/i18n.js"></script>
+<script src="demo/app/shared.js"></script>
+<script src="demo/app/pixel.js"></script>
+<script>
+// Odkazy do obchodů – vyplnit, až budou rozšíření schválená. Prázdné = „brzy“.
+const STORE = {
+  chrome: '',
+  firefox: '',
+};
+const TX = {
+  en: {
+    h1: 'Build a dam against distraction.',
+    lead: 'Hraz stops you before distracting sites open. It asks, makes you breathe, keeps your limits or closes the site. Every minute of focus adds a log to your pixel dam.',
+    chrome: 'Add to Chrome', firefox: 'Add to Firefox', soon: 'soon', demo: 'Try the demo',
+    free: 'Free. No account, no subscription, no tracking.',
+    levelsT: 'Four levels, your choice', levelsS: 'Put sites into lists and pick how strict Hraz is with each one. During a focus session the lists you pick close completely, whatever their level.',
+    f: [['Nudge', 'A gentle question before the site opens: do you really want to go there?'],
+        ['Breathe', 'A calm breathing wave first. A little longer with every visit of the day.'],
+        ['Limit', 'A time budget per day, week, month, year, or a custom window like the last 3 hours.'],
+        ['Block', 'The site is simply closed. No way around it.']],
+    s: [['1-breathe', 'Take a breath first', 'Before a distracting site opens, a slow wave runs across the screen. Often that is all it takes to change your mind.'],
+        ['3-decide', 'Decide on purpose', 'Say why you are going and pick how many minutes you want. The overview later shows what really pulls you in.'],
+        ['2-dam', 'Watch your dam grow', 'Every minute of focus is a log. You also earn for closing a site instead of opening it, for quiet time away from your lists and for keeping a block or limit all day. The stricter the rule, the bigger the reward. The dam grows through seven stages, from a single log to a full waterworks.'],
+        ['4-collection', 'Collect woods and decorations', 'Unlock rare woods like lava or diamond (the rarest stay unknown until you get there), and decorate your dam with flags, lights, animals and northern lights. Want to show a friend? Share a picture of it in one click.'],
+        ['5-focus', 'Focus in one click', 'Pick how long, press start, and distracting sites stay closed until you are done. Deep focus has no breaks and earns double logs.'],
+        ['6-mini-game', 'Earn a few more minutes', 'Hit your limit? Play a 30-second mini game, then pick how many extra minutes you want. Each one gets harder during the day.']],
+    privT: 'Private by design', privS: 'Hraz has no server and collects no data. Your lists, settings and statistics stay in your browser.', privL: 'Privacy policy',
+    supT: 'Free, forever', supS: 'No premium tier, no locked features. If Hraz helps you, you can support it.',
+    privacy: 'Privacy', contact: 'Contact',
+  },
+  cs: {
+    h1: 'Postav si hráz proti rozptýlení.',
+    lead: 'Hraz tě zastaví dřív, než se otevře rozptylující web. Zeptá se, nechá tě nadechnout, pohlídá limit nebo web zavře. Každá minuta soustředění přidá kládu do tvé pixelové hráze.',
+    chrome: 'Přidat do Chrome', firefox: 'Přidat do Firefoxu', soon: 'brzy', demo: 'Vyzkoušet demo',
+    free: 'Zdarma. Bez účtu, bez předplatného, bez sledování.',
+    levelsT: 'Čtyři stupně, vybíráš ty', levelsS: 'Rozděl weby do seznamů a každému nastav, jak přísný má Hraz být. Během soustředění se vybrané seznamy zavřou úplně, bez ohledu na stupeň.',
+    f: [['Připomenutí', 'Jemná otázka před otevřením: opravdu tam chceš jít?'],
+        ['Nádech', 'Nejdřív klidná dechová vlna. S každou další návštěvou o něco delší.'],
+        ['Limit', 'Časový rozpočet na den, týden, měsíc, rok nebo vlastní okno, třeba poslední 3 hodiny.'],
+        ['Blok', 'Web je prostě zavřený. Žádná zadní vrátka.']],
+    s: [['1-breathe', 'Nejdřív se nadechni', 'Než se rozptylující web otevře, přejede přes obrazovku pomalá vlna. Často to stačí, aby sis to rozmyslel(a).'],
+        ['3-decide', 'Rozhoduj se vědomě', 'Řekni, proč tam jdeš, a vyber, kolik minut chceš. Přehled ti pak ukáže, co tě doopravdy táhne.'],
+        ['2-dam', 'Sleduj, jak hráz roste', 'Každá minuta soustředění je kláda. Další vyděláš, když web zavřeš místo otevření, za klidný čas mimo tvoje seznamy a za blok nebo limit udržený celý den. Čím přísnější pravidlo, tím větší odměna. Hráz roste sedmi stupni, od jediné klády po vodní dílo.'],
+        ['4-collection', 'Sbírej dřeva a dekorace', 'Odemkni vzácná dřeva jako láva nebo diamant (ta nejvzácnější zůstanou neznámá, dokud k nim nedojdeš) a ozdob hráz vlajkami, světly, zvířaty a polární září. Chceš ji ukázat kamarádům? Obrázek nasdílíš jedním klikem.'],
+        ['5-focus', 'Soustředění na jedno kliknutí', 'Vyber, jak dlouho, zmáčkni start a rozptylující weby zůstanou zavřené. Hluboké soustředění nemá pauzy a dává dvojnásob klád.'],
+        ['6-mini-game', 'Získej pár minut navíc', 'Došel limit? Zahraj si 30sekundovou mini hru a pak si vyber, kolik minut navíc chceš. Každá další je během dne těžší.']],
+    privT: 'Soukromí především', privS: 'Hraz nemá žádný server a nesbírá žádná data. Seznamy, nastavení i statistiky zůstávají v tvém prohlížeči.', privL: 'Zásady ochrany soukromí',
+    supT: 'Navždy zdarma', supS: 'Žádná prémiová verze, žádné zamčené funkce. Jestli ti Hraz pomáhá, můžeš ho podpořit.',
+    privacy: 'Soukromí', contact: 'Kontakt',
+  },
+};
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function render(L) {
+  const T = TX[L];
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-t]').forEach((e) => { if (e.matches(PX_SEL)) pxSet(e, T[e.dataset.t]); else e.textContent = T[e.dataset.t]; });
+  document.querySelectorAll('[data-l]').forEach((b) => b.classList.toggle('on', b.dataset.l === L));
+  const btn = (id, cls) => STORE[id]
+    ? `<a class="btn ${cls}" href="${STORE[id]}" target="_blank" rel="noopener">${T[id]}</a>`
+    : `<span class="btn ${cls} soon">${T[id]} · ${T.soon}</span>`;
+  document.getElementById('cta').innerHTML = btn('chrome', 'solid') + btn('firefox', '') + `<a class="btn" href="demo/">${T.demo}</a>`;
+  document.getElementById('feat').innerHTML = T.f.map(([h, p], i) => `<div class="pxbox"><h3>${h}</h3><p>${p}</p></div>`).join('');
+  document.getElementById('shots').innerHTML = T.s.map(([img, h, p]) => `<div class="shot"><div class="txt"><h3>${h}</h3><p>${esc(p)}</p></div><img src="store/${L}/${img}.png" width="1280" height="800" alt="${esc(h)}"></div>`).join('');
+}
+let L = localStorage.getItem('hraz-site-lang') || ((navigator.language || '').startsWith('cs') ? 'cs' : 'en');
+document.querySelectorAll('[data-l]').forEach((b) => b.onclick = () => { L = b.dataset.l; localStorage.setItem('hraz-site-lang', L); render(L); });
+render(L);
+DAM_CFG = { settings: {} };
+const damEl = document.getElementById('dam');
+mountDam(damEl, 26000, { p: 2, h: damEl.clientHeight || 420, cx: 0.5 });
+</script>
+</body>
+</html>

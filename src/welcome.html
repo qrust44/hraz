@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hraz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { min-height: 100vh; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 150px; }
+  h1 { font-size: 58px; margin: 0 0 18px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 580px; margin-bottom: 34px; }
+  .opts { display: grid; gap: 12px; padding: 2px; }
+  .opt { display: grid; grid-template-columns: 34px 1fr 22px; background: linear-gradient(var(--ic), var(--ic)) left / 4px 100% no-repeat, var(--panel) !important; gap: 16px; align-items: center; padding: 16px 18px; cursor: pointer; }
+  .opt:hover { --bc: var(--muted); }
+  .opt b { font-weight: 600; font-size: 17px; display: block; margin-bottom: 2px; }
+  .opt .box { width: 22px; height: 22px; background: var(--bg); box-shadow: 0 -2px 0 var(--line2), 0 2px 0 var(--line2), -2px 0 0 var(--line2), 2px 0 0 var(--line2); display: grid; place-items: center; }
+  .opt .ic { display: grid; place-items: center; color: var(--ic); } .opt .ic .meter { margin: 0; height: 16px; } .opt .ic .meter i { width: 6px; }
+  .opt .meter i:nth-child(1) { height: 5px; } .opt .meter i:nth-child(2) { height: 8px; } .opt .meter i:nth-child(3) { height: 12px; } .opt .meter i:nth-child(4) { height: 16px; }
+  .opt.i0 { margin-top: 18px; --ic: var(--blue2); }
+  .opt b { color: var(--text); } .opt.on b { color: var(--ic); }
+  .opt.on { --bc: var(--ic); background: linear-gradient(var(--ic), var(--ic)) left / 4px 100% no-repeat, color-mix(in srgb, var(--ic) 10%, var(--panel)) !important; }
+  .opt.on .box { background: var(--ic); box-shadow: none; }
+  .opt.on .box::after { content: ""; width: 8px; height: 8px; background: #04101e; }
+  .cat { margin-bottom: 26px; }
+  .cat > .label { margin-bottom: 10px; color: var(--text); font-weight: 600; }
+  .grp { padding: 18px 20px; margin: 2px 2px 14px; background: var(--panel); }
+  .lvl-desc { margin-top: 12px; min-height: 1.4em; }
+  .foot { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, var(--bg) 40%); padding: 40px 32px 24px; }
+  .foot .in { max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .err { color: var(--danger); font-size: 15px; }
+  .hero-dam { margin: 6px -24px 26px; }
+  @media (max-width: 560px) { h1 { font-size: 40px; } }
+</style>
+</head>
+<body>
+  <div class="top"><div class="brand"><span class="ph" data-nowrap>HRAZ</span></div><div id="langs"></div></div>
+  <main id="step"></main>
+  <div class="foot"><div class="in">
+    <button class="text" id="back"></button>
+    <div class="row gap16"><span class="err hidden" id="err"></span><button class="solid" id="next"></button></div>
+  </div></div>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script src="pixel.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

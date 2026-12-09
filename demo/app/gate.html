@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hraz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { min-height: 100vh; overflow: hidden; }
+  .top { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; z-index: 5; }
+  .site { font-size: 15px; color: var(--muted); padding: 6px 10px; background: var(--panel); }
+  .site b { color: var(--text); font-weight: 600; }
+  main { position: relative; z-index: 3; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 90px 28px 70px; max-width: 760px; margin: 0 auto; }
+  .kicker { margin-bottom: 16px; font-size: 16px; }
+  h1 { font-size: clamp(56px, 9vw, 100px); }
+  .lead { color: var(--muted); font-size: 19px; margin-top: 18px; max-width: 540px; }
+  .actions { margin-top: 38px; display: grid; gap: 10px; max-width: 540px; }
+  .continue { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .continue .mins { display: grid; gap: 4px; width: 240px; }
+  .continue .mins .ph { font-size: 28px; }
+  .continue button.go { flex: 1; }
+  .reward { font-size: 14px; opacity: .75; font-weight: 400; }
+  .meta { display: flex; gap: 34px; margin-top: 30px; }
+  .meta .ph { font-size: 34px; margin-bottom: 6px; }
+  .intents { margin-top: 26px; }
+  .bigtime { font-size: clamp(72px, 12vw, 132px); margin-top: 26px; }
+  .quote { position: fixed; bottom: 22px; left: 28px; right: 28px; z-index: 4; color: var(--muted); font-size: 16px; text-shadow: 0 2px 0 #000; }
+
+  /* pixelová hladina pro dýchání */
+  .water { position: fixed; left: 0; right: 0; bottom: 0; height: 100vh; z-index: 1; pointer-events: none; transform: translateY(78%); transition: transform 3s steps(30); }
+  .water.in { transform: translateY(30%); }
+  .water.rest { transform: translateY(93%); transition-duration: 1.2s; transition-timing-function: steps(12); }
+  .water canvas { display: block; image-rendering: pixelated; }
+  .breath-w { font-size: clamp(64px, 11vw, 120px); margin-top: 18px; }
+  .phase { font-size: 40px; margin-top: 8px; }
+  /* minihry */
+  .game { margin-top: 26px; max-width: 580px; }
+  .gtimer { max-width: 580px; margin-top: 18px; }
+  .pick { margin-top: 18px; display: grid; gap: 14px; justify-items: start; }
+  .pick .bigtime { font-size: 72px; }
+  .game .gq { font-size: 44px; margin: 8px 0 18px; }
+  .game .gform input { font-size: 20px; max-width: 240px; }
+  .gdots { position: relative; background: var(--panel); }
+  .gdots svg { position: absolute; inset: 0; }
+  .gdot { position: absolute; width: 34px; height: 34px; padding: 0; margin: 0; font-size: 15px; }
+  .gdot.on { background: var(--blue); color: #fff; --bc: #0d3d78; }
+  .godd { display: grid; grid-template-columns: repeat(7, 46px); gap: 6px; padding: 2px; }
+  .godd button { width: 46px; height: 42px; padding: 0; margin: 0; font-size: 20px; }
+  .gsort, .gcol { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px; margin-top: 8px; }
+  .gsort button { min-width: 72px; font-size: 18px; }
+  .gsort button.on { background: var(--bone); color: #04101e; }
+  .shake { animation: shake .3s steps(4); --bc: var(--danger) !important; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+</style>
+</head>
+<body>
+  <div class="top"><div class="brand"><span class="ph" data-nowrap>HRAZ</span></div><span class="site pxbox" id="site"></span></div>
+  <div class="water" id="water"><canvas id="waterC"></canvas></div>
+  <main id="app"></main>
+  <script src="../shim.js"></script>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script src="pixel.js"></script>
+  <script src="games.js"></script>
+  <script src="gate.js"></script>
+</body>
+</html>

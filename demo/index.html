@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hraz – web demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try Hraz, a free browser extension that builds a dam against distracting sites.">
+<meta property="og:title" content="Hraz – try the demo">
+<meta property="og:description" content="Try Hraz right in your browser, no install: a free extension that builds a dam against distracting sites.">
+<meta property="og:image" content="https://hraz.hrot.org/store/en/marquee-1400x560.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Hraz: a pixel log dam against distraction">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hrot">
+<meta property="og:url" content="https://hraz.hrot.org/demo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app/icons/toolbar32.png">
+<link rel="stylesheet" href="app/styles.css">
+<style>
+  body { padding: 18px 24px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; max-width: 1280px; margin: 0 auto 14px; }
+  .intro { max-width: 1280px; margin: 0 auto 16px; color: var(--muted); }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 8px; padding: 0; list-style: none; counter-reset: st; color: var(--text); }
+  .steps li { counter-increment: st; display: flex; gap: 10px; align-items: baseline; flex: 1 1 240px; }
+  .steps .ico { vertical-align: -4px; image-rendering: pixelated; }
+  .steps li::before { content: counter(st); flex: none; width: 24px; height: 24px; line-height: 24px; text-align: center; background: var(--bone); color: #04101e; font-weight: 600; font-size: 14px; }
+  .browser { max-width: 1280px; margin: 0 auto; background: #0a121e; position: relative; }
+  .toolbar { display: flex; gap: 8px; align-items: center; padding: 10px; border-bottom: 2px solid var(--line); flex-wrap: wrap; }
+  .toolbar form { flex: 1; display: flex; min-width: 220px; }
+  .toolbar input { flex: 1; }
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  .quick .chip { font-size: 13px; }
+  .ext { position: relative; padding: 6px 8px; }
+  .ext img { display: block; image-rendering: pixelated; }
+  .ext .badge { position: absolute; right: -6px; bottom: -6px; background: var(--blue); color: #fff; font-size: 11px; line-height: 1; padding: 3px 4px; min-width: 16px; text-align: center; }
+  #frame { display: block; width: 100%; height: 74vh; min-height: 560px; border: 0; background: var(--bg); }
+  .pop { position: absolute; right: 10px; top: 58px; z-index: 10; width: 384px; height: 700px; background: var(--bg); }
+  .pop iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .toast { position: fixed; right: 20px; bottom: 20px; background: var(--panel); padding: 14px 18px; max-width: 340px; z-index: 50; }
+  .toast b { display: block; margin-bottom: 4px; }
+  .site-foot { max-width: 1280px; margin: 28px auto 0; padding-top: 20px; border-top: 2px solid var(--line); color: var(--muted); font-size: 14px; }
+  .site-foot a { color: var(--muted); }
+  .play { max-width: 1280px; margin: 28px auto 0; padding: 22px; }
+  .play .ph { font-size: 34px; margin: 0 0 6px; }
+  .play-g { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: start; margin-top: 16px; }
+  .play-dam { height: 380px; position: relative; overflow: hidden; box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line); }
+  .play-c .label { margin: 0 0 8px; }
+  .play-c .grp { margin-bottom: 18px; }
+  .play-c input[type=range] { width: 100%; accent-color: var(--bone); margin: 10px 0 4px; }
+  .play-c .seg { flex-wrap: wrap; }
+  .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pick { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; margin: 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .pick img { image-rendering: pixelated; }
+  .pick.on { color: var(--text); --bc: var(--bone); background: #14202f; }
+  .pick:not(.on) img { opacity: .45; }
+  @media (max-width: 860px) { .play-g { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="ph" data-nowrap>HRAZ</span><span class="muted" id="t-demo"></span></div>
+    <div class="row wrap-row">
+      <a class="btn" id="dlChrome" href="#"></a>
+      <a class="btn" id="dlFirefox" href="#"></a>
+      <button class="text" id="reset"></button>
+    </div>
+  </header>
+  <div class="intro" id="t-intro"></div>
+  <div class="browser pxbox">
+    <div class="toolbar">
+      <button class="sm" id="home" title="New tab">⌂</button>
+      <form id="go"><input type="text" id="url" spellcheck="false" autocomplete="off"></form>
+      <button class="ext" id="extBtn" title="Hraz"><img src="app/icons/toolbar32.png" width="32" height="32" alt="Hraz"><span class="badge hidden" id="badge"></span></button>
+    </div>
+    <div class="quick" id="quick"></div>
+    <div class="pop pxbox hidden" id="pop"><iframe id="popFrame" title="Hraz popup" allow="clipboard-write"></iframe></div>
+    <iframe id="frame" title="Demo browser" allow="web-share; clipboard-write"></iframe>
+  </div>
+  <section class="play pxbox" id="play">
+    <h2 class="ph" id="playTitle"></h2>
+    <p class="muted" id="playLead"></p>
+    <div class="play-g">
+      <div class="play-dam" id="playDam"></div>
+      <div class="play-c">
+        <div class="grp">
+          <div class="label" id="playSizeL"></div>
+          <div id="playStage"></div>
+          <input type="range" id="playRange" min="0" max="5000" step="10" aria-labelledby="playSizeL">
+          <span class="seg sm" id="playSteps"></span>
+        </div>
+        <div class="grp"><div class="label" id="playWoodsL"></div><div class="picks" id="playWoods"></div></div>
+        <div class="grp"><div class="label" id="playDecosL"></div><div class="picks" id="playDecos"></div></div>
+        <p class="small faint" id="playMore"></p>
+      </div>
+    </div>
+  </section>
+  <footer class="site-foot">© 2026 Hraz · <a href="https://hrot.org/">hrot.org</a></footer>
+  <div class="toast pxbox hidden" id="toast"></div>
+
+  <script src="version.js"></script>
+  <script src="shim.js"></script>
+  <script src="shell.js"></script>
+  <script src="app/i18n.js"></script>
+  <script src="app/shared.js"></script>
+  <script src="app/pixel.js"></script>
+  <script src="app/background.js"></script>
+  <script src="play.js"></script>
+  <script>startDemo().then(startPlay);</script>
+</body>
+</html>

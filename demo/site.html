@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo</title>
+<link rel="stylesheet" href="app/styles.css">
+<style>
+  body { padding: 40px; min-height: 100vh; background: #0b0d12; }
+  .ph { font-size: 44px; margin: 8px 0 14px; }
+  .feed { display: grid; gap: 14px; margin-top: 30px; max-width: 560px; }
+  .post { height: 120px; background: repeating-linear-gradient(90deg, #161b24 0 10px, #131821 10px 20px); }
+  .post:nth-child(2n) { height: 200px; }
+  .new { color: var(--muted); max-width: 520px; }
+</style>
+</head>
+<body>
+  <div id="c"></div>
+  <script>
+    const host = decodeURIComponent(location.hash.slice(1));
+    const cs = (navigator.language || '').startsWith('cs') || localStorage.getItem('hraz-demo:config')?.includes('"lang":"cs"');
+    document.getElementById('c').innerHTML = host
+      ? `<div class="label">${cs ? 'Ukázková stránka (skutečné weby se v ukázce otevřít nedají)' : 'Placeholder page (real sites cannot open inside the demo)'}</div>
+         <div class="ph" data-nowrap>${host.replace(/[<>&"]/g, '')}</div>
+         <p class="new">${cs ? 'Teď na tomhle webu „jsi“. Čas se počítá do statistik a po vypršení tě Hraz vrátí na bránu.' : 'You are “on” this site now. The time counts in your stats, and when your time runs out Hraz sends you back to the gate.'}</p>
+         <div class="feed">${'<div class="post"></div>'.repeat(6)}</div>`
+      : `<div class="ph" data-nowrap>${cs ? 'Nová karta' : 'New tab'}</div><p class="new">${cs ? 'Napiš adresu nahoře, třeba instagram.com.' : 'Type an address above, for example instagram.com.'}</p>`;
+  </script>
+  <script src="app/i18n.js"></script><script src="app/pixel.js"></script>
+</body>
+</html>
