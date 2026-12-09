@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+const HRAZ = require('path').resolve(__dirname, '..'); // kořen repozitáře Hraz
+const OUT = require('path').join(__dirname, 'out'); for (const d of ['sweep', 'shots5', 'shots6', 'shareshots']) require('fs').mkdirSync(OUT + '/' + d, { recursive: true });
+(async()=>{const ext=HRAZ + '/dist/chrome';
+const ctx=await chromium.launchPersistentContext('',{channel:'chromium',headless:true,args:[`--disable-extensions-except=${ext}`,`--load-extension=${ext}`],viewport:{width:1200,height:900}});
+let [sw]=ctx.serviceWorkers(); if(!sw) sw=await ctx.waitForEvent('serviceworker');
+const id=sw.url().split('/')[2];await new Promise(r=>setTimeout(r,1500));
+await sw.evaluate(async()=>{const st=await loadAll(); st.config.onboarded=true; st.config.features.rewards=true; st.stats.stars=9000; const d=today(st.stats); d.focus=300; d.usage={x:12}; st.stats.sessionsDone=20; await chrome.storage.local.set({config:st.config,stats:st.stats});});
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+p.on('dialog',async d=>{ if(d.type()==='prompt') await d.accept('RESET'); else await d.accept(); });
+await p.goto(`chrome-extension://${id}/dashboard.html#stavba`);await p.waitForTimeout(1500);
+await p.screenshot({path:OUT + '/stavba.png'});await p.goto(`chrome-extension://${id}/dashboard.html#prehled`);await p.waitForTimeout(1200);await p.screenshot({path:OUT + '/prehled.png'});await p.goto(`chrome-extension://${id}/dashboard.html#stavba`);await p.waitForTimeout(1200);
+await p.click('#damReset');await p.waitForTimeout(1500);
+const a=await sw.evaluate(async()=>{const s=(await chrome.storage.local.get('stats')).stats;return [s.stars,s.damBase,damLogsShown(s)];});
+await p.goto(`chrome-extension://${id}/dashboard.html#prehled`);await p.waitForTimeout(1200);
+const heroName=await p.$eval('#heroName',e=>e.textContent);
+await p.goto(`chrome-extension://${id}/dashboard.html#nastaveni`);await p.waitForTimeout(800);
+await p.click('details summary >> nth=-1');await p.click('#progressReset');await p.waitForTimeout(1500);
+const b=await sw.evaluate(async()=>{const s=(await chrome.storage.local.get('stats')).stats;const d=s.days[dayKey()];return [s.stars,s.damBase,s.sessionsDone,d.focus,d.usage];});
+console.log(JSON.stringify({a,heroName,b,errs}));await ctx.close();})();

@@ -1,0 +1,30 @@
+# Hraz 1.0.4: co je nového (proti 1.0.2 v obchodech)
+
+Firefox Add-ons má u nové verze pole **Release notes** / **Poznámky k vydání**: vlož tam anglickou verzi.
+Chrome Web Store žádné poznámky k verzi nemá, tam stačí nové obrázky a popis z `LISTING.md`.
+
+## English (release notes)
+
+- Share your dam, a new wood, a decoration or a medal with friends: one click makes a picture, nothing is sent unless you share it.
+- Fairer rewards: stricter rules earn more, and you also earn logs for calm time away from your lists and for keeping a block or limit all day.
+- The dam is now a neat log pile that grows row by row, with a walkway once it is wide enough.
+- Calm water behind the dam: lilies, ducks, swans and herons live there, the distractions stay on the other side.
+- Rare woods drawn as tree cross-sections, and the rarest ones stay a secret until you reach them.
+- Redrawn animals, plants, lights and icons.
+- "Build the dam again" starts the picture over from the first log; "Reset all progress" in Settings clears everything.
+- Overview fits narrow windows, numbers never overflow their cards.
+- New home: hraz.hrot.org, and the source code is on GitHub (github.com/qrust44/hraz).
+- Many small fixes and clearer texts.
+
+## Česky
+
+- Sdílej s kamarády svou hráz, nové dřevo, dekoraci nebo medaili: jedním klikem vznikne obrázek a nikam nic neodejde, dokud ho nesdílíš.
+- Spravedlivější odměny: přísnější pravidla dávají víc a klády dostaneš i za klidný čas mimo seznamy a za udržený blok nebo limit celý den.
+- Hráz je úhledná hranice klád, roste řádek po řádku a lávka přibude, až je dost široká.
+- Čistá voda za hrází: žijí tam lekníny, kachny, labutě a volavky, rozptýlení zůstává na druhé straně.
+- Vzácná dřeva jako průřez kmene, ta nejvzácnější zůstanou tajemstvím, dokud k nim nedojdeš.
+- Překreslená zvířata, rostliny, světla a ikonky.
+- „Postavit hráz znovu“ začne obrázek od první klády, „Vynulovat celý postup“ v Nastavení smaže všechno.
+- Přehled se vejde i do úzkého okna, čísla nepřetékají z karet.
+- Nová adresa: hraz.hrot.org, zdrojový kód je na GitHubu (github.com/qrust44/hraz).
+- Spousta drobných oprav a přesnější texty.

@@ -35,6 +35,7 @@ Navíc:
 - **Microsoft Edge Add-ons:** zdarma, použije se stejný zip jako pro Chrome.
 - **Obrázky do obchodů:** `store/en/` a `store/cs/`, vždy 6 screenshotů 1280×800 (Chrome jich bere nejvýš 5) a propagační dlaždice `promo-440x280.png`.
 - **Zásady soukromí** (obchody chtějí odkaz): https://hraz.hrot.org/privacy.html
+- **Texty do obchodů:** `store/LISTING.md`, poznámky k verzi `store/CHANGES-1.0.4.md`. Obrázky se dělají skripty v `store/tools/` (viz `tests/README.md`).
 
 ## Adresa
 Stránka, ukázka a zásady běží na **https://hraz.hrot.org/** (GitHub Pages z tohohle repozitáře, záznam CNAME `hraz` → `qrust44.github.io` u Porkbunu). Do 9. 12. 2026 byly na hrot.org/hraz/. Tam zůstala přesměrování na každou stránku (`/`, `privacy.html`, `demo/`, `demo/site.html`), takže odkazy v už odeslaných balíčcích a v obchodech dál fungují. Od verze 1.0.4 má novou adresu i samotné rozšíření (`homepage_url`, obrázek a odkaz ze „Sdílet“). Zdrojáky: https://github.com/qrust44/hraz.
@@ -44,3 +45,4 @@ Stránka, ukázka a zásady běží na **https://hraz.hrot.org/** (GitHub Pages 
 - Písma (licence OFL, soubory v `src/fonts/`): **Titan One** na nadpisy. Ten se za běhu převádí do pixel artu (`src/pixel.js`), včetně všech českých znaků. **Pixelify Sans** na běžný text.
 - Ikony: `python3 make-logo.py src` (potřebuje Pillow). Všude stejné H ze dvou klád a příčky, kreslené na mřížce 16×16: do lišty (`toolbar16/32/48`) i do obchodů (`icon48`, `icon128` = 96 px kresby + 16 px okraj).
 - Verze: `version` v `manifest.base.json`.
+- Testy: `node tests/run.cjs` (Playwright, sestaví rozšíření a projde rozšíření, web i ukázku). Popis v `tests/README.md`.

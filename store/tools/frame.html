@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../src/styles.css">
+<style>
+ html,body{margin:0;background:#040b16;overflow:hidden}
+ .f{position:relative;width:1280px;height:800px;background:radial-gradient(ellipse at 30% 0%,#0c2140 0%,#040b16 70%)}
+ .t{position:absolute;left:60px;top:40px;right:60px}
+ .t h1{font-size:52px} .t p{font-size:20px;color:var(--muted);margin:10px 0 0;max-width:1000px}
+ .shot{position:absolute;left:40px;top:182px;width:1200px;height:600px;overflow:hidden;box-shadow:0 -3px 0 #1d3550,0 3px 0 #1d3550,-3px 0 0 #1d3550,3px 0 0 #1d3550}
+ .shot img{display:block;image-rendering:pixelated}
+ .side .t{left:80px;top:250px;width:620px} .side .t h1{font-size:60px}
+ .side .pop{position:absolute;right:120px;top:50%;transform:translateY(-50%);box-shadow:0 -3px 0 #1d3550,0 3px 0 #1d3550,-3px 0 0 #1d3550,3px 0 0 #1d3550}
+ .side .pop img{display:block}
+ .tile{width:440px;height:280px;position:relative;overflow:hidden;background:#040b16}
+ .tile .ic{position:absolute;left:26px;top:28px;image-rendering:pixelated}
+ .tile h1{position:absolute;left:122px;top:30px;font-size:60px}
+ .tile p{position:absolute;left:124px;top:104px;margin:0;font-size:16px;color:#cfe0f0;width:290px}
+ .mq{width:1400px;height:560px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 0%,#0c2140 0%,#040b16 70%)}
+ .mq .ic{position:absolute;left:80px;top:70px;image-rendering:pixelated}
+ .mq h1{position:absolute;left:250px;top:86px;font-size:104px;margin:0}
+ .mq p{position:absolute;left:84px;top:260px;margin:0;font-size:30px;color:#cfe0f0;width:560px;line-height:1.4}
+ .mq .dam{position:absolute;left:700px;right:0;top:0;bottom:0}
+ .mq .fade{position:absolute;left:700px;top:0;bottom:0;width:90px;background:linear-gradient(90deg,#071730,rgba(4,11,22,0));z-index:2}
+ .tile .dam{position:absolute;left:0;right:0;bottom:0;height:120px}
+</style></head><body>
+<div id="root"></div>
+<script src="../../src/i18n.js"></script>
+<script src="../../src/shared.js"></script>
+<script src="../../src/pixel.js"></script>
+<script>
+const q = new URLSearchParams(location.search), kind = q.get('k');
+const esc = (s) => s.replace(/</g,'&lt;');
+if (kind === 'tile') {
+  DAM_CFG = { settings: {} };
+  root.innerHTML = `<div class="tile"><img class="ic" src="../../src/icons/icon128.png" width="96" height="96" style="margin:-16px"><h1>HRAZ</h1><p>${esc(q.get('sub'))}</p><div class="dam" id="dam"></div></div>`;
+  mountDam(document.getElementById('dam'), 26000, { p: 2, h: 120, static: true, cx: 0.55, calm: true });
+} else if (kind === 'mq') {
+  DAM_CFG = { settings: {} };
+  root.innerHTML = `<div class="mq"><img class="ic" src="../../src/icons/icon128.png" width="192" height="192" style="margin:-32px"><h1>HRAZ</h1><p>${esc(q.get('sub'))}</p><div class="fade"></div><div class="dam" id="dam"></div></div>`;
+  mountDam(document.getElementById('dam'), 26000, { p: 3, h: 560, static: true, cx: 0.5, calm: true });
+} else if (kind === 'side') {
+  root.innerHTML = `<div class="f side"><div class="t"><h1>${esc(q.get('title'))}</h1><p>${esc(q.get('sub'))}</p></div><div class="pop"><img src="${q.get('img')}"></div></div>`;
+} else {
+  root.innerHTML = `<div class="f"><div class="t"><h1>${esc(q.get('title'))}</h1><p>${esc(q.get('sub'))}</p></div><div class="shot"><img src="${q.get('img')}"></div></div>`;
+}
+</script></body></html>

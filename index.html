@@ -26,7 +26,7 @@
   .hero { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: center; padding: 24px 0 40px; }
   .hero h1 { font-size: 64px; line-height: 1.05; margin: 0 0 18px; }
   .hero .lead { font-size: 20px; color: var(--muted); line-height: 1.55; margin: 0 0 28px; }
-  .hero .dam { height: 420px; position: relative; box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line); overflow: hidden; }
+  .hero .dam { height: 340px; position: relative; box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line); overflow: hidden; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
   .cta a { text-decoration: none; }
   .cta .soon { opacity: .55; pointer-events: none; }
@@ -74,8 +74,12 @@
     .feat { grid-template-columns: 1fr 1fr; }
     .hero h1 { font-size: 46px; }
     .hero .dam { height: 300px; }
+    /* na mobilu je hráz hned pod nadpisem, ať je vidět na první obrazovce */
+    .hero { gap: 0; }
+    .hero > div:first-child { display: contents; }
+    .hero h1 { order: 0; } .hero .dam { order: 1; margin: 4px 0 24px; } .hero .lead { order: 2; } .hero .cta { order: 3; } .hero .note { order: 4; }
   }
-  @media (max-width: 520px) { .feat { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .feat { grid-template-columns: 1fr; } .hero h1 { font-size: 38px; } .hero .dam { height: 230px; } }
 </style>
 </head>
 <body>
@@ -221,7 +225,10 @@ document.querySelectorAll('[data-l]').forEach((b) => b.onclick = () => { L = b.d
 render(L);
 DAM_CFG = { settings: {} };
 const damEl = document.getElementById('dam');
-mountDam(damEl, 26000, { p: 2, h: damEl.clientHeight || 420, cx: 0.5 });
+// hotová hráz, ale jen z běžných dřev a dekorací: vzácné si člověk má vydělat a mají zůstat překvapením
+const heroWoods = WOODS.filter((w) => w.rar === 'common' || w.rar === 'uncommon');
+const heroDeco = { flag: 'flag-blue', light: 'lamp-warm', critter: ['duck', 'frog', 'owl'], plant: ['reeds', 'lilies', 'mushrooms'], sky: ['fireflies'] };
+mountDam(damEl, 26000, { p: 2, h: damEl.clientHeight || 340, cx: 0.5, woods: heroWoods, deco: heroDeco });
 </script>
 </body>
 </html>

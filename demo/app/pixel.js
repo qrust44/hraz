@@ -47,6 +47,13 @@ function pxSet(el, text) {
   pxRender(el);
 }
 
+function innerW(e) { if (!e) return 0; const c = getComputedStyle(e); return e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); }
+// Šířka prvku se řídí jeho obsahem (ne místem v rodiči)?
+function shrinkWrap(el, cs) {
+  if (/absolute|fixed/.test(cs.position) || /^inline/.test(cs.display) || cs.float !== 'none') return true;
+  const pd = el.parentElement && getComputedStyle(el.parentElement).display;
+  return /flex|grid/.test(pd || '');
+}
 function pxRender(el) {
   if (!pxReady || !el.isConnected) return;
   const text = el.dataset.text ?? (el.dataset.text = el.textContent.trim());
@@ -58,7 +65,9 @@ function pxRender(el) {
   let fs = Math.max(8, Math.round(size / p));
   const maxW = nowrap ? 1e9 : Math.max(24, Math.floor(el.clientWidth / p));
   // nezalamovaný blok s data-fit (čísla v kartách) se smí zmenšit, ale nesmí přetéct ze své šířky
-  const fitW = nowrap ? (el.hasAttribute('data-fit') && el.clientWidth ? Math.max(24, Math.floor(el.clientWidth / p)) : 0) : maxW;
+  // zalamovaný text: když se prvek šířkou přizpůsobuje textu, měří se šířka rodiče (jinak by se zmenšoval pořád dál)
+  const fitW = nowrap ? (el.hasAttribute('data-fit') && el.clientWidth ? Math.max(24, Math.floor(el.clientWidth / p)) : 0)
+    : shrinkWrap(el, cs) ? Math.max(maxW, Math.floor(innerW(el.parentElement) / p)) : maxW;
   const key = [text, fs, p, maxW, fitW, cs.color, cs.textAlign, el.dataset.shadow].join('|');
   if (el._pxKey === key) return;
   el._pxKey = key;
@@ -220,7 +229,7 @@ for (const [k, v] of Object.entries(DC)) DCU[k] = Array.isArray(v) ? v.map((x) =
 // Rozptýlení, která hráz zadržuje: ikonky notifikací plovoucí ve vodě nad hrází.
 const DISTRACT = [
   { rows: ['.rr.rr.', 'rWrrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...'], pal: { r: '#ff4d6d', W: '#ffc2cd' } },       // srdíčko
-  { rows: ['rrrrrrrr', 'rrrwrrrr', 'rrrwwrrr', 'rrrwwwrr', 'rrrwwrrr', 'rrrwrrrr', 'rrrrrrrr'], pal: { r: '#ff3b3b', w: '#ffffff' } },                       // přehrát video
+  { rows: ['.gggggg.', 'gbbwbbbg', 'gbbwwbbg', 'gbbwwwbg', 'gbbwwbbg', 'gbbwbbbg', '.gggggg.', '..g..g..'], pal: { g: '#8aa3bd', b: '#3a5f9e', w: '#ffffff' } }, // obrazovka s videem (obecná, bez značky)
   { rows: ['...y...', '..yYy..', '.yyyyy.', '.yyyyy.', 'yyyyyyy', '...d...'], pal: { y: '#ffc14d', Y: '#ffe9a8', d: '#c98a1f' } }, // zvoneček
   { rows: ['wwwwwww', 'wbwbwbw', 'wwwwwww', '.ww....', 'w......'], pal: { w: '#e8f0f8', b: '#2a78d6' } },                       // zpráva
   { rows: ['.rrr.', 'rrwrr', 'rrwrr', 'rrrrr', 'rrwrr', '.rrr.'], pal: { r: '#ff3b3b', w: '#ffffff' } },                                 // červený odznak
@@ -255,8 +264,8 @@ function damD(g, dx, dy) {
 // Skládají se úhledně do vazby jako hranice dřeva: každá kláda leží na dvou pod sebou.
 function damLogs(g) {
   const baseL = g.cx - g.bl * 0.9, baseR = g.cx + g.br * 0.9;
-  // v úzkém okně menší klády, ať jich je v patě aspoň deset a hráz nevypadá jako domeček z karet
-  const D = Math.max(5, Math.min(11, Math.round(g.H * 0.08), Math.floor((baseR - baseL) / 10))) | 1, r = (D - 1) / 2;
+  // v úzkém okně menší klády, ať jich je v patě aspoň osm a hráz nevypadá jako domeček z karet
+  const D = Math.max(5, Math.min(11, Math.round(g.H * 0.08), Math.floor((baseR - baseL) / 8))) | 1, r = (D - 1) / 2;
   const vy = Math.max(D - 1, Math.round(D * 0.87));
   const K = Math.max(1, Math.floor((g.hd - D) / vy) + 1);
   // úhledná hranice: každý řádek je o jednu kládu kratší a z obou stran ustoupí o půl klády,
@@ -265,7 +274,7 @@ function damLogs(g) {
   // nízký široký lichoběžník: hřbet asi 60 % paty
   const topN = Math.min(N, Math.max(2, Math.round(N * 0.6)));
   const rows = Math.max(1, Math.min(K, N - topN + 1));
-  const left = (baseL + baseR) / 2 - (N * D) / 2;
+  const mid = (baseL + baseR) / 2, left = mid - (N * D) / 2;
   const rr = rng(4242 + g.W * 7 + g.H);
   const all = [];
   for (let k = 0; k < rows; k++) {
@@ -273,7 +282,9 @@ function damLogs(g) {
     for (let j = 0; j < N - k; j++) {
       const xf = left + r + k * (D / 2) + j * D;
       const sup = k === 0 ? [] : [`${k - 1}:${j}`, `${k - 1}:${j + 1}`];
-      all.push({ k, j, id: `${k}:${j}`, x: Math.round(xf), y, r, sup, w: rr(), key: damD(g, xf - g.cx, g.y0 - y) + rr() * 0.04 });
+      // pořadí stavby: hráz roste jako zmenšenina té hotové, řádek po řádku, bez osamělých klád navrchu
+      const sx = (Math.abs(xf - mid) + r + k * (D / 2)) / ((N * D) / 2), sy = (k + 1) / rows;
+      all.push({ k, j, id: `${k}:${j}`, x: Math.round(xf), y, r, sup, w: rr(), key: Math.max(sx, sy) + rr() * 0.02 });
     }
   }
   // stavět od středu paty ven a nahoru, ale žádná kláda nesmí viset ve vzduchu
@@ -358,7 +369,8 @@ function damBackground(g) {
     buf[y * W + x] = DCU.star[r() < 0.8 ? 0 : r() < 0.7 ? 1 : 2];
   }
   // měsíc
-  const mx = Math.max(Math.round(H * 0.12), Math.round(Math.min(W * 0.42, g.cx - g.hd * 0.95))), my = Math.round(H * 0.15), mr = Math.max(3, Math.round(H * 0.055));
+  // v úzkém okně je vlevo nahoře popisek, měsíc proto vpravo
+  const mx = g.narrow ? W - Math.round(H * 0.14) : Math.max(Math.round(H * 0.12), Math.round(Math.min(W * 0.42, g.cx - g.hd * 0.95))), my = Math.round(H * 0.15), mr = Math.max(3, Math.round(H * 0.055));
   for (let y = -mr; y <= mr; y++) for (let x = -mr; x <= mr; x++) {
     if (x * x + y * y > mr * mr + mr * 0.6) continue;
     const shade = (x + mr * 0.45) ** 2 + (y - mr * 0.3) ** 2 < (mr * 0.95) ** 2 ? 0 : x + y > mr * 0.6 ? 2 : 1;
@@ -432,17 +444,19 @@ function damLayer(g, set, n, stage) {
   // kůly u paty drží spodní řadu
   if (stage >= 2) { const h = Math.min(D * 2 + 1, g.y0 - logsTop); post(x0 - 3, g.y0, h); post(x1 + 2, g.y0, h); out.stake = { x: x0 - 3, y: g.y0 - h + 1 }; }
   // lávka po hřebeni
+  // lávka a zábradlí až na hřbetu aspoň ze čtyř klád, na úzké špičce by vypadaly přerostle
+  const deckOk = topRow.length >= 4;
   let deckY = logsTop - 2;
-  if (stage >= 3) {
+  if (stage >= 3 && deckOk) {
     rect(tl - 3, deckY, tr + 3, deckY, PLANK[1]); rect(tl - 3, deckY + 1, tr + 3, deckY + 1, PLANK[0]);
     for (let x = tl - 3; x <= tr + 3; x += 4) put(x, deckY + 1, PLANK[2]);
   } else deckY = logsTop;
   // zábradlí
-  if (stage >= 4) {
+  if (stage >= 4 && deckOk) {
     for (let x = tl - 2; x <= tr + 2; x += 5) post(x, deckY - 1, 4, false);
     rect(tl - 2, deckY - 4, tr + 3, deckY - 4, POST[1]);
   }
-  out.deckY = deckY; out.rail = stage >= 4 ? deckY - 4 : null;
+  out.deckY = deckY; out.rail = stage >= 4 && deckOk ? deckY - 4 : null;
   // průsak po vzdušné straně
   if (stage >= 2 && topK >= 2) {
     const kk = Math.floor(topK * 0.4), row = logs.filter((L) => L.k === kk);
@@ -476,6 +490,7 @@ function mountDam(host, logs, opts = {}) {
     canvas.width = W; canvas.height = H;
     canvas.style.width = `${W * p}px`; canvas.style.height = `${H * p}px`;
     g = damGeometry(W, H, opts);
+    g.narrow = host.clientWidth < 480;
     dset = damLogs(g);
     bg = damBackground(g);
     img = ctx.createImageData(W, H);
@@ -693,7 +708,15 @@ function mountDam(host, logs, opts = {}) {
     if (!canvas.isConnected) return;
     if (Math.abs(host.clientWidth - lastW) >= p) { build(); schedule(target); }
     if (!document.hidden && now - last > 33) { last = now; draw(now); }
-    if (!opts.static) raf = requestAnimationFrame(loop);
+    if (!opts.static && onScreen) raf = requestAnimationFrame(loop);
+  }
+  // mimo obrazovku se nekreslí (šetří baterii), po návratu se pokračuje
+  let onScreen = true;
+  if (!opts.static && typeof IntersectionObserver === 'function') {
+    new IntersectionObserver((es) => {
+      onScreen = es[es.length - 1].isIntersecting;
+      if (onScreen && !raf && canvas.isConnected) raf = requestAnimationFrame(loop);
+    }).observe(host);
   }
 
   build();

@@ -1,0 +1,31 @@
+const { chromium } = require('playwright');
+const HRAZ = require('path').resolve(__dirname, '..'); // kořen repozitáře Hraz
+const OUT = require('path').join(__dirname, 'out'); for (const d of ['sweep', 'shots5', 'shots6', 'shareshots']) require('fs').mkdirSync(OUT + '/' + d, { recursive: true });
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const out = OUT + '/shots6/';
+const path = require('path'), fs = require('fs');
+const srv = require('http').createServer((q, r) => { let f = path.join(HRAZ, decodeURIComponent(q.url.split('?')[0]).replace(/^\/hraz(?=\/)/, '')); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { if (e) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' }[path.extname(f)] || 'application/octet-stream'); r.end(d); }); }).listen(8766);
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1300, height: 950 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  p.on('frameattached', () => {}); 
+  await p.goto('http://localhost:8766/hraz/demo/'); await sleep(2500); await p.evaluate(() => scrollTo(0, 150));
+  await p.screenshot({ path: out + '1.png' });
+  const f = () => p.frame({ url: /app\/welcome/ });
+  await f().click('#next'); await sleep(500); await f().click('#next'); await sleep(500);
+  for (const s of ['instagram.com', 'youtube.com']) await f().click(`[data-s="${s}"]`);
+  await f().click('#next'); await sleep(500); await f().click('#next'); await sleep(800);
+  await p.frame({ url: /welcome/ }).click('#next'); await sleep(1200);
+  await p.screenshot({ path: out + '2-dash.png' });
+  await p.click('[data-q="instagram.com"]'); await sleep(1500);
+  await p.screenshot({ path: out + '3-gate.png' });
+  await sleep(6000);
+  const g = p.frame({ url: /gate/ }); await g.click('#go'); await sleep(1200);
+  await p.screenshot({ path: out + '4-site.png' });
+  await p.click('#extBtn'); await sleep(1500);
+  await p.screenshot({ path: out + '5-popup.png' });
+  const pf = p.frame({ url: /popup/ }); await pf.click('#startBtn'); await sleep(1500);
+  await p.screenshot({ path: out + '6-focus.png' });
+  console.log('url bar:', await p.inputValue('#url'), 'frame:', p.frames().map(x => x.url().split('/').pop()).join(' '));
+  console.log('ERR', errs); await b.close(); srv.close();
+})().catch(e => { console.error('FAIL', e); srv.close(); process.exit(1); });
