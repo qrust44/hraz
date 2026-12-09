@@ -52,6 +52,23 @@
   footer { border-top: 2px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
   footer a { color: var(--muted); }
   .langsw button { padding: 6px 12px; }
+  footer { align-items: center; }
+  footer .sm { padding: 8px 12px; font-size: 14px; }
+  .made { display: inline-flex; align-items: center; gap: 0 5px; color: var(--muted); text-decoration: none; }
+  .made:hover { color: var(--text); }
+  .made img { image-rendering: pixelated; margin: -4px 0; }
+  dialog#supDlg { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; padding: 22px; background: var(--panel); color: var(--text); border: 0; }
+  dialog#supDlg::backdrop { background: rgba(1, 4, 9, .78); }
+  #supDlg .dh { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  #supDlg h3 { margin: 0; font-size: 26px; }
+  #supDlg > p { line-height: 1.55; margin: 10px 0 0; }
+  .coins { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 16px; }
+  .coin { padding: 14px 16px; background: var(--bg); display: grid; gap: 8px; align-content: start; }
+  .coin .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .coin .small { font-size: 14px; line-height: 1.45; }
+  .coin .btn { justify-self: start; }
+  .coin code { font-size: 12px; line-height: 1.5; word-break: break-all; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; color: var(--text); background: var(--panel); border: solid var(--panel); border-width: 6px 8px; }
+  .coin button.sm { padding: 4px 10px; font-size: 13px; }
   @media (max-width: 860px) {
     .hero, .shot, .shot:nth-child(even), .two { grid-template-columns: 1fr; }
     .shot:nth-child(even) .txt { order: 0; }
@@ -92,15 +109,22 @@
   <section>
     <div class="two">
       <div class="pxbox"><h3 data-t="privT"></h3><p data-t="privS"></p><a class="btn" href="privacy.html" data-t="privL"></a></div>
-      <div class="pxbox"><h3 data-t="supT"></h3><p data-t="supS"></p><a class="btn" href="https://buymeacoffee.com/hrot" target="_blank" rel="noopener">Buy Me a Coffee</a> <a class="btn" href="https://liberapay.com/qRust44/" target="_blank" rel="noopener">Liberapay</a></div>
+      <div class="pxbox"><h3 data-t="supT"></h3><p data-t="supS"></p><button class="solid" data-sup data-t="supBtn"></button></div>
     </div>
   </section>
 
   <footer>
-    <span>© 2026 Hraz · <a href="https://hrot.org/">hrot.org</a></span>
-    <span><a href="privacy.html" data-t="privacy"></a> · <a href="https://hrot.org/contact.html" data-t="contact"></a> · <a href="demo/" data-t="demo"></a></span>
+    <a class="made" href="https://hrot.org/" target="_blank" rel="noopener"><span data-t="madeBy"></span> <img src="demo/app/icons/hrot-star.svg" width="17" height="23" alt=""> Hrot <span data-t="and"></span> Claude</a>
+    <button class="sm" data-sup data-t="supBtn"></button>
+    <span>© 2026 Hraz · <a href="privacy.html" data-t="privacy"></a> · <a href="https://hrot.org/contact.html" data-t="contact"></a> · <a href="demo/" data-t="demo"></a></span>
   </footer>
 </div>
+
+<dialog id="supDlg" class="pxbox" aria-labelledby="supH">
+  <div class="dh"><h3 id="supH" data-t="supDlgT"></h3><button class="sm" id="supX" data-t="close"></button></div>
+  <p class="muted" data-t="supIntro"></p>
+  <div class="coins" id="coins"></div>
+</dialog>
 
 <script src="demo/app/i18n.js"></script>
 <script src="demo/app/shared.js"></script>
@@ -129,7 +153,12 @@ const TX = {
         ['5-focus', 'Focus in one click', 'Pick how long, press start, and distracting sites stay closed until you are done. Deep focus has no breaks and earns double logs.'],
         ['6-mini-game', 'Earn a few more minutes', 'Hit your limit? Play a 30-second mini game, then pick how many extra minutes you want. Each one gets harder during the day.']],
     privT: 'Private by design', privS: 'Hraz has no server and collects no data. Your lists, settings and statistics stay in your browser.', privL: 'Privacy policy',
-    supT: 'Free, forever', supS: 'No premium tier, no locked features. If Hraz helps you, you can support it.',
+    supT: 'Free, forever', supS: 'No premium tier, no locked features. If Hraz helps you, you can support me.',
+    supBtn: '♥ Support me', supDlgT: 'Support me', close: 'Close', madeBy: 'Made by', and: 'and',
+    supIntro: 'Hraz is free, without ads or a subscription, and it stays that way. If it helps you, you can chip in. Thank you!',
+    sup: { bmc: ['A one-off tip by card, in a couple of clicks.', '☕ Buy me a coffee'], liberapay: ['Pay by card. Liberapay is open source and takes no cut of its own.', '♥ Donate'],
+      btc: 'On-chain, native SegWit address.', ln: 'A reusable Lightning offer. Fast and cheap.', xmr: 'Private by default: amounts and addresses stay hidden.' },
+    copy: 'Copy', copied: 'Copied',
     privacy: 'Privacy', contact: 'Contact',
   },
   cs: {
@@ -149,7 +178,12 @@ const TX = {
         ['5-focus', 'Soustředění na jedno kliknutí', 'Vyber, jak dlouho, zmáčkni start a rozptylující weby zůstanou zavřené. Hluboké soustředění nemá pauzy a dává dvojnásob klád.'],
         ['6-mini-game', 'Získej pár minut navíc', 'Došel limit? Zahraj si 30sekundovou mini hru a pak si vyber, kolik minut navíc chceš. Každá další je během dne těžší.']],
     privT: 'Soukromí především', privS: 'Hraz nemá žádný server a nesbírá žádná data. Seznamy, nastavení i statistiky zůstávají v tvém prohlížeči.', privL: 'Zásady ochrany soukromí',
-    supT: 'Navždy zdarma', supS: 'Žádná prémiová verze, žádné zamčené funkce. Jestli ti Hraz pomáhá, můžeš ho podpořit.',
+    supT: 'Navždy zdarma', supS: 'Žádná prémiová verze, žádné zamčené funkce. Jestli ti Hraz pomáhá, můžeš mě podpořit.',
+    supBtn: '♥ Podpoř mě', supDlgT: 'Podpoř mě', close: 'Zavřít', madeBy: 'Vytvořili', and: 'a',
+    supIntro: 'Hraz je zdarma, bez reklam a bez předplatného, a tak to zůstane. Jestli ti pomáhá, můžeš přispět. Díky!',
+    sup: { bmc: ['Jednorázové spropitné kartou, na pár kliknutí.', '☕ Kup mi kafe'], liberapay: ['Platba kartou. Liberapay je open source a nebere si vlastní provizi.', '♥ Přispět'],
+      btc: 'Na řetězci, nativní SegWit adresa.', ln: 'Opakovaně použitelná Lightning nabídka. Rychlé a levné.', xmr: 'Soukromé už ze základu: částky i adresy zůstanou skryté.' },
+    copy: 'Kopírovat', copied: 'Zkopírováno',
     privacy: 'Soukromí', contact: 'Kontakt',
   },
 };
@@ -164,8 +198,26 @@ function render(L) {
     : `<span class="btn ${cls} soon">${T[id]} · ${T.soon}</span>`;
   document.getElementById('cta').innerHTML = btn('chrome', 'solid') + btn('firefox', '') + `<a class="btn" href="demo/">${T.demo}</a>`;
   document.getElementById('feat').innerHTML = T.f.map(([h, p], i) => `<div class="pxbox"><h3>${h}</h3><p>${p}</p></div>`).join('');
+  renderSupport(T);
   document.getElementById('shots').innerHTML = T.s.map(([img, h, p]) => `<div class="shot"><div class="txt"><h3>${h}</h3><p>${esc(p)}</p></div><img src="store/${L}/${img}.png" width="1280" height="800" alt="${esc(h)}"></div>`).join('');
 }
+// Podpora: Buy Me a Coffee vždy první, pak Liberapay, pak krypto (adresy z APP.SUPPORT).
+function renderSupport(T) {
+  const S = APP.SUPPORT;
+  const pay = [['bmc', 'Buy Me a Coffee', '#ffdd00'], ['liberapay', 'Liberapay', '#f6c915']];
+  const coins = [['btc', 'Bitcoin', '#f7931a'], ['ln', 'Lightning (BOLT12)', '#ffd166'], ['xmr', 'Monero', '#f26822']];
+  const box = document.getElementById('coins');
+  box.innerHTML = pay.map(([k, name, c]) => `<div class="coin pxbox"><b style="color:${c}">${name}</b><span class="small muted">${T.sup[k][0]}</span><a class="btn" href="${esc(S[k])}" target="_blank" rel="noopener">${T.sup[k][1]}</a></div>`).join('')
+    + coins.map(([k, name, c]) => `<div class="coin pxbox"><div class="row"><b style="color:${c}">${name}</b><button class="sm" data-copy="${k}">${T.copy}</button></div><code>${esc(S[k])}</code><span class="small faint">${T.sup[k]}</span></div>`).join('');
+  box.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(S[b.dataset.copy]); b.textContent = T.copied; setTimeout(() => { b.textContent = T.copy; }, 1500); }
+    catch { const r = document.createRange(); r.selectNodeContents(b.closest('.coin').querySelector('code')); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  });
+}
+const supDlg = document.getElementById('supDlg');
+document.querySelectorAll('[data-sup]').forEach((b) => b.onclick = () => supDlg.showModal());
+document.getElementById('supX').onclick = () => supDlg.close();
+supDlg.addEventListener('click', (e) => { if (e.target === supDlg) supDlg.close(); });
 let L = localStorage.getItem('hraz-site-lang') || ((navigator.language || '').startsWith('cs') ? 'cs' : 'en');
 document.querySelectorAll('[data-l]').forEach((b) => b.onclick = () => { L = b.dataset.l; localStorage.setItem('hraz-site-lang', L); render(L); });
 render(L);
