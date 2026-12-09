@@ -37,7 +37,7 @@ Navíc:
 - **Zásady soukromí** (obchody chtějí odkaz): https://hraz.hrot.org/privacy.html
 
 ## Adresa
-Stránka, ukázka a zásady běží na **https://hraz.hrot.org/** (GitHub Pages z tohohle repozitáře, záznam CNAME `hraz` → `qrust44.github.io` u Porkbunu). Do 9. 12. 2026 byly na hrot.org/hraz/. Tam zůstala přesměrování na každou stránku (`/`, `privacy.html`, `demo/`, `demo/site.html`), takže odkazy v už odeslaných balíčcích a v obchodech dál fungují. V samotném rozšíření (`src/share.js`, `homepage_url` v `manifest.base.json`) je zatím stará adresa hrot.org/hraz/; při příští verzi ji přepiš na hraz.hrot.org.
+Stránka, ukázka a zásady běží na **https://hraz.hrot.org/** (GitHub Pages z tohohle repozitáře, záznam CNAME `hraz` → `qrust44.github.io` u Porkbunu). Do 9. 12. 2026 byly na hrot.org/hraz/. Tam zůstala přesměrování na každou stránku (`/`, `privacy.html`, `demo/`, `demo/site.html`), takže odkazy v už odeslaných balíčcích a v obchodech dál fungují. Od verze 1.0.4 má novou adresu i samotné rozšíření (`homepage_url`, obrázek a odkaz ze „Sdílet“). Zdrojáky: https://github.com/qrust44/hraz.
 
 ## Úpravy
 - Podpora (Buy Me a Coffee, Liberapay, Bitcoin, Lightning, Monero): `APP.SUPPORT` v `src/shared.js`.

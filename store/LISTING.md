@@ -1,6 +1,6 @@
-# Hraz 1.0.3 – texty a obrázky do obchodů
+# Hraz 1.0.4 – texty a obrázky do obchodů
 
-Všechno v angličtině (obchody mají jen anglický zápis). Ověřeno proti kódu verze 1.0.3.
+Všechno v angličtině (obchody mají jen anglický zápis). Ověřeno proti kódu verze 1.0.4 (od 1.0.3 se změnila jen adresa na hraz.hrot.org).
 
 ## Obrázky (složka `store/en/`)
 

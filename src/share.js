@@ -1,6 +1,6 @@
 /* Hraz – sdílení: obrázek s hrází nebo s novým dřevem, dekorací či medailí a krátký text s odkazem.
    Všechno se kreslí tady v prohlížeči. Ven nic neodchází, dokud to uživatel sám nesdílí, nezkopíruje nebo nestáhne. */
-const SHARE_URL = 'https://hrot.org/hraz/';
+const SHARE_URL = 'https://hraz.hrot.org/';
 const SHARE_W = 1200, SHARE_H = 630;
 
 function shareLoadImg(src) {
@@ -108,7 +108,7 @@ async function shareImage(item, stats, cfg) {
   x.font = '400 26px Pixel'; x.fillStyle = '#b9cadb';
   x.fillText(t('sh.foot'), 40, 574);
   x.font = '600 30px Pixel'; x.fillStyle = '#e0a85a'; x.textAlign = 'right';
-  x.fillText('hrot.org/hraz', 1160, 570);
+  x.fillText('hraz.hrot.org', 1160, 570);
   x.textAlign = 'left';
   const blob = await new Promise((r) => C.toBlob(r, 'image/png'));
   return { blob, url: C.toDataURL('image/png'), text: `${info.text} ${SHARE_URL}`, file: `${info.file}.png`, title: info.title };
