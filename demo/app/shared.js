@@ -69,18 +69,65 @@ function newGroup(name, cat, domains, level = 'pause') {
 /* ---------- úložiště ---------- */
 async function loadAll() {
   const s = await api.storage.local.get(['config', 'session', 'stats', 'breakUntil', 'passes']);
-  const config = Object.assign({}, structuredClone(DEFAULT_CONFIG), s.config || {});
-  config.settings = Object.assign({}, DEFAULT_CONFIG.settings, config.settings || {});
-  config.features = Object.assign({}, DEFAULT_CONFIG.features, config.features || {});
+  const config = cleanConfig(s.config);
   if (typeof setLang === 'function') setLang(config.settings.lang);
-  return {
-    config,
-    session: s.session || null,
-    stats: Object.assign({}, structuredClone(DEFAULT_STATS), s.stats || {}),
-    breakUntil: s.breakUntil || 0,
-    passes: s.passes || {},
-  };
+  return { config, session: cleanSession(s.session), stats: cleanStats(s.stats), breakUntil: num(s.breakUntil, 0, 1e15, 0), passes: cleanPasses(s.passes) };
 }
+
+/* ---------- kontrola uložených dat ---------- */
+// Cokoli je v úložišti (stará verze, rozbitá záloha, ruční zásah), čte se přes tyhle funkce,
+// takže špatná hodnota nikdy nevypne blokování ani nerozbije stránky.
+function num(v, min, max, d) { v = typeof v === 'string' ? parseFloat(v) : +v; return Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : d; }
+function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+function cleanHM(v, d) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v ?? '')); return m && +m[1] < 24 && +m[2] < 60 ? `${m[1].padStart(2, '0')}:${m[2]}` : d; }
+function cleanConfig(raw) {
+  const c = isObj(raw) ? raw : {}, D = DEFAULT_CONFIG, st = isObj(c.settings) ? c.settings : {}, f = isObj(c.features) ? c.features : {};
+  const settings = { ...st,
+    lang: ['en', 'cs'].includes(st.lang) ? st.lang : D.settings.lang,
+    focusRange: ['normal', 'long', 'any'].includes(st.focusRange) ? st.focusRange : 'normal',
+    extendMaxMin: Math.round(num(st.extendMaxMin, 0, 60, D.settings.extendMaxMin)), breakMinutes: Math.round(num(st.breakMinutes, 1, 60, D.settings.breakMinutes)),
+    breaksPerSession: Math.round(num(st.breaksPerSession, 0, 20, D.settings.breaksPerSession)), dailyGoal: Math.round(num(st.dailyGoal, 10, 900, D.settings.dailyGoal)),
+    breathBase: num(st.breathBase, 0, 60, D.settings.breathBase), breathStep: num(st.breathStep, 0, 30, D.settings.breathStep), breathMax: num(st.breathMax, 1, 120, D.settings.breathMax),
+  };
+  if (!isObj(settings.deco)) delete settings.deco;
+  if (!Array.isArray(settings.buildWoods)) delete settings.buildWoods;
+  const features = {}; for (const k of Object.keys(D.features)) features[k] = typeof f[k] === 'boolean' ? f[k] : D.features[k];
+  const ids = new Set();
+  const groups = (Array.isArray(c.groups) ? c.groups : []).filter(isObj).map((g) => {
+    let id = typeof g.id === 'string' && g.id ? g.id : uid(); if (ids.has(id)) id = uid(); ids.add(id);
+    return { ...g, id, name: (typeof g.name === 'string' ? g.name.slice(0, 80) : '') || (globalThis.I18N?.[settings.lang]?.['d.listDefault'] ?? 'List'),
+      domains: [...new Set((Array.isArray(g.domains) ? g.domains : []).map(cleanDomain).filter(Boolean))],
+      level: ['off', 'nudge', 'pause', 'limit', 'block'].includes(g.level) ? g.level : 'pause',
+      limitMin: Math.round(num(g.limitMin, 1, 10000, 30)), limitPeriod: LIMIT_PERIODS.includes(g.limitPeriod) ? g.limitPeriod : 'day',
+      limitN: Math.round(num(g.limitN ?? g.limitDays, 1, 365, 7)), limitUnit: LIMIT_UNITS[g.limitUnit] ? g.limitUnit : 'day', limitOpens: Math.round(num(g.limitOpens, 0, 1000, 0)) };
+  });
+  const schedules = (Array.isArray(c.schedules) ? c.schedules : []).filter(isObj).map((x) => ({ ...x,
+    id: typeof x.id === 'string' && x.id ? x.id : uid(), name: (typeof x.name === 'string' ? x.name.slice(0, 80) : '') || (globalThis.I18N?.[settings.lang]?.['d.schDefault'] ?? 'Schedule'), enabled: x.enabled !== false,
+    start: cleanHM(x.start, '08:00'), end: cleanHM(x.end, '16:00'), deep: !!x.deep,
+    days: [...new Set((Array.isArray(x.days) ? x.days : []).map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))],
+    groupIds: (Array.isArray(x.groupIds) ? x.groupIds : []).filter((id) => typeof id === 'string') }));
+  return { ...c, onboarded: c.onboarded === true, features, groups, schedules, settings };
+}
+function cleanSession(s) {
+  if (!isObj(s)) return null;
+  const start = num(s.start, 0, 1e15, NaN), end = num(s.end, 0, 1e15, NaN);
+  // nejdelší soustředění je 24 h; delší nebo nesmyslné sezení by zamklo nastavení napořád
+  if (!(end > start) || end - start > 1440 * 60000 + 60000) return null;
+  return { ...s, start, end, deep: !!s.deep, groupIds: (Array.isArray(s.groupIds) ? s.groupIds : []).filter((id) => typeof id === 'string'), breaksLeft: Math.round(num(s.breaksLeft, 0, 20, 0)) };
+}
+function cleanStats(raw) {
+  const s = isObj(raw) ? raw : {};
+  const days = {};
+  if (isObj(s.days)) for (const [k, d] of Object.entries(s.days)) if (/^\d{4}-\d{2}-\d{2}$/.test(k) && isObj(d)) {
+    const o = { ...d };
+    for (const f of ['focus', 'distract', 'blocked', 'sessions', 'resisted', 'opened', 'rewarded', 'calm', 'calmPts', 'kept']) if (f in o) o[f] = num(o[f], 0, 1e7, 0);
+    for (const f of ['usage', 'opens', 'ext', 'extN']) if (f in o && !isObj(o[f])) delete o[f];
+    days[k] = o;
+  }
+  return { ...s, days, stars: num(s.stars, 0, 1e9, 0), damBase: num(s.damBase, 0, 1e9, 0), sessionsDone: num(s.sessionsDone, 0, 1e7, 0), longest: num(s.longest, 0, 1e5, 0),
+    hours: isObj(s.hours) ? s.hours : {}, achTier: isObj(s.achTier) ? s.achTier : {} };
+}
+function cleanPasses(p) { const o = {}; if (isObj(p)) for (const [d, v] of Object.entries(p)) { const n = num(v, 0, 1e15, 0); if (n) o[d] = n; } return o; }
 function saveConfig(config) { return api.storage.local.set({ config }); }
 function saveStats(stats) { return api.storage.local.set({ stats }); }
 
@@ -102,14 +149,19 @@ function today(stats, key = dayKey()) {
 /* ---------- domény ---------- */
 function cleanDomain(input) {
   let d = String(input || '').trim().toLowerCase();
-  if (!d) return '';
-  d = d.replace(/^[a-z]+:\/\//, '').replace(/^www\./, '').split(/[/?#:]/)[0];
-  return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) ? d : '';
+  if (!d || d.length > 300) return '';
+  // adresa, „*.web.cz“, „web.cz.“, s háčky (převede se na punycode jako v prohlížeči)
+  d = d.replace(/^[a-z][a-z0-9+.-]*:\/\//, '').split(/[/?#\\]/)[0];
+  d = d.slice(d.lastIndexOf('@') + 1).split(':')[0].replace(/^(\*\.)+/, '').replace(/\.+$/, '');
+  if (/[^\x00-\x7f]/.test(d)) { try { d = new URL('http://' + d).hostname; } catch { return ''; } }
+  d = d.replace(/^www\./, '');
+  return /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)*\.(xn--[a-z0-9-]+|[a-z]{2,})$/.test(d) && !/\.\./.test(d) ? d : '';
 }
+// Host stránky tak, jak ho porovnáváme s weby v seznamech (bez www a bez tečky na konci, „youtube.com.“ = „youtube.com“).
 function hostOf(url) {
-  try { const u = new URL(url); return /^https?:$/.test(u.protocol) ? u.hostname.replace(/^www\./, '') : ''; } catch { return ''; }
+  try { const u = new URL(url); return /^https?:$/.test(u.protocol) ? u.hostname.replace(/\.+$/, '').replace(/^www\./, '') : ''; } catch { return ''; }
 }
-function hostMatches(host, domain) { return host === domain || host.endsWith('.' + domain); }
+function hostMatches(host, domain) { host = String(host || ''); return !!domain && (host === domain || host.endsWith('.' + domain)); }
 
 /* ---------- časové plány ---------- */
 function parseHM(s) { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); }

@@ -220,7 +220,7 @@ async function handle(msg) {
         t.intents ??= {}; t.intents[msg.intent] = (t.intents[msg.intent] || 0) + 1;
         t.intentsG ??= {}; const ig = t.intentsG[st.group.id] ??= {}; ig[msg.intent] = (ig[msg.intent] || 0) + 1;
       }
-      state.passes[st.domain] = Date.now() + Math.max(1, msg.minutes) * 60000;
+      state.passes[st.domain] = Date.now() + Math.min(15, Math.max(1, Math.round(+msg.minutes) || 1)) * 60000;
       await api.storage.local.set({ stats: state.stats, passes: state.passes });
       await applyRules();
       return { ok: true };
