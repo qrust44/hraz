@@ -264,7 +264,7 @@ $('sCancel').onclick = () => { editingSch = null; $('schEditor').classList.add('
 $('sSave').onclick = async () => {
   const s = editingSch;
   s.name = $('sName').value.trim() || t('d.schDefault');
-  s.start = $('sStart').value; s.end = $('sEnd').value; s.deep = $('sDeep').checked;
+  s.start = cleanHM($('sStart').value, '08:00'); s.end = cleanHM($('sEnd').value, '16:00'); s.deep = $('sDeep').checked;
   s.days = [...document.querySelectorAll('#sDays .chip.on')].map((c) => +c.dataset.d);
   s.groupIds = [...document.querySelectorAll('#sGroups .chip.on')].map((c) => c.dataset.id);
   if (!s.days.length) return alert(t('d.pickDay'));
@@ -458,9 +458,10 @@ $('importFile').onchange = async (e) => {
   const file = e.target.files[0]; if (!file) return;
   try {
     const j = JSON.parse(await file.text());
-    if (!['hraz', 'lumi'].includes(j.app)) throw new Error(t('d.notBackup'));
+    if (!j || !['hraz', 'lumi'].includes(j.app) || !isObj(j.data) || !isObj(j.data.config)) throw new Error(t('d.notBackup'));
     if (locked) throw new Error(t('d.notInDeep'));
-    await api.storage.local.set({ config: j.data.config, stats: j.data.stats });
+    // ze zálohy se bere jen to, co projde kontrolou (cleanConfig, cleanStats)
+    await api.storage.local.set({ config: cleanConfig(j.data.config), stats: cleanStats(j.data.stats) });
     alert(t('d.imported'));
   } catch (err) { alert(t('d.importFail') + err.message); }
 };

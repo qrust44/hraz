@@ -270,7 +270,8 @@ function addQuote() {
 
 /* ---------- akce ---------- */
 // Ve webové ukázce se nenaviguje doopravdy, stránky obstará ukázkový „prohlížeč“.
-function navTo(url) { if (globalThis.hrazDemo) hrazDemo.open(url); else location.replace(url); }
+// Jen na běžné webové adresy; cokoli jiného v odkazu brány (javascript:, data:…) se nepustí.
+function navTo(url) { if (!/^https?:\/\//i.test(url)) return; if (globalThis.hrazDemo) hrazDemo.open(url); else location.replace(url); }
 async function closeIt() {
   const res = await api.runtime.sendMessage({ type: 'gate-close', host }).catch(() => ({}));
   if (res?.stars) {
