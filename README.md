@@ -24,6 +24,10 @@ Navíc:
 - **Stavba hráze (volitelné)**: odměna podle obtížnosti: kláda za každou minutu soustředění (v hlubokém dvě), bonus za dokončení (minuty / 5, v hlubokém dvojnásob); mimo soustředění klidný čas v prohlížeči bez rozptylujících webů podle nejpřísnějšího stupně (blok ½, limit ⅓, nádech ¼, připomenutí ⅕ klády za minutu, max. 4 hodiny denně); celý den udržený blok +40 a limit +20 (nejvýš 2 seznamy, jen když byl člověk aspoň 30 min u počítače a pravidlo během dne nezmírnil); +3 klády za každé zavření na bráně (max. 10× denně). V Stavbě jde hráz postavit znovu (jen vzhled), v Nastavení → Data vynulovat celý postup. Hráz je z klád naskládaných do vazby jako hranice dřeva (z boku jsou vidět jejich čela). Každá kláda je z některého odemčeného dřeva a v Stavbě si vybereš, ze kterých stavět. S dalšími stupni přibudou kůly, lávka a zábradlí; vlajky, světla, zvířata, rostliny a obloha jsou odemykatelné dekorace. Nové klády do ní padají, když přibudou.
 - **Soukromí**: všechno zůstává v prohlížeči, nic se nikam neposílá.
 
+## Instalace
+- **Chrome / Edge / Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc)
+- **Firefox:** brzy na addons.mozilla.org
+
 ## Jak si to vyzkoušet hned (bez obchodu)
 1. Spusť `node build.mjs` (nebo použij hotové zipy ve složce `dist/`).
 2. **Chrome / Edge / Brave:** otevři `chrome://extensions`, zapni *Režim pro vývojáře*, klikni na *Načíst rozbalené* a vyber složku `dist/chrome`. Ze zipu ji nejdřív rozbal.
