@@ -11,10 +11,13 @@
   aside .brand { padding: 0 22px 26px; }
   aside nav { display: flex; flex-direction: column; }
   aside nav a { text-decoration: none; padding: 10px 22px; color: var(--muted); font-size: 17px; display: flex; gap: 12px; align-items: center; }
-  aside nav a::before { content: ""; width: 8px; height: 8px; background: transparent; }
+  aside nav a { position: relative; }
+  aside nav a::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: transparent; }
+  aside nav a .ni { flex: none; image-rendering: pixelated; opacity: .75; }
   aside nav a:hover { color: var(--text); }
-  aside nav a.on { color: var(--text); background: linear-gradient(90deg, #0a1d36, transparent); }
-  aside nav a.on::before { background: var(--blue2); }
+  aside nav a:hover .ni, aside nav a.on .ni { opacity: 1; }
+  aside nav a.on { color: var(--text); background: linear-gradient(90deg, color-mix(in srgb, var(--nc) 16%, transparent), transparent); }
+  aside nav a.on::before { background: var(--nc); }
   aside .bottom { margin-top: auto; padding: 0 22px; }
   .page-logs { flex: none; text-align: right; }
   .page-logs .ph { font-size: 34px; margin-top: 4px; }

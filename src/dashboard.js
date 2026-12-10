@@ -9,6 +9,20 @@ const PAGES = [
   { id: 'nastaveni' },
 ];
 
+// Pixelové ikonky v levém menu: každá stránka má svůj tvar a barvu, ať se člověk zorientuje na první pohled.
+const NAV_ICON = {
+  prehled: ['#7cc4ff', ['........', '......##', '......##', '...##.##', '...##.##', '##.##.##', '##.##.##', '##.##.##']],
+  weby: ['#6fd6a0', ['..####..', '.#.##.#.', '#..##..#', '########', '#..##..#', '.#.##.#.', '..####..', '........']],
+  plany: ['#ffd166', ['.#....#.', '########', '########', '#......#', '#.##.#.#', '#......#', '#.#.##.#', '########']],
+  stavba: ['#d99c55', ['..####..', '.#....#.', '#..##..#', '#.#..#.#', '#.#..#.#', '#..##..#', '.#....#.', '..####..']],
+  nastaveni: ['#b9a6ff', ['..#..#..', '.######.', '.##..##.', '###..###', '###..###', '.##..##.', '.######.', '..#..#..']],
+};
+function navIcon(id) {
+  const [c, rows] = NAV_ICON[id] || NAV_ICON.prehled;
+  let d = '';
+  rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === '#') d += `M${x} ${y}h1v1h-1z`; });
+  return `<svg class="ni" width="18" height="18" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="${c}" d="${d}"/></svg>`;
+}
 function route() {
   const f = state?.config.features || {};
   const visible = PAGES.filter((p) => !p.feature || f[p.feature]);
@@ -16,7 +30,7 @@ function route() {
   const toSupport = page === 'podpora'; // odkaz „Podpořit“ vede na sekci v nastavení
   if (toSupport) page = 'nastaveni';
   if (!visible.some((p) => p.id === page)) page = 'prehled';
-  $('nav').innerHTML = visible.map((p) => `<a href="#${p.id}" class="${p.id === page ? 'on' : ''}">${t(`nav.${p.id}`)}</a>`).join('');
+  $('nav').innerHTML = visible.map((p) => `<a href="#${p.id}" class="${p.id === page ? 'on' : ''}" style="--nc:${NAV_ICON[p.id]?.[0] || 'var(--blue2)'}">${navIcon(p.id)}<span>${t(`nav.${p.id}`)}</span></a>`).join('');
   document.querySelectorAll('[data-page]').forEach((el) => el.classList.toggle('hidden', el.dataset.page !== page));
   pxAll();
   if (toSupport) requestAnimationFrame(() => $('podporaSec').scrollIntoView({ block: 'start' }));
