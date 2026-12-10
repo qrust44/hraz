@@ -11,7 +11,7 @@ const T = {
   cs: {
     dash: ['Postav si hráz ze soustředění', 'Každá minuta soustředění je jedna kláda. Hráz roste od jediné klády až po celé vodní dílo.'],
     woods: ['Sbírej 22 dřev a 40 dekorací', 'Od vrby po lávu a diamant, k tomu pár tajných. Prostředí, vlajky, zvířata a polární záře pro tvou hráz.'],
-    pop: ['Soustředění na jedno kliknutí', 'Vyber, jak dlouho, zmáčkni start a rozptylující weby zůstanou zavřené, dokud nebudeš hotový(á).'],
+    pop: ['Soustředění na jedno kliknutí', 'Vyber, jak dlouho, zmáčkni start a rozptylující weby zůstanou zavřené až do konce.'],
     tile: 'Postav si hráz proti rozptýlení.',
   },
 };
