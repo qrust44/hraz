@@ -38,6 +38,12 @@
   .feat .pxbox { padding: 18px; }
   .feat h3 { margin: 0 0 8px; font-size: 20px; }
   .feat p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 15px; }
+  .unl { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+  .unl > div { padding: 12px 6px 10px; text-align: center; display: grid; justify-items: center; gap: 4px; align-content: start; }
+  .unl img { image-rendering: pixelated; width: 56px; height: 56px; object-fit: contain; }
+  .unl .n { font-size: 14px; line-height: 1.25; }
+  .unl .c { font-size: 12px; color: var(--muted); }
+  .unl .lk .n { color: var(--rc); }
   .shots { display: grid; gap: 40px; }
   .shot { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: center; }
   .shot:nth-child(even) { grid-template-columns: 1.6fr 1fr; }
@@ -73,13 +79,14 @@
     .shot:nth-child(even) .txt { order: 0; }
     .feat { grid-template-columns: 1fr 1fr; }
     .hero h1 { font-size: 46px; }
+    .unl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .hero .dam { height: 300px; }
     /* na mobilu je hráz hned pod nadpisem, ať je vidět na první obrazovce */
     .hero { gap: 0; }
     .hero > div:first-child { display: contents; }
     .hero h1 { order: 0; } .hero .dam { order: 1; margin: 4px 0 24px; } .hero .lead { order: 2; } .hero .cta { order: 3; } .hero .note { order: 4; }
   }
-  @media (max-width: 520px) { .feat { grid-template-columns: 1fr; } .hero h1 { font-size: 38px; } .hero .dam { height: 230px; } }
+  @media (max-width: 520px) { .feat { grid-template-columns: 1fr; } .unl { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero h1 { font-size: 38px; } .hero .dam { height: 230px; } }
 </style>
 </head>
 <body>
@@ -103,6 +110,12 @@
     <h2 data-t="levelsT"></h2>
     <p class="sub" data-t="levelsS"></p>
     <div class="feat" id="feat"></div>
+  </section>
+
+  <section>
+    <h2 data-t="unlT"></h2>
+    <p class="sub" data-t="unlS"></p>
+    <div class="unl" id="unl"></div>
   </section>
 
   <section>
@@ -143,6 +156,7 @@ const TX = {
     lead: 'Hraz stops you before distracting sites open. It asks, makes you breathe, keeps your limits or closes the site. Every minute of focus adds a log to your pixel dam.',
     chrome: 'Add to Chrome', firefox: 'Add to Firefox', soon: 'soon', demo: 'Try the demo',
     free: 'Free. No account, no subscription, no tracking.',
+    unlT: 'What focus unlocks', unlS: 'Hraz has no shop. Every log comes from focus, and logs slowly unlock 22 woods, 33 decorations and 36 medals for your dam. The first ones arrive in your first hour, the rarest take months, and some stay a secret until you get there.',
     levelsT: 'Four levels, your choice', levelsS: 'Put sites into lists and pick how strict Hraz is with each one. During a focus session the lists you pick close completely, whatever their level.',
     f: [['Nudge', 'A gentle question before the site opens: do you really want to go there?'],
         ['Breathe', 'A calm breathing wave first. A little longer with every visit of the day.'],
@@ -168,6 +182,7 @@ const TX = {
     lead: 'Hraz tě zastaví dřív, než se otevře rozptylující web. Zeptá se, nechá tě nadechnout, pohlídá limit nebo web zavře. Každá minuta soustředění přidá kládu do tvé pixelové hráze.',
     chrome: 'Přidat do Chrome', firefox: 'Přidat do Firefoxu', soon: 'brzy', demo: 'Vyzkoušet demo',
     free: 'Zdarma. Bez účtu, bez předplatného, bez sledování.',
+    unlT: 'Co soustředěním odemkneš', unlS: 'Hraz nemá žádný obchod. Každá kláda je ze soustředění a klády postupně odemykají 22 dřev, 33 dekorací a 36 medailí pro tvou hráz. První přijdou hned v první hodině, ty nejvzácnější trvají měsíce a některé zůstanou tajemstvím, dokud k nim nedojdeš.',
     levelsT: 'Čtyři stupně, vybíráš ty', levelsS: 'Rozděl weby do seznamů a každému nastav, jak přísný má Hraz být. Během soustředění se vybrané seznamy zavřou úplně, bez ohledu na stupeň.',
     f: [['Připomenutí', 'Jemná otázka před otevřením: opravdu tam chceš jít?'],
         ['Nádech', 'Nejdřív klidná dechová vlna. S každou další návštěvou o něco delší.'],
@@ -201,6 +216,15 @@ function render(L) {
   document.getElementById('cta').innerHTML = btn('chrome', 'solid') + btn('firefox', '') + `<a class="btn" href="demo/">${T.demo}</a>`;
   document.getElementById('feat').innerHTML = T.f.map(([h, p], i) => `<div class="pxbox"><h3>${h}</h3><p>${p}</p></div>`).join('');
   renderSupport(T);
+  // ochutnávka odměn: první barevně, vzácnější jen jako siluety, nejvzácnější jako otazník
+  setLang(L);
+  const UNL = [['w', 'willow', 1], ['d', 'duck', 1], ['w', 'pine', 1], ['w', 'oak'], ['d', 'heron'], ['d', 'fox'], ['w', 'emerald'], ['d', 'swan'], ['w', 'void']];
+  document.getElementById('unl').innerHTML = UNL.map(([k, id, on]) => {
+    const it = (k === 'w' ? WOODS : DECOS).find((x) => x.id === id);
+    const img = k === 'w' ? woodImg(it, !!on, 56) : decoImg(id, !!on, 56);
+    const name = on ? (k === 'w' ? woodName(it) : t('deco')[id]) : it.secret ? '???' : t('rarity')[it.rar];
+    return `<div class="pxbox ${on ? '' : 'lk'}" style="--rc:${RARITY[it.rar]}">${img}<span class="n">${esc(name)}</span><span class="c">${fmtLogs(it.cost)}</span></div>`;
+  }).join('');
   document.getElementById('shots').innerHTML = T.s.map(([img, h, p]) => `<div class="shot"><div class="txt"><h3>${h}</h3><p>${esc(p)}</p></div><img src="store/${L}/${img}.png" width="1280" height="800" alt="${esc(h)}"></div>`).join('');
 }
 // Podpora: Buy Me a Coffee vždy první, pak Liberapay, pak krypto (adresy z APP.SUPPORT).

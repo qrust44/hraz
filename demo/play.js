@@ -8,14 +8,14 @@ const PLAY_TXT = {
     title: 'Dam playground',
     lead: 'Only here in the demo you can build the dam yourself. Make it bigger and watch it hold back the distractions that float over a small one.',
     size: 'Size', woods: 'Woods', decos: 'Decorations',
-    more: (w, d) => `In the extension you earn ${w} more woods, from oak to lava and diamond (and a few secret ones), plus ${d} more decorations, only by focusing.`,
+    more: (w, d) => `${w} more woods and ${d} more decorations wait in the extension. You earn them only by focusing:`,
     stage: (i, n) => `Stage ${i} of ${n}`,
   },
   cs: {
     title: 'Pískoviště hráze',
     lead: 'Jen tady v ukázce si hráz postavíš sám. Zvětši ji a sleduj, jak zadrží rozptýlení, která malou hráz přeplavou.',
     size: 'Velikost', woods: 'Dřeva', decos: 'Dekorace',
-    more: (w, d) => `V rozšíření si dalších ${w} dřev, od dubu po lávu a diamant (a pár tajných), a ${d} dalších dekorací vyděláš jen soustředěním.`,
+    more: (w, d) => `V rozšíření čeká dalších ${w} dřev a ${d} dekorací. Vyděláš si je jen soustředěním:`,
     stage: (i, n) => `Stupeň ${i} z ${n}`,
   },
 };
@@ -42,7 +42,13 @@ function playRender() {
   $p('playSizeL').textContent = T.size;
   $p('playWoodsL').textContent = T.woods;
   $p('playDecosL').textContent = T.decos;
-  $p('playMore').textContent = T.more(WOODS.length - PLAY_WOODS.length, DECOS.length - PLAY_DECOS.length);
+  // co v ukázce není: jen siluety se vzácností a počtem klád, ať je na co se těšit
+  const LOCKED = [['w', 'oak'], ['d', 'heron'], ['d', 'fox'], ['w', 'emerald'], ['d', 'swan'], ['w', 'void']];
+  $p('playMore').innerHTML = `<span>${escapeHtml(T.more(WOODS.length - PLAY_WOODS.length, DECOS.length - PLAY_DECOS.length))}</span><span class="lockrow">${LOCKED.map(([k, id]) => {
+    const it = (k === 'w' ? WOODS : DECOS).find((x) => x.id === id);
+    const nm = it.secret ? '???' : t('rarity')[it.rar];
+    return `<span title="${escapeHtml(nm)} · ${escapeHtml(fmtLogs(it.cost))}">${k === 'w' ? woodImg(it, false, 40) : decoImg(id, false, 40)}<i style="color:${RARITY[it.rar]}">${escapeHtml(nm)}</i><i>${escapeHtml(fmtLogs(it.cost))}</i></span>`;
+  }).join('')}</span>`;
   const li = levelInfo(play.logs);
   $p('playStage').innerHTML = `<b>${escapeHtml(li.name)}</b> <span class="muted">· ${escapeHtml(T.stage(li.index + 1, LEVELS.length))} · ${escapeHtml(fmtLogs(play.logs))}</span>`;
   $p('playRange').value = play.logs;

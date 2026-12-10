@@ -54,6 +54,13 @@
   .pick img { image-rendering: pixelated; }
   .pick.on { color: var(--text); --bc: var(--bone); background: #14202f; }
   .pick:not(.on) img { opacity: .45; }
+  .play-more { line-height: 1.5; }
+  .lockrow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .lockrow > span { display: grid; justify-items: center; gap: 2px; padding: 8px 2px 6px; background: #0a1422; }
+  .lockrow img { image-rendering: pixelated; width: 40px; height: 40px; object-fit: contain; }
+  .lockrow i { font-style: normal; font-size: 11px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+  .lockrow i + i { color: var(--faint, #5f7896); }
+  @media (max-width: 420px) { .lockrow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 860px) { .play-g { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -91,7 +98,7 @@
         </div>
         <div class="grp"><div class="label" id="playWoodsL"></div><div class="picks" id="playWoods"></div></div>
         <div class="grp"><div class="label" id="playDecosL"></div><div class="picks" id="playDecos"></div></div>
-        <p class="small faint" id="playMore"></p>
+        <div class="small muted play-more" id="playMore"></div>
       </div>
     </div>
   </section>

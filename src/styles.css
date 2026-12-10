@@ -29,6 +29,8 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* Pixelify kreslí ligatury fi/fl rozbitě („Arst“), proto je vypínáme všude. */
+*, ::before, ::after { font-variant-ligatures: none !important; }
 body { font: 400 16.5px/1.5 var(--body); color: var(--text); background: var(--bg); }
 ::selection { background: var(--blue); color: #fff; }
 
