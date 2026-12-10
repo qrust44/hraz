@@ -125,7 +125,7 @@ function done(el) {
     <p class="lead">${f.rewards ? t('w.doneLeadR') : t('w.doneLead')}</p>
     <div class="panel">
       <h3 style="margin-bottom:6px">${t('w.tipTitle')}</h3>
-      <p class="muted">${t('w.tip')}${f.focus ? t('w.tipFocus') : t('w.tipSite')}</p>
+      <p class="muted">${t('w.tip')}${f.focus ? t('w.tipFocus') : ''}</p>
     </div>`;
   $('next').textContent = t('w.openDash');
 }

@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const show = (id, on) => $(id).classList.toggle('hidden', !on);
 let picked = { minutes: null, groupIds: null };
-let state, tabHost = '', dam = null, lang = null;
+let state, dam = null, lang = null;
 
 async function render() {
   state = await loadAll();
@@ -18,7 +18,7 @@ async function render() {
     const wk = JSON.stringify([config.settings.buildWoods ?? null, config.settings.deco ?? null]);
     DAM_CFG = config;
     if (dam && dam.wk !== wk) { dam.wk = wk; dam.refresh(); }
-    if (!dam) (dam = mountDam($('dam'), dl, { p: 2, h: 112, cx: 0.62, key: 'hraz-dam-seen-popup' })).wk = wk;
+    if (!dam) (dam = mountDam($('dam'), dl, { p: 2, h: 96, cx: 0.62, key: 'hraz-dam-seen-popup' })).wk = wk;
     else dam.set(dl);
   }
 
@@ -28,7 +28,6 @@ async function render() {
   show('focusRun', running);
   if (running) renderRunning(focus); else if (f.focus) renderIdle();
 
-  renderSite();
 
   const td = today(stats);
   const cells = [[fmtMin(td.distract), t('st.distract'), 'dist'], [`${td.resisted}×`, t('st.resisted'), 'res']];
@@ -115,51 +114,6 @@ function renderRunning(focus) {
   show('stopBtn', !!s && !focus.deep);
 }
 
-function renderSite() {
-  const card = $('siteCard');
-  if (!state.config.onboarded || !tabHost) { show('siteCard', false); return; }
-  show('siteCard', true);
-  const st = siteStatus(state, tabHost);
-  const groups = state.config.groups;
-  const deep = computeFocus(state).deep;
-  const ownGroup = groups.find((g) => g.domains.some((d) => hostMatches(tabHost, d)));
-  let html, key;
-  if (ownGroup) {
-    const passLeft = st?.passed ? st.passUntil - Date.now() : 0;
-    key = ['own', ownGroup.id, ownGroup.level, deep, passLeft > 0 ? fmtClock(passLeft) : '', LANG].join('|');
-    html = `<div class="label"><span>${t('p.thisSite')}</span><span>${escapeHtml(ownGroup.name)}</span></div>
-      <div class="host">${escapeHtml(tabHost)}</div>
-      ${passLeft > 0 ? `<div class="row spread" style="margin-bottom:12px"><span class="small muted">${t('p.passLeft', fmtClock(passLeft))}</span><button class="sm" id="endPass">${t('p.leaveNow')}</button></div>` : ''}
-      ${levelPickerHtml(ownGroup.id, ownGroup.level, state.config.features)}
-      <p class="tiny faint" style="margin-top:8px">${deep ? t('p.deepLocked') : escapeHtml(levelDesc(ownGroup.level)) + t('p.wholeList')}</p>`;
-  } else {
-    key = ['add', groups.map((g) => g.id + g.name).join(), LANG].join('|');
-    html = `<div class="label"><span>${t('p.thisSite')}</span></div>
-      <div class="host">${escapeHtml(tabHost)}</div>
-      <p class="small muted" style="margin-bottom:10px">${t('p.addPrompt')}</p>
-      <div class="chips">${groups.map((g) => `<span class="chip" data-add="${g.id}">${escapeHtml(g.name)}</span>`).join('')}
-      <span class="chip" data-add="__new">${t('p.newList')}</span></div>`;
-  }
-  if (card.dataset.k === key) return;
-  card.dataset.k = key;
-  card.innerHTML = html;
-  card.querySelectorAll('.lvl').forEach((x) => x.onclick = async () => {
-    if (deep) return;
-    ownGroup.level = x.dataset.level;
-    await saveConfig(state.config);
-  });
-  const ep = $('endPass');
-  if (ep) ep.onclick = async () => { await api.runtime.sendMessage({ type: 'pass-end', host: tabHost }); window.close(); };
-  card.querySelectorAll('[data-add]').forEach((c) => c.onclick = async () => {
-    const domain = cleanDomain(tabHost);
-    if (!domain) return;
-    let g = groups.find((x) => x.id === c.dataset.add);
-    if (!g) { g = newGroup(domain, '', [], defaultLevel(state.config.features)); groups.push(g); }
-    g.domains.push(domain);
-    await saveConfig(state.config);
-  });
-}
-
 $('startBtn').onclick = async () => {
   const now = Date.now();
   state.config.lastGroups = picked.groupIds;
@@ -189,13 +143,6 @@ async function checkPerm() {
 $('grantBtn').onclick = async () => { await api.permissions.request({ origins: ['<all_urls>'] }); checkPerm(); };
 
 (async () => {
-  try {
-    const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-    const url = tab?.url || '';
-    tabHost = hostOf(url);
-    // Když je karta na bráně Hrazu, ukaž web, na který vede.
-    if (!tabHost && url.startsWith(api.runtime.getURL('gate.html'))) tabHost = hostOf((url.split('#')[1] || '').replace(/^!/, ''));
-  } catch { /* nic */ }
   await render();
   checkPerm();
   setInterval(render, 1000);
