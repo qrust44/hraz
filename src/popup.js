@@ -75,11 +75,16 @@ function renderDuration() {
   r.style.setProperty('--fc', c); $('durVal').style.color = c;
   pxSet($('durVal'), fmtMin(picked.minutes));
   $('durExact').classList.toggle('hidden', !any);
+  // kolik klád za celé soustředění: minuta = kláda (v hlubokém dvě) + bonus za dokončení, stejně jako v background.js
+  const est = state.config.features.rewards ? (picked.minutes + Math.round(picked.minutes / 5)) * ($('deep').checked ? 2 : 1) : 0;
+  $('durLogs').classList.toggle('hidden', !est);
+  if (est) $('durLogs').innerHTML = t('p.estLogs', est);
   if (any && document.activeElement !== $('durH') && document.activeElement !== $('durM')) {
     $('durH').value = Math.floor(picked.minutes / 60); $('durM').value = picked.minutes % 60;
   }
 }
 $('durRange').oninput = () => { picked.minutes = +$('durRange').value; renderDuration(); };
+$('deep').addEventListener('change', () => renderDuration());
 $('durH').onchange = $('durM').onchange = () => {
   picked.minutes = Math.min(1440, Math.max(5, (+$('durH').value || 0) * 60 + (+$('durM').value || 0)));
   renderDuration();
