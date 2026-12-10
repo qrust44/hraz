@@ -427,7 +427,8 @@ function chosenDecos(cfg, logs) {
   const pick = cfg?.settings?.deco || {}, out = {};
   for (const [slot, kind] of Object.entries(DECO_SLOTS)) {
     const got = DECOS.filter((d) => d.slot === slot && logs >= d.cost), p = pick[slot];
-    if (kind === 'one') out[slot] = p === 'none' ? null : got.find((d) => d.id === p)?.id ?? got[got.length - 1]?.id ?? null;
+    // prostředí se samo nepřepíná: bez volby je noc (nová prostředí se jen označí jako nová)
+    if (kind === 'one') out[slot] = p === 'none' ? null : got.find((d) => d.id === p)?.id ?? (slot === 'scene' ? null : got[got.length - 1]?.id ?? null);
     else out[slot] = Array.isArray(p) ? got.filter((d) => p.includes(d.id)).map((d) => d.id) : got.map((d) => d.id);
   }
   return out;

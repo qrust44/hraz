@@ -735,6 +735,15 @@ function mountDam(host, logs, opts = {}) {
       const want = f.sink != null ? surf - Math.ceil(h / 2) + f.sink : Math.min(surf - Math.ceil(h / 2) + Math.sin(now / 650 + f.ph), dTop - h);
       f.y = f.y == null ? want : f.y + (want - f.y) * Math.min(1, dt / 160);
       const ty = Math.round(f.y);
+      // tmavý obrys nad hladinou, ať se ikonka neztratí ve vodě ani na pozadí
+      const solid = (rx, ry) => rx >= 0 && ry >= 0 && rx < w && ry < h && sp.rows[ry][rx] !== '.';
+      for (let ry = -1; ry <= h; ry++) for (let rx = -1; rx <= w; rx++) {
+        if (solid(rx, ry) || !(solid(rx - 1, ry) || solid(rx + 1, ry) || solid(rx, ry - 1) || solid(rx, ry + 1))) continue;
+        const X = sx + rx, Y = ty + ry;
+        if (X < 0 || X >= W || Y < 0 || Y >= g.y0 || Y > (X <= g.cx ? yw : yd) || lb[Y * W + X]) continue;
+        const i = Y * W + X, c = frame[i];
+        frame[i] = u32(mixRgb([c & 255, (c >> 8) & 255, (c >> 16) & 255], [6, 12, 22], 0.62));
+      }
       sp.rows.forEach((row, ry) => {
         const Y = ty + ry;
         if (Y < 0 || Y >= g.y0) return;

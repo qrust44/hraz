@@ -27,6 +27,8 @@
   .hero h1 { font-size: 64px; line-height: 1.05; margin: 0 0 18px; }
   .hero .lead { font-size: 20px; color: var(--muted); line-height: 1.55; margin: 0 0 28px; }
   .hero .dam { height: 340px; position: relative; box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line); overflow: hidden; }
+  .damfig { margin: 0; }
+  .damfig figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--faint, #6f86a3); }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
   .cta a { text-decoration: none; }
   .cta .soon { opacity: .55; pointer-events: none; }
@@ -85,7 +87,7 @@
     /* na mobilu je hráz hned pod nadpisem, ať je vidět na první obrazovce */
     .hero { gap: 0; }
     .hero > div:first-child { display: contents; }
-    .hero h1 { order: 0; } .hero .dam { order: 1; margin: 4px 0 24px; } .hero .lead { order: 2; } .hero .cta { order: 3; } .hero .note { order: 4; }
+    .hero h1 { order: 0; } .hero .damfig { order: 1; margin: 4px 0 24px; } .hero .lead { order: 2; } .hero .cta { order: 3; } .hero .note { order: 4; }
   }
   @media (max-width: 520px) { .feat { grid-template-columns: 1fr; } .unl { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero h1 { font-size: 38px; } .hero .dam { height: 230px; } }
 </style>
@@ -104,7 +106,7 @@
       <div class="cta" id="cta"></div>
       <div class="note" data-t="free"></div>
     </div>
-    <div class="dam" id="dam"></div>
+    <figure class="damfig"><div class="dam" id="dam"></div><figcaption data-t="damCap"></figcaption></figure>
   </div>
 
   <section>
@@ -114,13 +116,13 @@
   </section>
 
   <section>
-    <h2 data-t="unlT"></h2>
-    <p class="sub" data-t="unlS"></p>
-    <div class="unl" id="unl"></div>
+    <div class="shots" id="shots"></div>
   </section>
 
   <section>
-    <div class="shots" id="shots"></div>
+    <h2 data-t="unlT"></h2>
+    <p class="sub" data-t="unlS"></p>
+    <div class="unl" id="unl"></div>
   </section>
 
   <section>
@@ -157,6 +159,7 @@ const TX = {
     lead: 'Hraz stops you before distracting sites open. It asks, makes you breathe, keeps your limits or closes the site. Every minute of focus adds a log to your pixel dam.',
     chrome: 'Add to Chrome', firefox: 'Add to Firefox', soon: 'soon', demo: 'Try the demo',
     free: 'Free. No account, no subscription, no tracking.',
+    damCap: 'The icons drifting in from the left are distractions: messages, videos, feeds. While you focus, the dam holds them back.',
     unlT: 'What focus unlocks', unlS: 'Hraz has no shop. Logs cannot be bought, only earned by focusing and resisting, and they slowly unlock 22 woods, 36 medals and 40 decorations and scenes for your dam: from clouds to a winter night or a blood moon. The first ones arrive in your first hour, the rarest take months, and some stay a secret until you get there.',
     levelsT: 'Four levels, your choice', levelsS: 'Put sites into lists and pick how strict Hraz is with each one. During a focus session the lists you pick close completely, whatever their level.',
     f: [['Nudge', 'A gentle question before the site opens: do you really want to go there?'],
@@ -165,10 +168,10 @@ const TX = {
         ['Block', 'The site is simply closed. No way around it.']],
     s: [['1-breathe', 'Take a breath first', 'Before a distracting site opens, a slow wave runs across the screen. Often that is all it takes to change your mind.'],
         ['3-decide', 'Decide on purpose', 'Say why you are going and pick how many minutes you want. The overview later shows what really pulls you in.'],
-        ['2-dam', 'Watch your dam grow', 'Every minute of focus is a log. You also earn for closing a site instead of opening it, for quiet time away from your lists and for keeping a block or limit all day. The stricter the rule, the bigger the reward. The dam grows through seven stages, from a single log to a full waterworks.'],
-        ['4-collection', 'Collect woods and decorations', 'Unlock rare woods like lava or diamond (the rarest stay unknown until you get there), and decorate your dam with flags, lights, animals and northern lights. Want to show a friend? Share a picture of it in one click.'],
         ['5-focus', 'Focus in one click', 'Pick how long, press start, and distracting sites stay closed until you are done. Deep focus has no breaks and earns double logs.'],
-        ['6-mini-game', 'Earn a few more minutes', 'Hit your limit? Play a 30-second mini game, then pick how many extra minutes you want. Each one gets harder during the day.']],
+        ['6-mini-game', 'Earn a few more minutes', 'Hit your limit? Play a 30-second mini game, then pick how many extra minutes you want. Each one gets harder during the day.'],
+        ['2-dam', 'Watch your dam grow', 'Every minute of focus is a log. You also earn for closing a site instead of opening it, for quiet time away from your lists and for keeping a block or limit all day. The stricter the rule, the bigger the reward. The dam grows through seven stages, from a single log to a full waterworks.'],
+        ['4-collection', 'Collect woods and decorations', 'Unlock rare woods like lava or diamond (the rarest stay unknown until you get there), and decorate your dam with flags, lights, animals and northern lights. Want to show a friend? Share a picture of it in one click.']],
     privT: 'Private by design', privS: 'Hraz has no server and collects no data. Your lists, settings and statistics stay in your browser.', privL: 'Privacy policy',
     supT: 'Free, forever', supS: 'No premium tier, no locked features, no ads. If Hraz helps you, the ♥ Support me button is at the bottom of the page.',
     supBtn: '♥ Support me', supDlgT: 'Support me', close: 'Close', madeBy: 'Made by', and: 'and',
@@ -183,6 +186,7 @@ const TX = {
     lead: 'Hraz tě zastaví dřív, než se otevře rozptylující web. Zeptá se, nechá tě nadechnout, pohlídá limit nebo web zavře. Každá minuta soustředění přidá kládu do tvé pixelové hráze.',
     chrome: 'Přidat do Chromu', firefox: 'Přidat do Firefoxu', soon: 'brzy', demo: 'Vyzkoušet demo',
     free: 'Zdarma. Bez účtu, bez předplatného, bez sledování.',
+    damCap: 'Ikonky, které připlouvají zleva, jsou rozptýlení: zprávy, videa, sociální sítě. Když se soustředíš, hráz je zadrží.',
     unlT: 'Co soustředěním odemkneš', unlS: 'Hraz nemá žádný obchod. Klády se nedají koupit, jen vydělat soustředěním a odoláváním, a postupně odemykají 22 dřev, 36 medailí a 40 dekorací a prostředí pro tvou hráz: od mraků po zimní noc nebo rudý měsíc. První přijdou hned v první hodině, ty nejvzácnější trvají měsíce a některé zůstanou tajemstvím, dokud k nim nedojdeš.',
     levelsT: 'Čtyři stupně, vybíráš ty', levelsS: 'Rozděl weby do seznamů a každému nastav, jak přísný má Hraz být. Během soustředění se vybrané seznamy zavřou úplně, bez ohledu na stupeň.',
     f: [['Připomenutí', 'Jemná otázka před otevřením: opravdu tam chceš jít?'],
@@ -191,10 +195,10 @@ const TX = {
         ['Blok', 'Web je prostě zavřený. Žádná zadní vrátka.']],
     s: [['1-breathe', 'Nejdřív se nadechni', 'Než se rozptylující web otevře, přejede přes obrazovku pomalá vlna. Často to stačí na rozmyšlenou.'],
         ['3-decide', 'Rozhoduj se vědomě', 'Řekni, proč tam jdeš, a vyber, kolik minut chceš. Přehled ti pak ukáže, co tě doopravdy táhne.'],
-        ['2-dam', 'Sleduj, jak hráz roste', 'Každá minuta soustředění je kláda. Další vyděláš za zavření webu místo jeho otevření, za klidný čas mimo tvoje seznamy a za blok nebo limit udržený celý den. Čím přísnější pravidlo, tím větší odměna. Hráz projde sedmi etapami, od jediné klády po vodní dílo.'],
-        ['4-collection', 'Sbírej dřeva a dekorace', 'Odemkni vzácná dřeva, jako je láva nebo diamant (ta nejvzácnější zůstanou neznámá, dokud k nim nedojdeš), a ozdob hráz vlajkami, světly, zvířaty a polární září. Chceš ji ukázat kamarádům? Obrázek nasdílíš jedním klikem.'],
         ['5-focus', 'Soustředění na jedno kliknutí', 'Vyber, jak dlouho, zmáčkni start a rozptylující weby zůstanou zavřené. Hluboké soustředění nemá pauzy a dává dvakrát víc klád.'],
-        ['6-mini-game', 'Získej pár minut navíc', 'Došel limit? Zahraj si 30sekundovou minihru a pak si vyber, kolik minut navíc chceš. Každá další je během dne těžší.']],
+        ['6-mini-game', 'Získej pár minut navíc', 'Došel limit? Zahraj si 30sekundovou minihru a pak si vyber, kolik minut navíc chceš. Každá další je během dne těžší.'],
+        ['2-dam', 'Sleduj, jak hráz roste', 'Každá minuta soustředění je kláda. Další vyděláš za zavření webu místo jeho otevření, za klidný čas mimo tvoje seznamy a za blok nebo limit udržený celý den. Čím přísnější pravidlo, tím větší odměna. Hráz projde sedmi etapami, od jediné klády po vodní dílo.'],
+        ['4-collection', 'Sbírej dřeva a dekorace', 'Odemkni vzácná dřeva, jako je láva nebo diamant (ta nejvzácnější zůstanou neznámá, dokud k nim nedojdeš), a ozdob hráz vlajkami, světly, zvířaty a polární září. Chceš ji ukázat kamarádům? Obrázek nasdílíš jedním klikem.']],
     privT: 'Soukromí především', privS: 'Hraz nemá žádný server a nesbírá žádná data. Seznamy, nastavení i statistiky zůstávají v tvém prohlížeči.', privL: 'Zásady ochrany soukromí',
     supT: 'Navždy zdarma', supS: 'Žádná prémiová verze, žádné zamčené funkce, žádné reklamy. Jestli ti Hraz pomáhá, tlačítko ♥ Podpoř mě najdeš dole na stránce.',
     supBtn: '♥ Podpoř mě', supDlgT: 'Podpoř mě', close: 'Zavřít', madeBy: 'Vytvořili', and: 'a',
@@ -253,7 +257,8 @@ DAM_CFG = { settings: {} };
 const damEl = document.getElementById('dam');
 // hotová hráz, ale jen z běžných dřev a dekorací: vzácné si člověk má vydělat a mají zůstat překvapením
 const heroWoods = WOODS.filter((w) => w.rar === 'common' || w.rar === 'uncommon');
-const heroDeco = { flag: 'flag-blue', light: 'lamp-warm', critter: ['duck', 'frog', 'owl'], plant: ['reeds', 'lilies', 'mushrooms'], sky: ['fireflies', 'clouds'] };
+// úvodní hráz schválně skoro bez ozdob: má být hned jasné, že je to hráz a ikonky před ní jsou rozptýlení
+const heroDeco = { scene: null, flag: null, light: null, critter: [], plant: ['reeds'], sky: [] };
 mountDam(damEl, 26000, { p: 2, h: damEl.clientHeight || 340, cx: 0.5, woods: heroWoods, deco: heroDeco });
 </script>
 </body>
