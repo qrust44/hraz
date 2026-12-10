@@ -78,12 +78,14 @@ async function tick() {
   }
 
   // Kde uživatel právě je (aktivní karta, okno v popředí, není nečinný)?
+  let here = '';
   try {
     const idle = api.idle ? await api.idle.queryState(60) : 'active';
     const win = await api.windows.getLastFocused({ populate: true });
     if (idle === 'active' && win?.focused) {
       const tab = win.tabs.find((x) => x.active);
       const host = hostOf(tab?.url || '');
+      here = host;
       const counted = new Set();
       for (const g of state.config.groups) {
         if (host && g.domains.some((d) => hostMatches(host, d))) { t.usage[g.id] = (t.usage[g.id] || 0) + 1; addHour(state.stats, 'usage', g.id, 1); counted.add(g.id); }
@@ -103,12 +105,24 @@ async function tick() {
     }
   } catch { /* okno nemusí existovat */ }
 
+  // Propustka běží jen, když máš web opravdu před sebou. Odskočíš do jiné karty, okna nebo programu,
+  // nebo jsi od počítače pryč: čas propustky stojí, ať se web po návratu hned nezavře a nedýchá se znovu.
+  // Nejvýš ale PASS_AWAY_MAX minut, pak propustka normálně doběhne.
+  const away = (await api.storage.local.get('passAway')).passAway || {};
+  for (const [d, until] of Object.entries(state.passes)) {
+    if (until <= now) continue;
+    if (here && hostMatches(here, d)) continue;
+    if ((away[d] || 0) >= APP.PASS_AWAY_MAX) continue;
+    state.passes[d] = until + 60000;
+    away[d] = (away[d] || 0) + 1;
+  }
   // propustky, které už vypršely, smazat
   const passes = Object.fromEntries(Object.entries(state.passes).filter(([, until]) => until > now));
+  const passAway = Object.fromEntries(Object.entries(away).filter(([d]) => d in passes));
 
   if (state.session && now >= state.session.end) await finishSession(state);
   awardAchievements(state);
-  await api.storage.local.set({ stats: state.stats, passes });
+  await api.storage.local.set({ stats: state.stats, passes, passAway });
   await applyRules();
 }
 
@@ -221,7 +235,10 @@ async function handle(msg) {
         t.intentsG ??= {}; const ig = t.intentsG[st.group.id] ??= {}; ig[msg.intent] = (ig[msg.intent] || 0) + 1;
       }
       state.passes[st.domain] = Date.now() + Math.min(15, Math.max(1, Math.round(+msg.minutes) || 1)) * 60000;
-      await api.storage.local.set({ stats: state.stats, passes: state.passes });
+      // nová propustka = nové počítání času mimo web
+      const pa = (await api.storage.local.get('passAway')).passAway || {};
+      delete pa[st.domain];
+      await api.storage.local.set({ stats: state.stats, passes: state.passes, passAway: pa });
       await applyRules();
       return { ok: true };
     }

@@ -11,6 +11,7 @@ var APP = {
     ln: 'lno1zrxq8pjw7qjlm68mtp7e3yvxee4y5xrgjhhyf2fxhlphpckrvevh50u0qf8wf4dr6hkqmts2jhgcpwdnfqpcraqlqqwqqjk7s42kkpkn8n5jyqsrgzxysd2hzugpf3n3v3vj4zccx5nl9xp54lshmfzvna29kjn2gx5sqvchwf4kwq4lnlh5cn5zmdhherp30zje34wzvhm3252aty7mv6ly3sslpwxmreafwe9sgcw8uq2wy66mereeqtlxwj92lucxztn8hpph78mg3mka9cevx8ghneelfws8vq7c20qlkqqstprv3gz5ewcy5sage5cc05n9yq',
     xmr: '88o72i7Kh4nXmn4V6BA5sFc8zXgGzRp5CGmpEByrwvv6Dcmt3yEtfYXfVssFcgQpZRZvhoqNBDXdkYFj7MGzhfnjHdg49Rv',
   },
+  PASS_AWAY_MAX: 60,    // propustka stojí, když nejsi na webu (jiná karta, okno, program), nejvýš tolik minut
   RESIST_STARS: 3,      // klády za to, že stránku zavřeš
   RESIST_DAILY_CAP: 10, // za kolik odolání denně se klády dávají
   // Odměny rostou s tím, jak těžké je pravidlo dodržet: připomenutí < nádech < limit < blok < soustředění < hluboké soustředění.
