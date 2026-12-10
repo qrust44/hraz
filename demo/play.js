@@ -1,8 +1,8 @@
-/* Hraz – webová ukázka: pískoviště hráze. Jen tady si můžeš hráz nastavit sám (velikost, pár běžných dřev
+/* Hraz – webová ukázka: pískoviště hráze. Jen tady si můžeš hráz nastavit podle sebe (velikost, pár běžných dřev
    a dekorací). Vzácná dřeva a lepší dekorace jsou jen v rozšíření, za soustředění. Nic se neukládá do dat ukázky. */
-const PLAY_WOODS = ['willow', 'aspen', 'birch', 'pine', 'spruce', 'alder'];
+const PLAY_WOODS = ['willow', 'aspen', 'spruce', 'pine', 'birch', 'alder'];
 const PLAY_DECOS = ['reeds', 'lilies', 'duck', 'frog', 'flag-blue', 'lamp-warm'];
-const PLAY_STEPS = [15, 120, 400, 900, 1800, 3600, 5000]; // jedna hodnota pro každý stupeň hráze
+const PLAY_STEPS = [15, 120, 400, 900, 1800, 3600, 5000]; // jedna hodnota pro každou etapu hráze
 const PLAY_TXT = {
   en: {
     title: 'Dam playground',
@@ -13,10 +13,10 @@ const PLAY_TXT = {
   },
   cs: {
     title: 'Pískoviště hráze',
-    lead: 'Jen tady v ukázce si hráz postavíš sám. Zvětši ji a sleduj, jak zadrží rozptýlení, která malou hráz přeplavou.',
+    lead: 'Jen tady v ukázce si můžeš hráz postavit podle sebe. Zvětši ji a sleduj, jak zadrží rozptýlení, která malou hráz přeplavou.',
     size: 'Velikost', woods: 'Dřeva', decos: 'Dekorace',
     more: (w, d) => `V rozšíření čeká dalších ${w} dřev a ${d} dekorací. Vyděláš si je jen soustředěním:`,
-    stage: (i, n) => `Stupeň ${i} z ${n}`,
+    stage: (i, n) => `Etapa ${i} z ${n}`,
   },
 };
 const play = { logs: 900, woods: ['willow', 'birch', 'pine'], decos: ['reeds', 'duck', 'flag-blue'], dam: null };

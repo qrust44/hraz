@@ -349,16 +349,16 @@ function levelInfo(logs) {
   // 0 až 1 přes všechny stupně; z toho se počítá velikost hráze
   return { index: i, name: LEVELS[i].name, next, progress, overall: (i + progress) / (LEVELS.length - 1) };
 }
-// Dřeva, která postupně získáš. Nejdřív běžná (podle toho, jak vzácná jsou doopravdy),
+// Dřeva, která postupně získáš. Nejdřív běžná a levná (měkká dřeva, smrk), pak ušlechtilejší a vzácnější,
 // na konci fantasy dřeva, schválně hodně drahá. Barva jádra, kůry, letokruhy, případně efekt.
 var RARITY = { common: '#8aa3bd', uncommon: '#6fd6a0', rare: '#5aa8ff', epic: '#c77dff', legendary: '#ffd166', mythic: '#ff7ad9' };
 var WOODS = [
   { id: 'willow', cost: 50, rar: 'common', core: '#e9c896', bark: '#6b5a44', rings: 5 },
   { id: 'aspen', cost: 150, rar: 'common', core: '#efd9b0', bark: '#7d7a6e', rings: 6 },
   { id: 'poplar', cost: 300, rar: 'common', core: '#e5cfa5', bark: '#5f5a50', rings: 7 },
-  { id: 'birch', cost: 500, rar: 'common', core: '#f1dfbd', bark: '#e8e4da', rings: 8 },
+  { id: 'spruce', cost: 500, rar: 'common', core: '#ead2a0', bark: '#5a3d2b', rings: 10 },
   { id: 'pine', cost: 800, rar: 'uncommon', core: '#e3b66f', bark: '#7a4a2e', rings: 9 },
-  { id: 'spruce', cost: 1150, rar: 'uncommon', core: '#ead2a0', bark: '#5a3d2b', rings: 10 },
+  { id: 'birch', cost: 1150, rar: 'uncommon', core: '#f1dfbd', bark: '#e8e4da', rings: 8 },
   { id: 'alder', cost: 1600, rar: 'uncommon', core: '#e09a63', bark: '#4f3a2c', rings: 7 },
   { id: 'larch', cost: 2100, rar: 'uncommon', core: '#cf8a55', bark: '#5c3626', rings: 11 },
   { id: 'beech', cost: 2700, rar: 'rare', core: '#deb184', bark: '#8b8b86', rings: 12 },
@@ -369,9 +369,9 @@ var WOODS = [
   { id: 'walnut', cost: 7500, rar: 'epic', core: '#7a5236', bark: '#33241a', rings: 14 },
   { id: 'mahogany', cost: 9000, rar: 'epic', core: '#a4482c', bark: '#3d1f17', rings: 15 },
   { id: 'ebony', cost: 11000, rar: 'epic', core: '#2b2420', bark: '#14100e', rings: 18 },
-  { id: 'emerald', cost: 14000, rar: 'legendary', core: '#2fd67a', bark: '#0d6b3c', fx: 'gem' },
-  { id: 'obsidian', cost: 18000, rar: 'legendary', core: '#1a1424', bark: '#08060c', fx: 'glass' },
-  { id: 'lava', cost: 23000, rar: 'legendary', core: '#ff6a1a', bark: '#2a1410', fx: 'lava' },
+  { id: 'obsidian', cost: 14000, rar: 'legendary', core: '#1a1424', bark: '#08060c', fx: 'glass' },
+  { id: 'lava', cost: 18000, rar: 'legendary', core: '#ff6a1a', bark: '#2a1410', fx: 'lava' },
+  { id: 'emerald', cost: 23000, rar: 'legendary', core: '#2fd67a', bark: '#0d6b3c', fx: 'gem' },
   { id: 'diamond', cost: 30000, rar: 'mythic', core: '#bff6ff', bark: '#5fb8d0', fx: 'gem' },
   { id: 'void', cost: 40000, rar: 'mythic', secret: true, core: '#05030a', bark: '#2b0b4a', fx: 'void' },
   { id: 'galaxy', cost: 55000, rar: 'mythic', secret: true, core: '#2a1450', bark: '#120a2a', fx: 'stars' },

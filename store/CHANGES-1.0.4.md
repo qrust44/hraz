@@ -19,10 +19,10 @@ Chrome Web Store žádné poznámky k verzi nemá, tam stačí nové obrázky a 
 ## Česky
 
 - Sdílej s kamarády svou hráz, nové dřevo, dekoraci nebo medaili: jedním klikem vznikne obrázek a nikam nic neodejde, dokud ho nesdílíš.
-- Spravedlivější odměny: přísnější pravidla dávají víc a klády dostaneš i za klidný čas mimo seznamy a za udržený blok nebo limit celý den.
-- Hráz je úhledná hranice klád, roste řádek po řádku a lávka přibude, až je dost široká.
-- Čistá voda za hrází: žijí tam lekníny, kachny, labutě a volavky, rozptýlení zůstává na druhé straně.
-- Vzácná dřeva jako průřez kmene, ta nejvzácnější zůstanou tajemstvím, dokud k nim nedojdeš.
+- Spravedlivější odměny: přísnější pravidla dávají víc a klády dostaneš i za klidný čas mimo seznamy a za blok nebo limit udržený celý den.
+- Hráz je teď úhledná hromada klád, roste řádek po řádku, a až bude dost široká, přibude lávka.
+- Klidná voda za hrází: žijí tam lekníny, kachny, labutě a volavky, rozptýlení zůstává na druhé straně.
+- Vzácná dřeva jsou nakreslená jako průřez kmenem a ta nejvzácnější zůstanou tajemstvím, dokud k nim nedojdeš.
 - Překreslená zvířata, rostliny, světla a ikonky.
 - „Postavit hráz znovu“ začne obrázek od první klády, „Vynulovat celý postup“ v Nastavení smaže všechno.
 - Přehled se vejde i do úzkého okna, čísla nepřetékají z karet.

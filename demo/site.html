@@ -21,7 +21,7 @@
     document.getElementById('c').innerHTML = host
       ? `<div class="label">${cs ? 'Ukázková stránka (skutečné weby se v ukázce otevřít nedají)' : 'Placeholder page (real sites cannot open inside the demo)'}</div>
          <div class="ph" data-nowrap>${host.replace(/[<>&"]/g, '')}</div>
-         <p class="new">${cs ? 'Teď na tomhle webu „jsi“. Čas se počítá do statistik a po vypršení tě Hraz vrátí na bránu.' : 'You are “on” this site now. The time counts in your stats, and when your time runs out Hraz sends you back to the gate.'}</p>
+         <p class="new">${cs ? 'Teď na tomhle webu „jsi“. Čas se počítá do statistik, a až vyprší, Hraz tě vrátí na bránu.' : 'You are “on” this site now. The time counts in your stats, and when your time runs out Hraz sends you back to the gate.'}</p>
          <div class="feed">${'<div class="post"></div>'.repeat(6)}</div>`
       : `<div class="ph" data-nowrap>${cs ? 'Nová karta' : 'New tab'}</div><p class="new">${cs ? 'Napiš adresu nahoře, třeba instagram.com.' : 'Type an address above, for example instagram.com.'}</p>`;
   </script>
