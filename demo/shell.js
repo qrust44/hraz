@@ -8,6 +8,7 @@ const TXT = {
     introNote: 'Real sites cannot open inside the demo, so they are replaced with placeholders. For real blocking install the extension.',
     chrome: 'Download for Chrome / Edge', firefox: 'Download for Firefox', reset: 'Reset demo', confirmReset: 'Delete everything in the demo and start over?',
     placeholder: 'Type an address, e.g. instagram.com',
+    made: 'Made by', and: 'and', sup: '♥ Support me', home: 'Home', priv: 'Privacy',
   },
   cs: {
     demo: 'webová ukázka',
@@ -15,6 +16,7 @@ const TXT = {
     introNote: 'Skutečné weby se v ukázce otevřít nedají, místo nich je zástupná stránka. Pro skutečné blokování si nainstaluj rozšíření.',
     chrome: 'Stáhnout pro Chrome / Edge', firefox: 'Stáhnout pro Firefox', reset: 'Začít ukázku znovu', confirmReset: 'Smazat všechno v ukázce a začít znovu?',
     placeholder: 'Napiš adresu, např. instagram.com',
+    made: 'Vytvořili', and: 'a', sup: '♥ Podpoř mě', home: 'Úvod', priv: 'Soukromí',
   },
 };
 const QUICK = ['instagram.com', 'youtube.com', 'tiktok.com', 'reddit.com', '9gag.com', 'bbc.com', 'novinky.cz', 'wikipedia.org'];
@@ -105,6 +107,7 @@ async function shellTexts() {
   $('dlFirefox').textContent = T.firefox;
   $('reset').textContent = T.reset;
   $('url').placeholder = T.placeholder;
+  for (const k of ['made', 'and', 'sup', 'home', 'priv']) $('f-' + k).textContent = T[k];
   document.documentElement.lang = LANG;
   if (typeof play !== 'undefined' && play.dam) playRender();
 }

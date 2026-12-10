@@ -1,21 +1,21 @@
 /* Hraz – webová ukázka: pískoviště hráze. Jen tady si můžeš hráz nastavit podle sebe (velikost, pár běžných dřev
    a dekorací). Vzácná dřeva a lepší dekorace jsou jen v rozšíření, za soustředění. Nic se neukládá do dat ukázky. */
 const PLAY_WOODS = ['willow', 'aspen', 'spruce', 'pine', 'birch', 'alder'];
-const PLAY_DECOS = ['reeds', 'lilies', 'duck', 'frog', 'flag-blue', 'lamp-warm'];
+const PLAY_DECOS = ['reeds', 'lilies', 'duck', 'frog', 'flag-blue', 'lamp-warm', 'clouds', 'shooting', 'scene-dawn'];
 const PLAY_STEPS = [15, 120, 400, 900, 1800, 3600, 5000]; // jedna hodnota pro každou etapu hráze
 const PLAY_TXT = {
   en: {
     title: 'Dam playground',
     lead: 'Only here in the demo you can build the dam yourself. Make it bigger and watch it hold back the distractions that float over a small one.',
     size: 'Size', woods: 'Woods', decos: 'Decorations',
-    more: (w, d) => `${w} more woods and ${d} more decorations wait in the extension. You earn them only by focusing:`,
+    more: (w, d) => `${w} more woods and ${d} more decorations and scenes wait in the extension. You earn them only by focusing:`,
     stage: (i, n) => `Stage ${i} of ${n}`,
   },
   cs: {
     title: 'Pískoviště hráze',
     lead: 'Jen tady v ukázce si můžeš hráz postavit podle sebe. Zvětši ji a sleduj, jak zadrží rozptýlení, která malou hráz přeplavou.',
     size: 'Velikost', woods: 'Dřeva', decos: 'Dekorace',
-    more: (w, d) => `V rozšíření čeká dalších ${w} dřev a ${d} dekorací. Vyděláš si je jen soustředěním:`,
+    more: (w, d) => `V rozšíření čeká dalších ${w} dřev a ${d} dekorací a prostředí. Vyděláš si je jen soustředěním:`,
     stage: (i, n) => `Etapa ${i} z ${n}`,
   },
 };
@@ -43,7 +43,7 @@ function playRender() {
   $p('playWoodsL').textContent = T.woods;
   $p('playDecosL').textContent = T.decos;
   // co v ukázce není: jen siluety se vzácností a počtem klád, ať je na co se těšit
-  const LOCKED = [['w', 'oak'], ['d', 'heron'], ['d', 'fox'], ['w', 'emerald'], ['d', 'swan'], ['w', 'void']];
+  const LOCKED = [['w', 'oak'], ['d', 'scene-winter'], ['d', 'fox'], ['d', 'lanterns'], ['d', 'scene-blood'], ['w', 'void']];
   $p('playMore').innerHTML = `<span>${escapeHtml(T.more(WOODS.length - PLAY_WOODS.length, DECOS.length - PLAY_DECOS.length))}</span><span class="lockrow">${LOCKED.map(([k, id]) => {
     const it = (k === 'w' ? WOODS : DECOS).find((x) => x.id === id);
     const nm = it.secret ? '???' : t('rarity')[it.rar];
@@ -62,7 +62,7 @@ function playRender() {
   $p('playWoods').querySelectorAll('[data-w]').forEach((b) => b.onclick = () => { playToggle(play.woods, b.dataset.w); });
   $p('playDecos').querySelectorAll('[data-d]').forEach((b) => b.onclick = () => {
     const d = DECOS.find((x) => x.id === b.dataset.d);
-    // vlajka a světlo jsou jen jedny
+    // prostředí, vlajka a světlo jsou jen jedny
     if (DECO_SLOTS[d.slot] === 'one' && !play.decos.includes(d.id)) play.decos = play.decos.filter((id) => DECOS.find((x) => x.id === id).slot !== d.slot);
     playToggle(play.decos, d.id);
   });

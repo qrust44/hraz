@@ -59,6 +59,7 @@
   footer a { color: var(--muted); }
   .langsw button { padding: 6px 12px; }
   footer { align-items: center; }
+  .credits { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
   .made { display: inline-flex; align-items: center; gap: 0 5px; color: var(--muted); text-decoration: none; }
   .made:hover { color: var(--text); }
   .made img { image-rendering: pixelated; margin: -4px 0; }
@@ -125,12 +126,12 @@
   <section>
     <div class="two">
       <div class="pxbox"><h3 data-t="privT"></h3><p data-t="privS"></p><a class="btn" href="privacy.html" data-t="privL"></a></div>
-      <div class="pxbox"><h3 data-t="supT"></h3><p data-t="supS"></p><button class="solid" data-sup data-t="supBtn"></button></div>
+      <div class="pxbox"><h3 data-t="supT"></h3><p data-t="supS"></p></div>
     </div>
   </section>
 
   <footer>
-    <a class="made" href="https://hrot.org/" target="_blank" rel="noopener"><span data-t="madeBy"></span> <img src="demo/app/icons/hrot-star.svg" width="17" height="23" alt=""> Hrot <span data-t="and"></span> Claude</a>
+    <div class="credits"><a class="made" href="https://hrot.org/" target="_blank" rel="noopener"><span data-t="madeBy"></span> <img src="demo/app/icons/hrot-star.svg" width="17" height="23" alt=""> Hrot <span data-t="and"></span> Claude</a><button data-sup data-t="supBtn"></button></div>
     <span>© 2026 Hraz · <a href="privacy.html" data-t="privacy"></a> · <a href="https://hrot.org/contact.html" data-t="contact"></a> · <a href="demo/" data-t="demo"></a></span>
   </footer>
 </div>
@@ -156,7 +157,7 @@ const TX = {
     lead: 'Hraz stops you before distracting sites open. It asks, makes you breathe, keeps your limits or closes the site. Every minute of focus adds a log to your pixel dam.',
     chrome: 'Add to Chrome', firefox: 'Add to Firefox', soon: 'soon', demo: 'Try the demo',
     free: 'Free. No account, no subscription, no tracking.',
-    unlT: 'What focus unlocks', unlS: 'Hraz has no shop. Logs cannot be bought, only earned by focusing and resisting, and they slowly unlock 22 woods, 33 decorations and 36 medals for your dam. The first ones arrive in your first hour, the rarest take months, and some stay a secret until you get there.',
+    unlT: 'What focus unlocks', unlS: 'Hraz has no shop. Logs cannot be bought, only earned by focusing and resisting, and they slowly unlock 22 woods, 36 medals and 40 decorations and scenes for your dam: from clouds to a winter night or a blood moon. The first ones arrive in your first hour, the rarest take months, and some stay a secret until you get there.',
     levelsT: 'Four levels, your choice', levelsS: 'Put sites into lists and pick how strict Hraz is with each one. During a focus session the lists you pick close completely, whatever their level.',
     f: [['Nudge', 'A gentle question before the site opens: do you really want to go there?'],
         ['Breathe', 'A calm breathing wave first. A little longer with every visit of the day.'],
@@ -169,7 +170,7 @@ const TX = {
         ['5-focus', 'Focus in one click', 'Pick how long, press start, and distracting sites stay closed until you are done. Deep focus has no breaks and earns double logs.'],
         ['6-mini-game', 'Earn a few more minutes', 'Hit your limit? Play a 30-second mini game, then pick how many extra minutes you want. Each one gets harder during the day.']],
     privT: 'Private by design', privS: 'Hraz has no server and collects no data. Your lists, settings and statistics stay in your browser.', privL: 'Privacy policy',
-    supT: 'Free, forever', supS: 'No premium tier, no locked features. If Hraz helps you, you can support me.',
+    supT: 'Free, forever', supS: 'No premium tier, no locked features, no ads. If Hraz helps you, the ♥ Support me button is at the bottom of the page.',
     supBtn: '♥ Support me', supDlgT: 'Support me', close: 'Close', madeBy: 'Made by', and: 'and',
     supIntro: 'Hraz is free, without ads or a subscription, and it stays that way. If it helps you, you can chip in. Thank you!',
     sup: { bmc: ['A one-off tip by card, in a couple of clicks.', '☕ Buy me a coffee'], liberapay: ['Pay by card. Liberapay is open source and takes no cut of its own.', '♥ Donate'],
@@ -182,7 +183,7 @@ const TX = {
     lead: 'Hraz tě zastaví dřív, než se otevře rozptylující web. Zeptá se, nechá tě nadechnout, pohlídá limit nebo web zavře. Každá minuta soustředění přidá kládu do tvé pixelové hráze.',
     chrome: 'Přidat do Chromu', firefox: 'Přidat do Firefoxu', soon: 'brzy', demo: 'Vyzkoušet demo',
     free: 'Zdarma. Bez účtu, bez předplatného, bez sledování.',
-    unlT: 'Co soustředěním odemkneš', unlS: 'Hraz nemá žádný obchod. Klády se nedají koupit, jen vydělat soustředěním a odoláváním, a postupně odemykají 22 dřev, 33 dekorací a 36 medailí pro tvou hráz. První přijdou hned v první hodině, ty nejvzácnější trvají měsíce a některé zůstanou tajemstvím, dokud k nim nedojdeš.',
+    unlT: 'Co soustředěním odemkneš', unlS: 'Hraz nemá žádný obchod. Klády se nedají koupit, jen vydělat soustředěním a odoláváním, a postupně odemykají 22 dřev, 36 medailí a 40 dekorací a prostředí pro tvou hráz: od mraků po zimní noc nebo rudý měsíc. První přijdou hned v první hodině, ty nejvzácnější trvají měsíce a některé zůstanou tajemstvím, dokud k nim nedojdeš.',
     levelsT: 'Čtyři stupně, vybíráš ty', levelsS: 'Rozděl weby do seznamů a každému nastav, jak přísný má Hraz být. Během soustředění se vybrané seznamy zavřou úplně, bez ohledu na stupeň.',
     f: [['Připomenutí', 'Jemná otázka před otevřením: opravdu tam chceš jít?'],
         ['Nádech', 'Nejdřív klidná dechová vlna. S každou další návštěvou o něco delší.'],
@@ -195,7 +196,7 @@ const TX = {
         ['5-focus', 'Soustředění na jedno kliknutí', 'Vyber, jak dlouho, zmáčkni start a rozptylující weby zůstanou zavřené. Hluboké soustředění nemá pauzy a dává dvakrát víc klád.'],
         ['6-mini-game', 'Získej pár minut navíc', 'Došel limit? Zahraj si 30sekundovou minihru a pak si vyber, kolik minut navíc chceš. Každá další je během dne těžší.']],
     privT: 'Soukromí především', privS: 'Hraz nemá žádný server a nesbírá žádná data. Seznamy, nastavení i statistiky zůstávají v tvém prohlížeči.', privL: 'Zásady ochrany soukromí',
-    supT: 'Navždy zdarma', supS: 'Žádná prémiová verze, žádné zamčené funkce. Jestli ti Hraz pomáhá, můžeš mě podpořit.',
+    supT: 'Navždy zdarma', supS: 'Žádná prémiová verze, žádné zamčené funkce, žádné reklamy. Jestli ti Hraz pomáhá, tlačítko ♥ Podpoř mě najdeš dole na stránce.',
     supBtn: '♥ Podpoř mě', supDlgT: 'Podpoř mě', close: 'Zavřít', madeBy: 'Vytvořili', and: 'a',
     supIntro: 'Hraz je zdarma, bez reklam a bez předplatného, a tak to zůstane. Jestli ti pomáhá, můžeš přispět. Díky!',
     sup: { bmc: ['Jednorázové spropitné kartou, na pár kliknutí.', '☕ Kup mi kafe'], liberapay: ['Platba kartou. Liberapay je open source a nebere si vlastní provizi.', '♥ Přispět'],
@@ -218,7 +219,7 @@ function render(L) {
   renderSupport(T);
   // ochutnávka odměn: první barevně, vzácnější jen jako siluety, nejvzácnější jako otazník
   setLang(L);
-  const UNL = [['w', 'willow', 1], ['d', 'duck', 1], ['w', 'pine', 1], ['w', 'oak'], ['d', 'heron'], ['d', 'fox'], ['w', 'emerald'], ['d', 'swan'], ['w', 'void']];
+  const UNL = [['w', 'willow', 1], ['d', 'duck', 1], ['d', 'clouds', 1], ['d', 'scene-dawn'], ['w', 'oak'], ['d', 'scene-winter'], ['d', 'fox'], ['d', 'scene-blood'], ['w', 'void']];
   document.getElementById('unl').innerHTML = UNL.map(([k, id, on]) => {
     const it = (k === 'w' ? WOODS : DECOS).find((x) => x.id === id);
     const img = k === 'w' ? woodImg(it, !!on, 56) : decoImg(id, !!on, 56);
@@ -244,6 +245,7 @@ const supDlg = document.getElementById('supDlg');
 document.querySelectorAll('[data-sup]').forEach((b) => b.onclick = () => supDlg.showModal());
 document.getElementById('supX').onclick = () => supDlg.close();
 supDlg.addEventListener('click', (e) => { if (e.target === supDlg) supDlg.close(); });
+if (location.hash === '#support') { supDlg.showModal(); history.replaceState(null, '', location.pathname); }
 let L = localStorage.getItem('hraz-site-lang') || ((navigator.language || '').startsWith('cs') ? 'cs' : 'en');
 document.querySelectorAll('[data-l]').forEach((b) => b.onclick = () => { L = b.dataset.l; localStorage.setItem('hraz-site-lang', L); render(L); });
 render(L);
@@ -251,7 +253,7 @@ DAM_CFG = { settings: {} };
 const damEl = document.getElementById('dam');
 // hotová hráz, ale jen z běžných dřev a dekorací: vzácné si člověk má vydělat a mají zůstat překvapením
 const heroWoods = WOODS.filter((w) => w.rar === 'common' || w.rar === 'uncommon');
-const heroDeco = { flag: 'flag-blue', light: 'lamp-warm', critter: ['duck', 'frog', 'owl'], plant: ['reeds', 'lilies', 'mushrooms'], sky: ['fireflies'] };
+const heroDeco = { flag: 'flag-blue', light: 'lamp-warm', critter: ['duck', 'frog', 'owl'], plant: ['reeds', 'lilies', 'mushrooms'], sky: ['fireflies', 'clouds'] };
 mountDam(damEl, 26000, { p: 2, h: damEl.clientHeight || 340, cx: 0.5, woods: heroWoods, deco: heroDeco });
 </script>
 </body>

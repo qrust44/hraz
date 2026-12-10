@@ -211,7 +211,7 @@ function pxRender(el) {
    odemčeného dřeva. S dalšími stupni přibudou kůly, lávka, zábradlí,
    dekorace podle výběru. Nad hrází vysoká voda, pod ní klidná a průsak.
    ===================================================================== */
-const DC = {
+const DC_BASE = {
   sky: ['#010206', '#01040a', '#020610', '#030916', '#050d1e', '#071327'],
   star: ['#5f86b3', '#9fc3e8', '#dceaf7'],
   moon: ['#e3ecf5', '#b9cadb', '#8ea5bd'],
@@ -222,9 +222,53 @@ const DC = {
   rock: ['#151a22', '#232a35', '#323b48', '#46515f', '#5c6879'],
   bed: ['#04070b', '#080d13', '#0d141d', '#141d28'],
   foam: '#cfe9ff',
+  cloud: '#8aa0bb', stars: 1,
 };
-const DCU = {}; // stejné barvy jako uint32
-for (const [k, v] of Object.entries(DC)) DCU[k] = Array.isArray(v) ? v.map((x) => (Array.isArray(x) ? x.map(hexU32) : hexU32(x))) : hexU32(v);
+// Prostředí (odemykají se jako dekorace): jiná obloha, voda a krajina. Noc je výchozí.
+const SCENE_PAL = {
+  night: {},
+  dawn: {
+    sky: ['#1d1b3f', '#2e2454', '#4a2d63', '#73386b', '#a64d6e', '#d9776a'], stars: 0.3,
+    moon: ['#fff3e6', '#f5c6a8', '#d99c86'], far: '#1a1530', far2: '#231a3b', bank: '#140f24', cloud: '#f2b8b0',
+    water: ['#ffd8c8', '#eaa6aa', '#bd83a0', '#8e6c9c', '#6c5c94', '#524e88', '#3e417a', '#2f3569', '#242a58', '#1b2048', '#131838'], foam: '#ffe9de',
+  },
+  winter: {
+    sky: ['#020611', '#040b1b', '#071228', '#0b1a36', '#112446', '#183058'], stars: 1.3, snow: true,
+    moon: ['#f4f9ff', '#cddff0', '#a3bbd4'], far: '#5f7893', far2: '#8aa2bb', bank: '#3f5672', cloud: '#c9d8e8',
+    water: ['#eaf8ff', '#ace0f4', '#80c4e2', '#62a9d0', '#4c91be', '#3c7aa8', '#306592', '#26527b', '#1d4165', '#163250', '#10263e'], foam: '#ffffff',
+  },
+  sunset: {
+    sky: ['#2a1240', '#4a1a4f', '#7a2550', '#b23c4a', '#e0623f', '#f59a45'], stars: 0.15,
+    moon: ['#ffe9a0', '#ffc155', '#f39a3c'], far: '#2a0f22', far2: '#3a1428', bank: '#1f0a18', cloud: '#ffb58a',
+    water: ['#ffd590', '#f6a06c', '#cb6a6f', '#9c5276', '#7c4473', '#5f396b', '#4b305f', '#3b2751', '#2d1f43', '#221735', '#170f28'], foam: '#ffe6bd',
+  },
+  lagoon: {
+    sky: ['#05021a', '#0a0530', '#140a45', '#1e1060', '#2a1878', '#3a2290'],
+    moon: ['#f4efff', '#cfc0f2', '#a290d4'], far: '#120a3a', far2: '#1a0f48', bank: '#0b0726', cloud: '#a99ee0',
+    water: ['#c2fff6', '#62ebdb', '#2fcac2', '#1ca9ac', '#148c98', '#0f7384', '#0b5d70', '#084a5c', '#063a4a', '#052c3a', '#031f2b'], foam: '#e8fffb',
+  },
+  blood: {
+    sky: ['#080104', '#120206', '#1c030a', '#2a050f', '#3a0814', '#4d0c1a'], stars: 0.8, star: ['#7a3a4a', '#c47080', '#ffd0d8'],
+    moon: ['#ff6a55', '#d83c30', '#9e2420'], far: '#14030a', far2: '#1e050e', bank: '#0c0206', cloud: '#a04050',
+    water: ['#ffa596', '#d6645f', '#ad454e', '#8d3443', '#722a3b', '#5c2133', '#481a2b', '#381423', '#2a0f1b', '#1d0a14', '#13050c'], foam: '#ffd6cf',
+  },
+};
+const PALS = {};
+let DC, DCU, SKY_SET, TREE_SET;
+// Přepne kreslení na paletu prostředí (jen na dobu kreslení jedné hráze, všechno je synchronní).
+function usePal(id) {
+  if (!SCENE_PAL[id]) id = 'night';
+  let P = PALS[id];
+  if (!P) {
+    const dc = { ...DC_BASE, ...SCENE_PAL[id] }, dcu = {};
+    for (const [k, v] of Object.entries(dc)) if (typeof v === 'string' || Array.isArray(v)) dcu[k] = Array.isArray(v) ? v.map(hexU32) : hexU32(v);
+    P = PALS[id] = { id, dc, dcu, sky: new Set(dcu.sky), trees: new Set([dcu.far, dcu.far2]) };
+  }
+  DC = P.dc; DCU = P.dcu; SKY_SET = P.sky; TREE_SET = P.trees;
+  return P;
+}
+usePal('night');
+const sceneOf = (deco) => (deco?.scene ? deco.scene.replace(/^scene-/, '') : 'night');
 
 // Rozptýlení, která hráz zadržuje: ikonky notifikací plovoucí ve vodě nad hrází.
 const DISTRACT = [
@@ -364,7 +408,7 @@ function damBackground(g) {
     }
   }
   // hvězdy
-  for (let i = 0; i < W * g.horizon / 160; i++) {
+  for (let i = 0; i < W * g.horizon / 160 * DC.stars; i++) {
     const x = Math.floor(r() * W), y = Math.floor(r() * g.horizon * 0.8);
     buf[y * W + x] = DCU.star[r() < 0.8 ? 0 : r() < 0.7 ? 1 : 2];
   }
@@ -492,7 +536,7 @@ function mountDam(host, logs, opts = {}) {
     g = damGeometry(W, H, opts);
     g.narrow = host.clientWidth < 480;
     dset = damLogs(g);
-    bg = damBackground(g);
+    bg = null;
     img = ctx.createImageData(W, H);
     frame = new Uint32Array(img.data.buffer);
     layerN = -1; queue = []; fl = null;
@@ -516,6 +560,9 @@ function mountDam(host, logs, opts = {}) {
 
   function draw(now) {
     const { W, H } = g;
+    const deco = opts.deco || (typeof chosenDecos === 'function' ? chosenDecos(DAM_CFG, target) : null);
+    const scene = usePal(sceneOf(deco)).id;
+    if (!bg || g.scene !== scene) { bg = damBackground(g); g.scene = scene; }
     // klacky, které už dopadly
     while (queue.length && now >= queue[0].start + 380) {
       const q = queue.shift();
@@ -530,7 +577,6 @@ function mountDam(host, logs, opts = {}) {
       for (let i = 0; i < layer.buf.length; i++) if (layer.buf[i] && layer.top[i % W] === H) layer.top[i % W] = Math.floor(i / W);
     }
     frame.set(bg);
-    const deco = opts.deco || (typeof chosenDecos === 'function' ? chosenDecos(DAM_CFG, target) : null);
     if (deco) drawSky(frame, g, deco.sky, now);
     const tick = Math.floor(now / 110); // voda se hýbe trhaně, jako ve staré hře
     // voda nad hrází
@@ -619,6 +665,7 @@ function mountDam(host, logs, opts = {}) {
     }
     if (!layer.empty) drawDecos(frame, g, layer, deco, now, yw, yd, leftEdge);
     if (!opts.calm) drawFloaters(now, yw, yd, damTop, leftEdge);
+    if (DC.snow) drawSnow(frame, g, now);
     // padající klacky
     for (const q of queue) {
       if (now < q.start) break;
@@ -635,6 +682,7 @@ function mountDam(host, logs, opts = {}) {
       if (x >= 0 && x < W && y >= 0 && y < H) frame[y * W + x] = DCU.plaster[3];
     }
     ctx.putImageData(img, 0, 0);
+    usePal('night');
   }
 
   // Ikonky rozptýlení plují zleva doprava. Hráz, která čouhá nad hladinu, je zastaví a hromadí se před ní;
@@ -779,7 +827,17 @@ const DSP = {
   bigmoon: { rows: ['.mmmm.', 'mmmMmm', 'mMmmmS', 'mmmmMS', 'mmmmSS', '.mSSS.'], pal: { m: '#e3ecf5', M: '#b9cadb', S: '#8ea5bd' } },
   meteors: { rows: ['r...w', '.r.w.', '..y..'], pal: { r: '#ff7ad9', w: '#ffffff', y: '#ffd166' } },
   comet: { rows: ['......Ww', '...tttWW', 'tt......'], pal: { w: '#ffffff', W: '#bfe6ff', t: '#5f86b3' } },
+  clouds: { rows: ['...cc...', '..cCCc.c', '.cCCCCcC', 'cCCCCCCc', '.cccccc.'], pal: { c: '#8aa0bb', C: '#c9d6e3' } },
+  lanterns: { rows: ['.oo.....', 'oyyo..o.', 'oyyo.oyo', '.rr..oyo', '......r.'], pal: { o: '#ff9f43', y: '#ffe28a', r: '#c96a24' } },
 };
+// Ikonka prostředí: kousek oblohy s měsícem nebo sluncem, stromy a voda v barvách scény.
+for (const id of Object.keys(SCENE_PAL)) {
+  const P = { ...DC_BASE, ...SCENE_PAL[id] };
+  DSP[`scene-${id}`] = {
+    rows: ['aaaaaaaaaa', 'aaaaaSsaaa', 'aaaaSsssaa', 'bbbbsssSbb', 'bbbbbSsbbb', 'tbbtbbbtbb', 'ttbtttbttt', 'tttttttttt', 'wwWwwwwwWw', 'vvvvvWvvvv'],
+    pal: { a: P.sky[1], b: P.sky[4], s: P.moon[0], S: P.moon[1], t: P.far2, w: P.water[3], W: P.water[1], v: P.water[5] },
+  };
+}
 for (const sp of Object.values(DSP)) sp.u = Object.fromEntries(Object.entries(sp.pal).map(([k, v]) => [k, hexU32(v)]));
 function spPut(frame, g, sp, x, y, opts = {}) {
   const { W, H } = g;
@@ -806,7 +864,6 @@ function glowAt(frame, g, x, y, col, r, k) {
     blendPx(frame, g.W, X, Y, c, k * (1 - d / (r + 1)));
   }
 }
-const SKY_SET = new Set(DCU.sky);
 // Obloha: polární záře, velký měsíc, kometa, padající hvězdy, meteory (kreslí se hned za pozadím).
 function drawSky(frame, g, sky, now) {
   if (!sky?.length) return;
@@ -849,8 +906,52 @@ function drawSky(frame, g, sky, now) {
     const p = t0 / 650, hx = sx + Math.round(p * 30), hy = sy + Math.round(p * 12), col = hexRgb(cols[n % cols.length]);
     for (let k = 0; k < 9; k++) { const X = hx - k, Y = hy - Math.round(k * 0.4); if (X >= 0 && X < W && Y >= 0 && Y < g.horizon) blendPx(frame, W, X, Y, col, (1 - k / 9) * (1 - p * 0.5)); }
   };
+  if (has('clouds')) {
+    // pár pomalu plujících mraků, poloprůhledných; přes nebe a měsíc, ne přes stromy
+    const col = hexRgb(DC.cloud), n = Math.max(2, Math.round(W / 70));
+    for (let i = 0; i < n; i++) {
+      const w = 12 + Math.round(hash2(i, 3) * 14), span = W + w * 2;
+      const cx = Math.round(((hash2(i, 5) * span + now / (260 + i * 70)) % span) - w);
+      const cy = Math.round(g.horizon * (0.12 + hash2(i, 9) * 0.42));
+      const parts = [[0, 0, w * 0.5, 2.2], [-w * 0.3, 1, w * 0.34, 1.6], [w * 0.32, 1, w * 0.3, 1.6], [w * 0.05, -1.4, w * 0.26, 1.6]];
+      for (let y = -4; y <= 3; y++) for (let x = -w; x <= w; x++) {
+        let inside = 0;
+        for (const [px, py, rx, ry] of parts) { const d = ((x - px) / rx) ** 2 + ((y - py) / ry) ** 2; if (d <= 1) inside = Math.max(inside, d < 0.55 ? 2 : 1); }
+        if (!inside) continue;
+        const X = cx + x, Y = cy + y;
+        if (X < 0 || X >= W || Y < 0 || Y >= g.horizon || TREE_SET.has(frame[Y * W + X])) continue;
+        if (inside === 1 && (X + Y) & 1) continue; // rozpadlý okraj
+        blendPx(frame, W, X, Y, col, inside === 2 ? (y < 0 ? 0.42 : 0.3) : 0.22);
+      }
+    }
+  }
+  if (has('lanterns')) {
+    // lampiony přání: pomalu stoupají a jemně se kývají, kolem nich teplá záře
+    const n = Math.max(4, Math.round(W / 40));
+    for (let i = 0; i < n; i++) {
+      const per = 26000 + hash2(i, 13) * 18000, t0 = ((now + hash2(i, 17) * per) % per) / per;
+      const x = Math.round(W * (0.08 + hash2(i, 19) * 0.84) + Math.sin(now / 1700 + i) * 2);
+      const y = Math.round(g.horizon + 4 - t0 * (g.horizon + 10));
+      if (y < 1 || y >= g.horizon - 1) continue;
+      const k = t0 > 0.75 ? (1 - t0) * 4 : 1; // nahoře pomalu hasnou
+      glowAt(frame, g, x, y, '#ffb347', 3, 0.28 * k);
+      for (const [dx, dy, c] of [[0, -1, '#ff9f43'], [1, -1, '#ff9f43'], [0, 0, '#ffe28a'], [1, 0, '#ffd166'], [0, 1, '#c96a24'], [1, 1, '#c96a24']]) {
+        const X = x + dx, Y = y + dy; if (X >= 0 && X < W && Y >= 0 && Y < g.horizon) blendPx(frame, W, X, Y, hexRgb(c), 0.95 * k);
+      }
+    }
+  }
   if (has('shooting')) streak(4300, 7, ['#ffffff']);
   if (has('meteors')) { streak(1300, 11, ['#ff7ad9', '#ffd166', '#7cc4ff']); streak(1700, 23, ['#ffffff', '#b77dff']); }
+}
+// Zimní noc: drobné vločky padají pomalu a šikmo přes celý obraz.
+function drawSnow(frame, g, now) {
+  const { W, H } = g, n = Math.round(W * H / 260), c = [235, 244, 255];
+  for (let i = 0; i < n; i++) {
+    const sp = 0.006 + hash2(i, 31) * 0.008;
+    const Y = Math.floor((hash2(i, 37) * H + now * sp) % H);
+    const X = Math.floor((hash2(i, 41) * W + now * sp * 0.35 + Math.sin(now / 900 + i) * 1.2 + W) % W);
+    blendPx(frame, W, X, Y, c, hash2(i, 43) > 0.7 ? 0.9 : 0.55);
+  }
 }
 // Vlajka, světlo, zvířata a rostliny na hrázi a kolem ní.
 function drawDecos(frame, g, L, deco, now, yw, yd, leftEdge) {
@@ -984,7 +1085,8 @@ function decoImg(id, unlocked, size = 72) {
     const w = sp.rows[0].length, h = sp.rows.length, ox = Math.floor((N - w) / 2), oy = Math.floor((N - h) / 2);
     sp.rows.forEach((row, ry) => [...row].forEach((ch, rx) => {
       if (ch === '.') return;
-      d[(oy + ry) * N + ox + rx] = unlocked ? sp.u[ch] : hexU32('#1d3550');
+      // zamčené prostředí jen prosvítá (ztmavené barvy), ostatní dekorace jsou silueta
+      d[(oy + ry) * N + ox + rx] = unlocked ? sp.u[ch] : id.startsWith('scene-') ? u32(mixRgb(hexRgb(sp.pal[ch]), [10, 20, 34], 0.68)) : hexU32('#1d3550');
     }));
     x.putImageData(im, 0, 0);
     decoCache[k] = cv.toDataURL();

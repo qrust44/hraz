@@ -376,18 +376,21 @@ var WOODS = [
   { id: 'void', cost: 40000, rar: 'mythic', secret: true, core: '#05030a', bark: '#2b0b4a', fx: 'void' },
   { id: 'galaxy', cost: 55000, rar: 'mythic', secret: true, core: '#2a1450', bark: '#120a2a', fx: 'stars' },
 ];
-// Dekorace hráze: vlajka a světlo (vždy jedno), zvířata, rostliny a obloha (kolik chceš).
+// Dekorace hráze: prostředí, vlajka a světlo (vždy jedno), zvířata, rostliny a obloha (kolik chceš).
+// Prostředí přebarví oblohu, vodu a krajinu; bez něj je noc.
 // Odemykají se kládami jako dřeva; nic není skryté. Kreslí je pixel.js.
-var DECO_SLOTS = { flag: 'one', light: 'one', critter: 'many', plant: 'many', sky: 'many' };
+var DECO_SLOTS = { scene: 'one', flag: 'one', light: 'one', critter: 'many', plant: 'many', sky: 'many' };
 var DECOS = [
   { id: 'reeds', slot: 'plant', cost: 150, rar: 'common' },
   { id: 'duck', slot: 'critter', cost: 300, rar: 'common' },
+  { id: 'clouds', slot: 'sky', cost: 450, rar: 'common' },
   { id: 'flag-blue', slot: 'flag', cost: 600, rar: 'common' },
   { id: 'lilies', slot: 'plant', cost: 700, rar: 'common' },
   { id: 'frog', slot: 'critter', cost: 900, rar: 'common' },
   { id: 'shooting', slot: 'sky', cost: 1000, rar: 'uncommon' },
   { id: 'lamp-warm', slot: 'light', cost: 1200, rar: 'common' },
   { id: 'flag-red', slot: 'flag', cost: 1500, rar: 'uncommon' },
+  { id: 'scene-dawn', slot: 'scene', cost: 1800, rar: 'uncommon' },
   { id: 'mushrooms', slot: 'plant', cost: 2000, rar: 'uncommon' },
   { id: 'owl', slot: 'critter', cost: 2500, rar: 'uncommon' },
   { id: 'flag-leaf', slot: 'flag', cost: 3000, rar: 'uncommon' },
@@ -396,19 +399,24 @@ var DECOS = [
   { id: 'flowers', slot: 'plant', cost: 4500, rar: 'rare' },
   { id: 'heron', slot: 'critter', cost: 5500, rar: 'rare' },
   { id: 'flag-check', slot: 'flag', cost: 6000, rar: 'rare' },
+  { id: 'scene-winter', slot: 'scene', cost: 6500, rar: 'rare' },
   { id: 'torch', slot: 'light', cost: 8000, rar: 'rare' },
   { id: 'aurora', slot: 'sky', cost: 8500, rar: 'rare' },
   { id: 'otter', slot: 'critter', cost: 9000, rar: 'rare' },
   { id: 'flag-pirate', slot: 'flag', cost: 10000, rar: 'epic' },
+  { id: 'scene-sunset', slot: 'scene', cost: 11500, rar: 'epic' },
   { id: 'glowshrooms', slot: 'plant', cost: 12000, rar: 'epic' },
   { id: 'fox', slot: 'critter', cost: 13000, rar: 'epic' },
   { id: 'string', slot: 'light', cost: 14000, rar: 'epic' },
   { id: 'bigmoon', slot: 'sky', cost: 15000, rar: 'epic' },
   { id: 'flag-rainbow', slot: 'flag', cost: 16000, rar: 'epic' },
+  { id: 'scene-lagoon', slot: 'scene', cost: 17500, rar: 'epic' },
   { id: 'jar', slot: 'light', cost: 20000, rar: 'legendary' },
+  { id: 'lanterns', slot: 'sky', cost: 22000, rar: 'legendary' },
   { id: 'flag-star', slot: 'flag', cost: 25000, rar: 'legendary' },
   { id: 'swan', slot: 'critter', cost: 28000, rar: 'legendary' },
   { id: 'meteors', slot: 'sky', cost: 30000, rar: 'legendary' },
+  { id: 'scene-blood', slot: 'scene', cost: 32000, rar: 'legendary' },
   { id: 'orb', slot: 'light', cost: 35000, rar: 'mythic' },
   { id: 'crystals', slot: 'plant', cost: 40000, rar: 'mythic' },
   { id: 'flag-galaxy', slot: 'flag', cost: 45000, rar: 'mythic' },
@@ -450,7 +458,7 @@ var ACHIEVEMENTS = [
   { id: 'streak', tiers: [3, 7, 30, 100], val: (s, goal) => streak(s, goal) },
   { id: 'calm', tiers: [1, 7, 30, 100], val: (s) => Object.values(s.days).filter((d) => (d.focus || 0) + (d.calm || 0) >= 60 && (d.distract || 0) < 15).length },
   { id: 'woods', tiers: [1, 6, 12, 22], val: (s) => WOODS.filter((w) => s.stars >= w.cost).length },
-  { id: 'deco', tiers: [1, 8, 20, 33], val: (s) => DECOS.filter((d) => s.stars >= d.cost).length },
+  { id: 'deco', tiers: [1, 8, 20, 40], val: (s) => DECOS.filter((d) => s.stars >= d.cost).length },
 ];
 function sumDays(s, k) { return Object.values(s.days).reduce((a, d) => a + (d[k] || 0), 0); }
 function achievementState(a, stats, goal) {

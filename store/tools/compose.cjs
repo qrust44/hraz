@@ -4,13 +4,13 @@ const D = __dirname, HRAZ = require('path').resolve(__dirname, '..', '..'), W = 
 const T = {
   en: {
     dash: ['Build a dam out of focus', 'Every minute of focus is a log. Watch your dam grow from a single log into a whole waterworks.'],
-    woods: ['Collect 22 woods and 33 decorations', 'From willow to lava and diamond, plus a few secret ones. Flags, animals and northern lights for your dam.'],
+    woods: ['Collect 22 woods and 40 decorations', 'From willow to lava and diamond, plus a few secret ones. Scenes, flags, animals and northern lights for your dam.'],
     pop: ['Focus in one click', 'Pick how long, press start, and the distracting sites stay closed until you are done.'],
     tile: 'Build a dam against distraction.',
   },
   cs: {
     dash: ['Postav si hráz ze soustředění', 'Každá minuta soustředění je jedna kláda. Hráz roste od jediné klády až po celé vodní dílo.'],
-    woods: ['Sbírej 22 dřev a 33 dekorací', 'Od vrby po lávu a diamant, k tomu pár tajných. Vlajky, zvířata a polární záře pro tvou hráz.'],
+    woods: ['Sbírej 22 dřev a 40 dekorací', 'Od vrby po lávu a diamant, k tomu pár tajných. Prostředí, vlajky, zvířata a polární záře pro tvou hráz.'],
     pop: ['Soustředění na jedno kliknutí', 'Vyber, jak dlouho, zmáčkni start a rozptylující weby zůstanou zavřené, dokud nebudeš hotový(á).'],
     tile: 'Postav si hráz proti rozptýlení.',
   },

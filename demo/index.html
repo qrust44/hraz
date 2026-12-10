@@ -41,6 +41,12 @@
   .toast b { display: block; margin-bottom: 4px; }
   .site-foot { max-width: 1280px; margin: 28px auto 0; padding-top: 20px; border-top: 2px solid var(--line); color: var(--muted); font-size: 14px; }
   .site-foot a { color: var(--muted); }
+  .site-foot { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; }
+  .site-foot .credits { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .site-foot .made { display: inline-flex; align-items: center; gap: 0 5px; text-decoration: none; }
+  .site-foot .made:hover { color: var(--text); }
+  .site-foot .made img { image-rendering: pixelated; margin: -4px 0; }
+  .site-foot .btn { text-decoration: none; color: var(--text); }
   .play { max-width: 1280px; margin: 28px auto 0; padding: 22px; }
   .play .ph { font-size: 34px; margin: 0 0 6px; }
   .play-g { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: start; margin-top: 16px; }
@@ -102,7 +108,7 @@
       </div>
     </div>
   </section>
-  <footer class="site-foot">© 2026 Hraz · <a href="https://hrot.org/">hrot.org</a></footer>
+  <footer class="site-foot"><div class="credits"><a class="made" href="https://hrot.org/" target="_blank" rel="noopener"><span id="f-made"></span> <img src="app/icons/hrot-star.svg" width="17" height="23" alt=""> Hrot <span id="f-and"></span> Claude</a><a class="btn" id="f-sup" href="../#support"></a></div><span>© 2026 Hraz · <a href="../" id="f-home"></a> · <a href="../privacy.html" id="f-priv"></a></span></footer>
   <div class="toast pxbox hidden" id="toast"></div>
 
   <script src="version.js"></script>

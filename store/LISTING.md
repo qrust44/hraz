@@ -9,7 +9,7 @@ Všechno v angličtině (obchody mají jen anglický zápis). Ověřeno proti k�
 | 1 | `1-breathe.png` | brána: nádech |
 | 2 | `2-dam.png` | přehled s hrází (titulek „Build a dam out of focus“) |
 | 3 | `3-decide.png` | brána: proč tam jdeš a kolik minut |
-| 4 | `4-collection.png` | sbírka dřev: láva, diamant, dvě tajná „?“ (titulek „Collect 22 woods and 33 decorations“) |
+| 4 | `4-collection.png` | sbírka dřev: láva, diamant, dvě tajná „?“ (titulek „Collect 22 woods and 40 decorations“) |
 | 5 | `5-focus.png` | okno rozšíření se soustředěním |
 | 6 | `6-mini-game.png` | minihra po vyčerpání limitu |
 
@@ -73,7 +73,7 @@ The harder a rule is to keep, the more logs it earns:
 
 The logs stack into a pixel-art dam that grows through seven stages, from a single log to a full waterworks. Distracting icons float in the water and pile up against your dam once it is big enough to hold them back.
 
-Unlock 22 kinds of wood, from willow and oak to lava and diamond, plus a few secret ones that stay unknown until you reach them, and choose which ones your dam is built from. Collect 33 decorations: flags, lanterns, ducks, frogs, owls, foxes, reeds, lilies, fireflies, northern lights, comets and more. Earn achievements in four tiers, each with a log reward. If you like, share a picture of your dam or a new wood, decoration or medal with friends.
+Unlock 22 kinds of wood, from willow and oak to lava and diamond, plus a few secret ones that stay unknown until you reach them, and choose which ones your dam is built from. Collect 40 decorations: scenes that repaint the sky and the water (dawn, winter night, sunset, lagoon, blood moon), flags, lanterns, ducks, frogs, owls, foxes, reeds, lilies, clouds, fireflies, northern lights, comets and more. Earn achievements in four tiers, each with a log reward. If you like, share a picture of your dam or a new wood, decoration or medal with friends.
 
 Want a fresh start? Build the dam again from the first log and keep everything you have collected, or reset all progress in the settings.
 
@@ -150,7 +150,7 @@ Hit your limit but really need a few more minutes? Play a 30-second mini game (q
 - Calm time away from your lists: part of a log every minute, more for stricter levels (up to 4 hours a day)
 - Closing a distracting site instead of opening it: 3 logs (up to 10 times a day)
 
-The logs stack into a pixel-art dam that grows through seven stages, from a single log to a full waterworks. Unlock 22 kinds of wood, from willow and oak to lava and diamond, plus a few secret ones. Collect 33 decorations like flags, lanterns, ducks, frogs, owls, fireflies, northern lights and comets, and earn achievements in four tiers. A Share button makes a picture of your dam or a new unlock for friends, if you want to. You can build the dam again from the first log, or reset all progress in the settings.
+The logs stack into a pixel-art dam that grows through seven stages, from a single log to a full waterworks. Unlock 22 kinds of wood, from willow and oak to lava and diamond, plus a few secret ones. Collect 40 decorations, from new scenes like dawn, winter night or a blood moon to flags, lanterns, ducks, owls, clouds, northern lights and comets, and earn achievements in four tiers. A Share button makes a picture of your dam or a new unlock for friends, if you want to. You can build the dam again from the first log, or reset all progress in the settings.
 
 Don't like games? Turn the dam off and Hraz becomes a plain, quiet blocker.
 
