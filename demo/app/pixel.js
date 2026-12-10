@@ -347,12 +347,17 @@ const PLAIN_WOODS = [
   { id: 'p1', bark: '#5a3c26', core: '#c69a66', rings: 3 },
   { id: 'p2', bark: '#3e2a1c', core: '#a87b4b', rings: 3 },
 ];
+// Když si někdo v Stavbě odškrtne úplně všechna odemčená dřeva: klády s chybějící texturou
+// (fialovo-černá šachovnice, jak ji znají hráči starých 3D her).
+const MISSING_WOOD = [{ id: 'missing', missing: true, bark: '#000000', core: '#ff00dc', rings: 0 }];
 const POST = ['#4a3423', '#6b4c32', '#2a1c12'].map(hexU32); // střed, světlo, stín
 const PLANK = ['#8a6440', '#b48858', '#4e3522'].map(hexU32);
 var DAM_CFG = null; // stránka sem dá config, ať hráz ví, ze kterých dřev stavět
 function applyWoods(logs, total, only) {
   const got = only || (typeof WOODS === 'undefined' ? [] : buildWoods(DAM_CFG, total));
-  const pool = got.length ? got : PLAIN_WOODS;
+  // nic vybrané, přestože něco odemčené je = chybějící textura; bez odemčeného dřeva obyčejné klády
+  const anyUnlocked = only ? true : typeof WOODS !== 'undefined' && WOODS.some((w) => total >= w.cost);
+  const pool = got.length ? got : anyUnlocked ? MISSING_WOOD : PLAIN_WOODS;
   for (const L of logs) {
     const w = pool[Math.floor(L.w * pool.length)];
     if (L.wood !== w) { L.wood = w; L.px = null; }
@@ -367,6 +372,15 @@ function damLogCount(set, logs) {
 function logPixels(L) {
   if (L.px) return L.px;
   const w = L.wood, core = hexRgb(w.core), bark = hexRgb(w.bark), R = L.r + 0.45, out = [];
+  if (w.missing) {
+    // plochá šachovnice bez stínování, ať je hned poznat, že tu „něco chybí“
+    const k = Math.max(1, Math.round(L.r * 0.75)), mag = u32([255, 0, 220]), blk = u32([0, 0, 0]);
+    for (let dy = -L.r; dy <= L.r; dy++) for (let dx = -L.r; dx <= L.r; dx++) {
+      if (Math.hypot(dx, dy) > R) continue;
+      out.push([dx, dy, (Math.floor((dx + L.r) / k) + Math.floor((dy + L.r) / k)) % 2 ? blk : mag]);
+    }
+    return (L.px = out);
+  }
   for (let dy = -L.r; dy <= L.r; dy++) for (let dx = -L.r; dx <= L.r; dx++) {
     const dist = Math.hypot(dx, dy);
     if (dist > R) continue;

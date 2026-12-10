@@ -381,7 +381,7 @@ function renderRewards() {
   document.querySelectorAll('[data-use]').forEach((b) => b.onclick = () => {
     const st = state.config.settings, cur = new Set(buildWoods(state.config, logs).map((w) => w.id));
     cur.has(b.dataset.use) ? cur.delete(b.dataset.use) : cur.add(b.dataset.use);
-    // nic nevybrané = staví se z obyčejných klacků; všechna odemčená = null (nová dřeva se přidají sama)
+    // nic nevybrané = klády s chybějící texturou (fialovo-černá šachovnice); všechna odemčená = null (nová dřeva se přidají sama)
     st.buildWoods = WOODS.filter((w) => logs >= w.cost).every((w) => cur.has(w.id)) ? null : [...cur];
     saveConfig(state.config);
   });
