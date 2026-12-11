@@ -7,7 +7,7 @@ var APP = {
   SUPPORT: {
     liberapay: 'https://liberapay.com/qRust44/',
     bmc: 'https://buymeacoffee.com/hrot',
-    btc: 'bc1qand2g4njvf9memk8cjxwwljurqg7avag6llsn8',
+    btc: 'bc1q2ad3wgwvg7n7gvlhqsx9dcuwp743g20n052qwy',
     ln: 'lno1zrxq8pjw7qjlm68mtp7e3yvxee4y5xrgjhhyf2fxhlphpckrvevh50u0qf8wf4dr6hkqmts2jhgcpwdnfqpcraqlqqwqqjk7s42kkpkn8n5jyqsrgzxysd2hzugpf3n3v3vj4zccx5nl9xp54lshmfzvna29kjn2gx5sqvchwf4kwq4lnlh5cn5zmdhherp30zje34wzvhm3252aty7mv6ly3sslpwxmreafwe9sgcw8uq2wy66mereeqtlxwj92lucxztn8hpph78mg3mka9cevx8ghneelfws8vq7c20qlkqqstprv3gz5ewcy5sage5cc05n9yq',
     xmr: '88o72i7Kh4nXmn4V6BA5sFc8zXgGzRp5CGmpEByrwvv6Dcmt3yEtfYXfVssFcgQpZRZvhoqNBDXdkYFj7MGzhfnjHdg49Rv',
   },
