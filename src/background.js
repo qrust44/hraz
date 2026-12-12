@@ -94,7 +94,7 @@ async function tick() {
       // Klidný čas: odměna pro všechny stupně ochrany, nejen pro soustředění. Počítá se jen aktivní čas
       // v prohlížeči mimo rozptylující weby, mimo soustředění (to má vlastní odměnu) a jen když Hraz něco hlídá.
       // Čím přísnější stupeň, tím víc klád za minutu.
-      const lv = state.config.groups.filter((g) => g.level !== 'off' && g.domains.length).map((g) => g.level)
+      const lv = state.config.groups.filter((g) => activeLevel(g) !== 'off' && g.domains.length).map((g) => g.level)
         .sort((a, b) => LEVEL_RANK[b] - LEVEL_RANK[a])[0];
       if (!counted.size && lv && !(focus.active && !focus.paused) && t.calm < APP.CALM_DAILY_CAP) {
         t.calm += 1;
@@ -141,7 +141,7 @@ function keptDays(state, weak) {
     prev.kept = add; s.stars += add;
   }
   const t = today(s, key);
-  t.keepStart = Object.fromEntries(state.config.groups.filter((g) => (g.level === 'block' || g.level === 'limit') && g.domains.length).map((g) => [g.id, g.level]));
+  t.keepStart = Object.fromEntries(state.config.groups.filter((g) => !g.paused && (g.level === 'block' || g.level === 'limit') && g.domains.length).map((g) => [g.id, g.level]));
   s.keptEval = key;
 }
 
@@ -195,9 +195,9 @@ api.storage.onChanged.addListener(async (changes, area) => {
 async function markWeakened(oldC, newC) {
   const weak = [];
   for (const o of oldC.groups || []) {
-    if (o.level !== 'block' && o.level !== 'limit') continue;
+    if (o.paused || (o.level !== 'block' && o.level !== 'limit')) continue;
     const n = (newC.groups || []).find((g) => g.id === o.id);
-    if (!n || LEVEL_RANK[n.level] < LEVEL_RANK[o.level] || o.domains.some((d) => !n.domains.includes(d))
+    if (!n || n.paused || LEVEL_RANK[n.level] < LEVEL_RANK[o.level] || o.domains.some((d) => !n.domains.includes(d))
       || (o.level === 'limit' && n.level === 'limit' && (n.limitMin > o.limitMin || n.limitPeriod !== o.limitPeriod || limitN(n) !== limitN(o) || limitUnit(n) !== limitUnit(o)))) weak.push(o.id);
   }
   if (!weak.length) return;

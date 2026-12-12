@@ -147,7 +147,7 @@ function renderOverview() {
   $('byGroup').innerHTML = rows.length ? rows.map(({ g, used, opens }) => {
     const lim = g_limit(g);
     const pct = lim ? used / lim : used / maxU;
-    return `<div class="urow"><div><div>${escapeHtml(g.name)}</div><div class="small faint">${levelName(g.level)}, ${t('d.opens', opens)}</div></div>
+    return `<div class="urow"><div><div>${escapeHtml(g.name)}</div><div class="small faint">${g.paused ? t('d.pausedShort') : levelName(g.level)}, ${t('d.opens', opens)}</div></div>
       <div class="bar ${lim && pct >= .8 ? 'warn' : 'v'}"><i style="width:${Math.min(100, pct * 100)}%"></i></div>
       <span class="small" style="text-align:right">${used}${lim ? ` / ${lim}` : ''} min${lim && (g.limitPeriod || 'day') !== 'day' ? `<br><span class="faint">${periodLabel(g)}</span>` : ''}</span></div>`;
   }).join('') : `<p class="muted small">${t('d.noSites')}</p>`;
@@ -212,6 +212,7 @@ function renderGroups() {
         <span class="small faint">${t('d.todayUse', td.usage[g.id] || 0, td.opens[g.id] || 0)}</span>
         <button class="text sm" data-gdel="${g.id}" ${dis} style="margin-left:14px">${t('d.delete')}</button>
       </div>
+      ${g.paused ? `<div class="row wrap-row small gap8 paused-note"><span class="wood">${t('d.paused')}</span><button class="sm" data-unpause="${g.id}" ${dis}>${t('d.unpause')}</button></div>` : ''}
       ${levelPickerHtml(g.id, g.level, cfg.features)}
       <p class="small faint" style="margin:10px 0 0">${escapeHtml(levelDesc(g.level))}${cfg.features.focus ? t('d.closesInFocus') : ''}</p>
       ${g.level === 'limit' ? `<div class="row wrap-row small gap16" style="margin-top:12px">
@@ -232,6 +233,7 @@ function renderGroups() {
     if (!entries.length) { inp.style.setProperty('--bc', 'var(--danger)'); return; }
     const g = byId(gid); g.domains = [...new Set([...g.domains, ...entries])]; await save();
   };
+  document.querySelectorAll('[data-unpause]').forEach((b) => b.onclick = () => { if (locked) return; const g = byId(b.dataset.unpause); if (g) { g.paused = false; save(); } });
   document.querySelectorAll('#groupList [data-picker] .lvl').forEach((x) => x.onclick = () => { if (locked) return; byId(x.parentElement.dataset.picker).level = x.dataset.level; save(); });
   document.querySelectorAll('[data-addbtn]').forEach((b) => b.onclick = () => addDomain(b.dataset.addbtn));
   document.querySelectorAll('[data-add-to]').forEach((i) => i.onkeydown = (e) => { if (e.key === 'Enter') addDomain(i.dataset.addTo); });

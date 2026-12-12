@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const show = (id, on) => $(id).classList.toggle('hidden', !on);
-let picked = { minutes: null, groupIds: null };
+let picked = { minutes: null };
 let state, dam = null, lang = null;
 
 async function render() {
@@ -26,6 +26,9 @@ async function render() {
   const running = focus.active;
   show('focusIdle', config.onboarded && f.focus && !running);
   show('focusRun', running);
+  // bez funkce soustředění zůstanou v okně aspoň vypínače seznamů
+  show('listsOnly', config.onboarded && !f.focus && !running && config.groups.length > 0);
+  if (config.onboarded && !f.focus && !running) renderLists($('groups2'));
   if (running) renderRunning(focus); else if (f.focus) renderIdle();
 
 
@@ -40,17 +43,23 @@ async function render() {
   pxAll();
 }
 
-function renderIdle() {
+// Seznamy jako vypínače: vypnutý seznam se nezavře při soustředění a neplatí pro něj ani jeho stupeň
+// (nádech, limit, blok). Volba se pamatuje, dokud seznam znovu nezapneš.
+function renderLists(el) {
   const groups = state.config.groups;
-  if (!picked.groupIds) picked.groupIds = (state.config.lastGroups || groups.map((g) => g.id)).filter((id) => groups.some((g) => g.id === id));
-  renderDuration();
-  $('groups').innerHTML = groups.map((g) => `<span class="chip ${picked.groupIds.includes(g.id) ? 'on' : ''}" data-id="${g.id}">${escapeHtml(g.name)}</span>`).join('') || `<span class="small faint">${t('p.addSitesFirst')}</span>`;
-  $('groups').querySelectorAll('.chip').forEach((c) => c.onclick = () => {
-    const id = c.dataset.id;
-    picked.groupIds = picked.groupIds.includes(id) ? picked.groupIds.filter((x) => x !== id) : [...picked.groupIds, id];
-    renderIdle();
+  el.innerHTML = groups.map((g) => `<span class="chip ${g.paused ? 'paused' : 'on'}" data-id="${g.id}" title="${escapeHtml(g.paused ? t('p.listOff') : levelName(g.level))}">${escapeHtml(g.name)}</span>`).join('') || `<span class="small faint">${t('p.addSitesFirst')}</span>`;
+  el.querySelectorAll('.chip').forEach((c) => c.onclick = async () => {
+    if (computeFocus(state).active) return; // během soustředění se seznamy nevypínají
+    const g = groups.find((x) => x.id === c.dataset.id);
+    if (!g) return;
+    g.paused = !g.paused;
+    await saveConfig(state.config);
   });
-  $('startBtn').disabled = !picked.groupIds.length;
+}
+function renderIdle() {
+  renderDuration();
+  renderLists($('groups'));
+  $('startBtn').disabled = !state.config.groups.some((g) => !g.paused && g.domains.length);
 }
 
 // Délka soustředění: posuvník do 2 h (v nastavení 3 h); s pokročilou volbou i přesný čas do 24 h.
@@ -116,12 +125,11 @@ function renderRunning(focus) {
 
 $('startBtn').onclick = async () => {
   const now = Date.now();
-  state.config.lastGroups = picked.groupIds;
   state.config.lastMinutes = picked.minutes;
   await saveConfig(state.config);
   await api.storage.local.set({
     breakUntil: 0,
-    session: { start: now, end: now + picked.minutes * 60000, groupIds: picked.groupIds, deep: $('deep').checked, breaksLeft: state.config.settings.breaksPerSession },
+    session: { start: now, end: now + picked.minutes * 60000, groupIds: state.config.groups.filter((g) => !g.paused).map((g) => g.id), deep: $('deep').checked, breaksLeft: state.config.settings.breaksPerSession },
   });
 };
 $('breakBtn').onclick = async () => {

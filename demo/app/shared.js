@@ -99,6 +99,7 @@ function cleanConfig(raw) {
     return { ...g, id, name: (typeof g.name === 'string' ? g.name.slice(0, 80) : '') || (globalThis.I18N?.[settings.lang]?.['d.listDefault'] ?? 'List'),
       domains: [...new Set((Array.isArray(g.domains) ? g.domains : []).map(cleanDomain).filter(Boolean))],
       level: ['off', 'nudge', 'pause', 'limit', 'block'].includes(g.level) ? g.level : 'pause',
+      paused: g.paused === true, // vypnutý seznam (z okna v liště): nehlídá nic, stupeň zůstává uložený na později
       limitMin: Math.round(num(g.limitMin, 1, 10000, 30)), limitPeriod: LIMIT_PERIODS.includes(g.limitPeriod) ? g.limitPeriod : 'day',
       limitN: Math.round(num(g.limitN ?? g.limitDays, 1, 365, 7)), limitUnit: LIMIT_UNITS[g.limitUnit] ? g.limitUnit : 'day', limitOpens: Math.round(num(g.limitOpens, 0, 1000, 0)) };
   });
@@ -273,7 +274,10 @@ function bindPeriodPicker(root, get, after) {
 }
 
 /** Efektivní stupeň seznamu právě teď. */
+// Stupeň seznamu se započtením vypnutí (vypnutý seznam = jako by byl „off“).
+function activeLevel(g) { return g.paused ? 'off' : g.level; }
 function groupLevel(state, g, focus) {
+  if (g.paused) return { level: 'off', reason: 'paused' };
   if (focus.active && !focus.paused && focus.groupIds.has(g.id)) return { level: 'block', reason: 'focus' };
   if (g.level === 'limit') {
     const td = state.stats.days[dayKey()] || {};

@@ -27,6 +27,7 @@
   .foot { padding: 10px 16px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 2px solid var(--line); }
   .foot button { padding: 11px 10px; font-size: 15px; display: flex; gap: 8px; align-items: center; justify-content: center; }
   .foot button svg { flex: none; }
+  .chip.paused { text-decoration: line-through; opacity: .6; }
   .levels .lvl { padding: 9px 8px 8px; } .levels .nm { font-size: 13px; }
 </style>
 </head>
@@ -50,10 +51,15 @@
     <div class="dur"><div class="ph" id="durVal" data-nowrap>25 min</div>
       <span class="row small hidden" id="durExact"><input type="number" id="durH" min="0" max="24"> h <input type="number" id="durM" min="0" max="59" step="5"> min</span><span class="tiny faint hidden" id="durLogs"></span></div>
     <input type="range" class="slider" id="durRange" min="5" step="5">
-    <div class="label" style="margin:12px 0 8px" data-i="p.close"></div>
+    <div class="label" style="margin:12px 0 8px" data-i="p.lists"></div>
     <div class="chips" id="groups"></div>
     <label class="switch" style="margin-top:12px"><span class="small"><b data-i="p.deep"></b> <span class="muted" data-i="p.deepD"></span></span><input type="checkbox" id="deep"></label>
     <button class="solid big" id="startBtn" style="margin-top:12px" data-i="p.start"></button>
+  </section>
+
+  <section class="hidden" id="listsOnly">
+    <div class="label" data-i="p.lists"></div>
+    <div class="chips" id="groups2"></div>
   </section>
 
   <section class="hidden" id="focusRun">

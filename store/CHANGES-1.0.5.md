@@ -9,6 +9,7 @@ Firefox Add-ons: anglickou část vlož do pole **Release notes**. Chrome Web St
 - Untick every wood in Build and your dam turns into the good old missing texture.
 - A tidier toolbar window: the card for the site you are on is gone, so Overview and Settings fit without scrolling.
 - Let a site through for a few minutes and switch to another tab, window or app: the time stands still until you come back (for up to an hour), so the site does not close and ask you to breathe again for nothing.
+- Switch a list off with one click in the toolbar window: it stays off, no rules apply to its sites and focus leaves it open, until you switch it back on.
 
 ## Česky
 
@@ -17,3 +18,4 @@ Firefox Add-ons: anglickou část vlož do pole **Release notes**. Chrome Web St
 - Když ve Stavbě odškrtneš všechna dřeva, hráz se postaví z dobře známé chybějící textury.
 - Uklizenější okno v liště: zmizela karta s webem, na kterém právě jsi, takže Přehled a Nastavení jsou vidět bez posouvání.
 - Když pustíš web na pár minut a přepneš jinam (jiná karta, okno nebo program), čas se zastaví, dokud se nevrátíš (nejvýš na hodinu). Web se tak po návratu zbytečně nezavře a nemusíš znovu dýchat.
+- Seznam vypneš jedním klikem v okně v liště: zůstane vypnutý, na jeho weby neplatí žádná pravidla a soustředění ho nechá otevřený, dokud ho znovu nezapneš.
