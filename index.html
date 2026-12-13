@@ -226,7 +226,7 @@ function render(L) {
   const UNL = [['w', 'willow', 1], ['d', 'duck', 1], ['d', 'clouds', 1], ['d', 'scene-dawn'], ['w', 'oak'], ['d', 'scene-winter'], ['d', 'fox'], ['d', 'scene-blood'], ['w', 'void']];
   document.getElementById('unl').innerHTML = UNL.map(([k, id, on]) => {
     const it = (k === 'w' ? WOODS : DECOS).find((x) => x.id === id);
-    const img = k === 'w' ? woodImg(it, !!on, 56) : decoImg(id, !!on, 56);
+    const img = k === 'w' ? woodImg(it, !!on, 56) : decoImg(id, !!on, 56, true);
     const name = on ? (k === 'w' ? woodName(it) : t('deco')[id]) : it.secret ? '???' : t('rarity')[it.rar];
     return `<div class="pxbox ${on ? '' : 'lk'}" style="--rc:${RARITY[it.rar]}">${img}<span class="n">${esc(name)}</span><span class="c">${fmtLogs(it.cost)}</span></div>`;
   }).join('');

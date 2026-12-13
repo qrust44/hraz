@@ -47,7 +47,7 @@ function playRender() {
   $p('playMore').innerHTML = `<span>${escapeHtml(T.more(WOODS.length - PLAY_WOODS.length, DECOS.length - PLAY_DECOS.length))}</span><span class="lockrow">${LOCKED.map(([k, id]) => {
     const it = (k === 'w' ? WOODS : DECOS).find((x) => x.id === id);
     const nm = it.secret ? '???' : t('rarity')[it.rar];
-    return `<span title="${escapeHtml(nm)} · ${escapeHtml(fmtLogs(it.cost))}">${k === 'w' ? woodImg(it, false, 40) : decoImg(id, false, 40)}<i style="color:${RARITY[it.rar]}">${escapeHtml(nm)}</i><i>${escapeHtml(fmtLogs(it.cost))}</i></span>`;
+    return `<span title="${escapeHtml(nm)} · ${escapeHtml(fmtLogs(it.cost))}">${k === 'w' ? woodImg(it, false, 40) : decoImg(id, false, 40, true)}<i style="color:${RARITY[it.rar]}">${escapeHtml(nm)}</i><i>${escapeHtml(fmtLogs(it.cost))}</i></span>`;
   }).join('')}</span>`;
   const li = levelInfo(play.logs);
   $p('playStage').innerHTML = `<b>${escapeHtml(li.name)}</b> <span class="muted">· ${escapeHtml(T.stage(li.index + 1, LEVELS.length))} · ${escapeHtml(fmtLogs(play.logs))}</span>`;

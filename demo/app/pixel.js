@@ -1100,16 +1100,21 @@ function drawDecos(frame, g, L, deco, now, yw, yd, leftEdge) {
 }
 // Náhled dekorace do sbírky.
 const decoCache = {};
-function decoImg(id, unlocked, size = 72) {
-  const k = `${id}|${unlocked}`;
+// Otazník pro nejvzácnější (mýtické) dekorace, dokud nejsou odemčené: není vidět ani tvar.
+const DECO_SECRET = { rows: ['....###.....', '...#####....', '..##...##...', '.......##...', '......##....', '.....##.....', '.....##.....', '............', '.....##.....', '.....##.....'], u: null };
+function decoSecret(id) { return typeof DECOS !== 'undefined' && DECOS.find((d) => d.id === id)?.rar === 'mythic'; }
+// peek: zamčené prostředí jen ztmavené místo siluety (na webu a v ukázce, kde má lákat)
+function decoImg(id, unlocked, size = 72, peek = false) {
+  const k = `${id}|${unlocked}|${peek}`;
   if (!decoCache[k]) {
-    const sp = DSP[id], N = 12, cv = document.createElement('canvas'); cv.width = N; cv.height = N;
+    const secret = !unlocked && decoSecret(id);
+    const sp = secret ? { ...DECO_SECRET, u: { '#': hexU32('#2c4a6e') } } : DSP[id], N = 12, cv = document.createElement('canvas'); cv.width = N; cv.height = N;
     const x = cv.getContext('2d'), im = x.createImageData(N, N), d = new Uint32Array(im.data.buffer);
     const w = sp.rows[0].length, h = sp.rows.length, ox = Math.floor((N - w) / 2), oy = Math.floor((N - h) / 2);
     sp.rows.forEach((row, ry) => [...row].forEach((ch, rx) => {
       if (ch === '.') return;
-      // zamčené prostředí jen prosvítá (ztmavené barvy), ostatní dekorace jsou silueta
-      d[(oy + ry) * N + ox + rx] = unlocked ? sp.u[ch] : id.startsWith('scene-') ? u32(mixRgb(hexRgb(sp.pal[ch]), [10, 20, 34], 0.68)) : hexU32('#1d3550');
+      // zamčené dekorace (i prostředí) jsou jen silueta, nejvzácnější jen otazník
+      d[(oy + ry) * N + ox + rx] = unlocked || secret ? sp.u[ch] : peek && id.startsWith('scene-') ? u32(mixRgb(hexRgb(sp.pal[ch]), [10, 20, 34], 0.68)) : hexU32('#1d3550');
     }));
     x.putImageData(im, 0, 0);
     decoCache[k] = cv.toDataURL();
