@@ -1,6 +1,8 @@
 // Sestaví rozšíření pro Chrome (a Edge, Operu, Brave) i Firefox do složky dist/ a zabalí je do .zip.
 import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { dirname, join } from 'node:path';
 
 const base = JSON.parse(readFileSync('manifest.base.json', 'utf8'));
 const targets = {
@@ -38,4 +40,14 @@ for (const f of readdirSync('demo/app').filter((x) => x.endsWith('.html'))) {
   writeFileSync(p, readFileSync(p, 'utf8').replace('<script src="i18n.js"></script>', '<script src="../shim.js"></script>\n  <script src="i18n.js"></script>'));
 }
 writeFileSync('demo/version.js', `var HRAZ_VERSION = '${base.version}';\n`);
+// Web: ke skriptům a stylům otisk obsahu (?v=…), aby prohlížeč po nasazení nevzal starou verzi z mezipaměti
+// (nová stránka se starým shared.js = stránka spadne a nic se nevykreslí).
+const stamp = (page) => {
+  const html = readFileSync(page, 'utf8').replace(/(src|href)="([^"?#:]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, attr, rel) => {
+    let body; try { body = readFileSync(join(dirname(page), rel)); } catch { return m; }
+    return `${attr}="${rel}?v=${createHash('sha1').update(body).digest('hex').slice(0, 8)}"`;
+  });
+  writeFileSync(page, html);
+};
+for (const page of ['index.html', 'privacy.html', 'demo/index.html', ...readdirSync('demo/app').filter((x) => x.endsWith('.html')).map((f) => `demo/app/${f}`)]) stamp(page);
 console.log('✓ demo/');
