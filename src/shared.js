@@ -397,6 +397,7 @@ var DECOS = [
   { id: 'flag-red', slot: 'flag', cost: 1500, rar: 'uncommon' },
   { id: 'scene-dawn', slot: 'scene', cost: 1800, rar: 'uncommon' },
   { id: 'mushrooms', slot: 'plant', cost: 2000, rar: 'uncommon' },
+  { id: 'fish', slot: 'critter', cost: 2300, rar: 'uncommon' },
   { id: 'owl', slot: 'critter', cost: 2500, rar: 'uncommon' },
   { id: 'flag-leaf', slot: 'flag', cost: 3000, rar: 'uncommon' },
   { id: 'fireflies', slot: 'sky', cost: 3500, rar: 'uncommon' },
@@ -405,12 +406,14 @@ var DECOS = [
   { id: 'heron', slot: 'critter', cost: 5500, rar: 'rare' },
   { id: 'flag-check', slot: 'flag', cost: 6000, rar: 'rare' },
   { id: 'scene-winter', slot: 'scene', cost: 6500, rar: 'rare' },
+  { id: 'kingfisher', slot: 'critter', cost: 7200, rar: 'rare' },
   { id: 'torch', slot: 'light', cost: 8000, rar: 'rare' },
   { id: 'aurora', slot: 'sky', cost: 8500, rar: 'rare' },
   { id: 'otter', slot: 'critter', cost: 9000, rar: 'rare' },
   { id: 'flag-pirate', slot: 'flag', cost: 10000, rar: 'epic' },
   { id: 'scene-sunset', slot: 'scene', cost: 11500, rar: 'epic' },
   { id: 'glowshrooms', slot: 'plant', cost: 12000, rar: 'epic' },
+  { id: 'beaver', slot: 'critter', cost: 12500, rar: 'epic' },
   { id: 'fox', slot: 'critter', cost: 13000, rar: 'epic' },
   { id: 'string', slot: 'light', cost: 14000, rar: 'epic' },
   { id: 'bigmoon', slot: 'sky', cost: 15000, rar: 'epic' },
@@ -426,6 +429,7 @@ var DECOS = [
   { id: 'crystals', slot: 'plant', cost: 40000, rar: 'mythic' },
   { id: 'flag-galaxy', slot: 'flag', cost: 45000, rar: 'mythic' },
   { id: 'comet', slot: 'sky', cost: 50000, rar: 'mythic' },
+  { id: 'scene-aurora', slot: 'scene', cost: 60000, rar: 'mythic' },
 ];
 // Co se má na hrázi ukázat. Nevybráno = to nejlepší odemčené (jedno) nebo všechno odemčené (víc).
 function chosenDecos(cfg, logs) {

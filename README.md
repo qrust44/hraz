@@ -1,6 +1,6 @@
 # Hraz – stop rozptylování
 
-Postav si hráz proti rozptýlení. **Hraz** (z českého „hráz“, bez diakritiky kvůli mezinárodnímu názvu) je rozšíření do prohlížeče, které tě zpomalí před rozptylujícími weby, ohlídá denní limity, umí weby úplně zablokovat a odměňuje soustředění. Celá grafika je v pixel artu, tmavě modrá a černá. Logo je písmeno H z klád: za každou minutu soustředění dostaneš kládu a z klád roste hráz (7 stupňů od První klády po Vodní dílo); sbíráš 22 druhů dřeva a 33 dekorací. Všechno je zdarma, bez předplatného a paywallu. Příspěvek je jen dobrovolný.
+Postav si hráz proti rozptýlení. **Hraz** (z českého „hráz“, bez diakritiky kvůli mezinárodnímu názvu) je rozšíření do prohlížeče, které tě zpomalí před rozptylujícími weby, ohlídá denní limity, umí weby úplně zablokovat a odměňuje soustředění. Celá grafika je v pixel artu, tmavě modrá a černá. Logo je písmeno H z klád: za každou minutu soustředění dostaneš kládu a z klád roste hráz (7 stupňů od První klády po Vodní dílo); sbíráš 22 druhů dřeva a 44 dekorací. Všechno je zdarma, bez předplatného a paywallu. Příspěvek je jen dobrovolný.
 
 ## Jazyky
 Výchozí jazyk je **angličtina**. Češtinu přepneš na první obrazovce průvodce (EN / CS vpravo nahoře) nebo v Nastavení. Všechny texty jsou v `src/i18n.js`, název a popis pro obchody v `src/_locales/`.

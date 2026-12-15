@@ -252,6 +252,12 @@ const SCENE_PAL = {
     moon: ['#ff6a55', '#d83c30', '#9e2420'], far: '#14030a', far2: '#1e050e', bank: '#0c0206', cloud: '#a04050',
     water: ['#ffa596', '#d6645f', '#ad454e', '#8d3443', '#722a3b', '#5c2133', '#481a2b', '#381423', '#2a0f1b', '#1d0a14', '#13050c'], foam: '#ffd6cf',
   },
+  // Polární noc (nejvzácnější): přes celé nebe vlní velká polární záře, voda ji zrcadlí do zelena.
+  aurora: {
+    sky: ['#01040a', '#020911', '#03101b', '#051825', '#072130', '#0a2a3a'], stars: 1.5, aurora: true, star: ['#5f8fa3', '#a8e0d8', '#eafff8'],
+    moon: ['#eafff6', '#bfe8da', '#8fc4b4'], far: '#0a1d27', far2: '#1f3f4c', bank: '#071722', cloud: '#7fd8bc',
+    water: ['#9ff0d4', '#5cc9aa', '#3aa494', '#2a8784', '#1f6e72', '#185a63', '#134a55', '#0e3c48', '#0a303b', '#07242e', '#041a22'], foam: '#d8fff0',
+  },
 };
 const PALS = {};
 let DC, DCU, SKY_SET, TREE_SET;
@@ -591,6 +597,7 @@ function mountDam(host, logs, opts = {}) {
       for (let i = 0; i < layer.buf.length; i++) if (layer.buf[i] && layer.top[i % W] === H) layer.top[i % W] = Math.floor(i / W);
     }
     frame.set(bg);
+    if (DC.aurora) drawAurora(frame, g, now, 1);
     if (deco) drawSky(frame, g, deco.sky, now);
     const tick = Math.floor(now / 110); // voda se hýbe trhaně, jako ve staré hře
     // voda nad hrází
@@ -837,6 +844,9 @@ const DSP = {
   heron: { rows: ['...gg..', '..kgkyy', '...g...', '...g...', '..gg...', '.gggg..', 'GGggg..', '..GG...', '...l...', '...l...'], pal: { g: '#b8c4d2', G: '#6e7c8c', k: '#111111', y: '#ffd34d', l: '#c9a060' } },
   otter: { rows: ['.....bb.', '....bbkb', 'tbbbbbwk', '.bbbbbb.'], pal: { b: '#6b4a30', t: '#4a3221', w: '#c8a682', k: '#111111' } },
   fox: { rows: ['.d.d....', '.ooo....', 'kwko....', '.wooo...', '.woooooo', '.d.d.oow'], pal: { o: '#e07a2f', d: '#5a2a10', w: '#f2f2f2', k: '#111111' } },
+  fish: { rows: ['.sss..t', 'swssstt', '.SSS..t'], pal: { s: '#a9cfe8', S: '#5f86b3', w: '#111111', t: '#7cc4ff' } },
+  kingfisher: { rows: ['......', 'tbBbbk', '.oooo.', '...w..'], pal: { t: '#1f5fa0', b: '#2ea8e0', B: '#8ae6ff', k: '#2a2a2a', o: '#ff8c2a', w: '#2ea8e0' } },
+  beaver: { rows: ['....bbb..', '...bbbkb.', 'TTbbbbbbn', 'TTbbbbbw.', '...d..d..'], pal: { b: '#7a5232', T: '#3b2a1c', k: '#111111', n: '#2a1a10', w: '#f2e6c8', d: '#4a3221' } },
   swan: { rows: ['.ww....', 'oww....', '..w....', '..w..ww', '.wwwwwW', '.WWWWW.'], pal: { w: '#f4f4f4', W: '#c9d3de', o: '#ff8c2a' } },
   reeds: { rows: ['.b...', '.b.b.', '.g.b.', 'gg.g.', '.g.gg', '.g.g.'], pal: { b: '#6b4426', g: '#4b8a4c' } },
   lilies: { rows: ['..pp..', 'gGggGg'], pal: { p: '#f3a6c8', g: '#2f8a4c', G: '#4fb060' } },
@@ -861,7 +871,12 @@ for (const id of Object.keys(SCENE_PAL)) {
     pal: { a: P.sky[1], b: P.sky[4], s: P.moon[0], S: P.moon[1], t: P.far2, w: P.water[3], W: P.water[1], v: P.water[5] },
   };
 }
+DSP['scene-aurora'] = {
+  rows: ['aaaaaaaapa', 'aappaaappg', 'apggppggtg', 'pgtgggtgtb', 'gtbtgtbbbb', 'tbbbbbbbsb', 'TbbTbbbTbb', 'TTbTTTbTTT', 'wwWwwwwwWw', 'vvvvvWvvvv'],
+  pal: { a: SCENE_PAL.aurora.sky[0], b: SCENE_PAL.aurora.sky[3], p: '#c77dff', g: '#6ff0a8', t: '#5ee0e0', s: '#eafff8', T: SCENE_PAL.aurora.far2, w: SCENE_PAL.aurora.water[3], W: SCENE_PAL.aurora.water[1], v: SCENE_PAL.aurora.water[5] },
+};
 for (const sp of Object.values(DSP)) sp.u = Object.fromEntries(Object.entries(sp.pal).map(([k, v]) => [k, hexU32(v)]));
+const KF_UP = { rows: ['.w....', 'tbBbbk', '.oooo.'], u: DSP.kingfisher.u }; // ledňáček s křídlem nahoře
 function spPut(frame, g, sp, x, y, opts = {}) {
   const { W, H } = g;
   sp.rows.forEach((row, ry) => {
@@ -887,24 +902,33 @@ function glowAt(frame, g, x, y, col, r, k) {
     blendPx(frame, g.W, X, Y, c, k * (1 - d / (r + 1)));
   }
 }
+// Polární záře: závěsy ze svislých pruhů různé síly, pomalu se vlní; jen přes oblohu, ne přes stromy.
+// big = celé prostředí Polární noc (vyšší, jasnější, dva pásy a paprsky), jinak malá dekorace na obloze.
+function drawAurora(frame, g, now, big) {
+  const { W } = g, top = Math.max(1, Math.round(g.horizon * (big ? 0.03 : 0.06)));
+  const cols = [hexRgb('#6ff0a8'), hexRgb('#5ee0e0'), hexRgb('#c77dff'), hexRgb('#ff7ad9')];
+  const bands = big ? [[0, 1, 0], [1, 0.7, 2.3]] : [[0, 1, 0]];
+  for (const [b, gain, ph] of bands) {
+    for (let x = 0; x < W; x++) {
+      let a = Math.sin(x / (23 + b * 9) + now / (4000 + b * 1500) + ph) * 0.55 + Math.sin(x / 8.5 - now / 2600 + ph) * 0.3 + 0.1;
+      if (big) a = a * (0.72 + 0.28 * Math.sin(x * 1.7 + now / 900)) + 0.12; // paprsky
+      a = Math.max(0, a) * gain;
+      if (a <= 0.05) continue;
+      const yc = top + Math.round(Math.sin(x / 31 + now / 5000 + ph) * 3 + 3) + (big ? Math.round(b * g.horizon * 0.14) : 0);
+      const len = Math.round(big ? 6 + a * g.horizon * 0.42 : 5 + a * 12);
+      for (let k = 0; k < len; k++) {
+        const Y = yc + k; if (Y < 0 || Y >= g.horizon || !SKY_SET.has(frame[Y * W + x])) continue;
+        const c = k < 2 ? cols[b ? 3 : 2] : k < len * 0.6 ? cols[0] : cols[1];
+        blendPx(frame, W, x, Y, c, (big ? 0.78 : 0.3) * Math.min(1, a) * (1 - k / (len + 1)));
+      }
+    }
+  }
+}
 // Obloha: polární záře, velký měsíc, kometa, padající hvězdy, meteory (kreslí se hned za pozadím).
 function drawSky(frame, g, sky, now) {
   if (!sky?.length) return;
   const { W } = g, has = (id) => sky.includes(id);
-  if (has('aurora')) {
-    // závěsy: svislé pruhy různé síly, pomalu se vlní; jen přes oblohu, ne přes stromy
-    const top = Math.max(1, Math.round(g.horizon * 0.06)), cols = [hexRgb('#6fd6a0'), hexRgb('#5ee0e0'), hexRgb('#b77dff')];
-    for (let x = 0; x < W; x++) {
-      const a = Math.max(0, Math.sin(x / 23 + now / 4000) * 0.55 + Math.sin(x / 8.5 - now / 2600) * 0.3 + 0.1);
-      if (a <= 0.05) continue;
-      const yc = top + Math.round(Math.sin(x / 31 + now / 5000) * 3 + 3);
-      const len = Math.round(5 + a * 12);
-      for (let k = 0; k < len; k++) {
-        const Y = yc + k; if (Y < 0 || Y >= g.horizon || !SKY_SET.has(frame[Y * W + x])) continue;
-        blendPx(frame, W, x, Y, cols[k < 2 ? 2 : k < len * 0.6 ? 0 : 1], 0.3 * a * (1 - k / (len + 1)));
-      }
-    }
-  }
+  if (has('aurora') && !DC.aurora) drawAurora(frame, g, now, 0);
   if (has('bigmoon') && g.moon) {
     const mr = Math.round(g.moon.r * 1.8), mx = g.moon.x, my = Math.round(g.H * 0.15);
     for (let y = -mr - 2; y <= mr + 2; y++) for (let x = -mr - 2; x <= mr + 2; x++) {
@@ -1086,6 +1110,32 @@ function drawDecos(frame, g, L, deco, now, yw, yd, leftEdge) {
       const x = L.tl + 2; spPut(frame, g, sp, x, topAt(x + 3) - h);
     } else if (id === 'fox') {
       const x = Math.round((L.tl + L.tr) / 2); spPut(frame, g, sp, x, topAt(x + 3) - h);
+    } else if (id === 'beaver') {
+      // bobr sedí vpravo na hřebeni a hryže klacík (zuby cvakají)
+      const x = L.tr - w - 1; if (x < L.tl) continue;
+      const y = topAt(x + 4) - h;
+      spPut(frame, g, sp, x, y, { map: (ch) => (ch === 'w' && (tick % 6) < 2 ? sp.u.b : null) });
+      for (let k = 0; k < 4; k++) { const X = x + w + k - 1, Y = y + 3; if (X < W && Y >= 0) frame[Y * W + X] = hexU32(k === 3 ? '#c9a06a' : '#8a6440'); }
+    } else if (id === 'fish') {
+      // ryba občas vyskočí z vody: na klidné vodě za hrází, jinak před ní
+      const per = 6500, n = Math.floor(now / per), t0 = (now - n * per) / 1100;
+      const x0 = calm ? R0 + 2 : 6, x1 = calm ? calmEnd - w - 8 : leftEdge - w - 14, yb = calm ? yd : yw;
+      if (x1 <= x0) continue;
+      const bx = Math.round(x0 + hash2(n, 61) * (x1 - x0));
+      if (t0 <= 1) {
+        const X = bx + Math.round(t0 * 8), Y = yb - 1 - Math.round(Math.sin(t0 * Math.PI) * 9);
+        spPut(frame, g, sp, X, Y, { under: yb, flip: true });
+        if (t0 < 0.15 || t0 > 0.85) for (const dx of [-1, 3, 7]) { const xx = (t0 < 0.5 ? bx : bx + 8) + dx; if (xx >= 0 && xx < W) frame[yb * W + xx] = DCU.foam; }
+      } else if (t0 < 1.5) {
+        const r = Math.round((t0 - 1) * 8), cx = bx + 11; // kruhy na hladině po dopadu
+        for (const dx of [-r, r]) { const xx = cx + dx; if (xx >= 0 && xx < W) frame[yb * W + xx] = DCU.water[1]; }
+      }
+    } else if (id === 'kingfisher') {
+      // ledňáček občas přeletí nízko nad vodou zleva doprava
+      const per = 15000, t0 = ((now + 4000) % per) / 3200;
+      if (t0 > 1) continue;
+      const x = Math.round(-w + t0 * (W + w * 2)), y = Math.round(Math.min(yw, yd) - 9 + Math.sin(t0 * 9) * 2);
+      spPut(frame, g, (tick % 2) ? KF_UP : sp, x, y);
     }
   }
   // světlušky kolem hráze
