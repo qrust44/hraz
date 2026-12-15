@@ -3,6 +3,11 @@
 var api = globalThis.browser ?? globalThis.chrome;
 
 var APP = {
+  // Hraz v obchodech (web, ukázka).
+  STORE: {
+    chrome: 'https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc',
+    firefox: 'https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/',
+  },
   // Dobrovolná podpora: Buy Me a Coffee (vždy první), Liberapay a kryptoměny (stejné jako na hrot.org/contact.html).
   SUPPORT: {
     liberapay: 'https://liberapay.com/qRust44/',

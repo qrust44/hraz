@@ -26,7 +26,7 @@ Navíc:
 
 ## Instalace
 - **Chrome / Edge / Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc)
-- **Firefox:** brzy na addons.mozilla.org
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/)
 
 ## Jak si to vyzkoušet hned (bez obchodu)
 1. Spusť `node build.mjs` (nebo použij hotové zipy ve složce `dist/`).
