@@ -19,7 +19,7 @@ const TXT = {
     made: 'Vytvořili', and: 'a', sup: '♥ Podpoř mě', home: 'Úvod', priv: 'Soukromí',
   },
 };
-const QUICK = ['instagram.com', 'youtube.com', 'tiktok.com', 'reddit.com', '9gag.com', 'bbc.com', 'novinky.cz', 'wikipedia.org'];
+const QUICK = ['instagram.com', 'youtube.com', 'tiktok.com', 'facebook.com', 'x.com', 'reddit.com', 'netflix.com', 'twitch.tv', 'roblox.com', 'chess.com', '9gag.com', 'bbc.com', 'novinky.cz', 'idnes.cz', 'temu.com', 'aliexpress.com', 'wikipedia.org'];
 
 const hub = window.__hrazHub = {
   rules: [], msgListeners: [], installed: [], alarmListeners: [], alarms: {}, timers: {},
@@ -90,6 +90,8 @@ $('home').onclick = () => hub.open('');
 $('extBtn').onclick = () => {
   const pop = $('pop');
   if (pop.classList.contains('hidden')) { $('popFrame').src = APPDIR + 'popup.html'; pop.classList.remove('hidden'); } else pop.classList.add('hidden');
+  // na úzkém displeji se okno rozšíření přizpůsobí šířce (skutečné okno v liště má pevných 420 px)
+  $('popFrame').onload = () => { const d = $('popFrame').contentDocument; if (d && pop.clientWidth < 424) d.body.style.width = '100%'; };
 };
 document.addEventListener('click', (e) => { if (!e.target.closest('#pop, #extBtn')) hub.closePopup(); });
 $('reset').onclick = () => {

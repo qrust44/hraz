@@ -18,7 +18,7 @@ async function render() {
     const wk = JSON.stringify([config.settings.buildWoods ?? null, config.settings.deco ?? null]);
     DAM_CFG = config;
     if (dam && dam.wk !== wk) { dam.wk = wk; dam.refresh(); }
-    if (!dam) (dam = mountDam($('dam'), dl, { p: 2, h: 96, cx: 0.62, key: 'hraz-dam-seen-popup' })).wk = wk;
+    if (!dam) (dam = mountDam($('dam'), dl, { p: 3, h: 138, cx: 0.62, key: 'hraz-dam-seen-popup' })).wk = wk;
     else dam.set(dl);
   }
 

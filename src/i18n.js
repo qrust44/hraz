@@ -389,13 +389,14 @@ function t(key, ...args) {
   return typeof v === 'function' ? v(...args) : v;
 }
 function setLang(id) { if (I18N[id]) { LANG = id; if (globalThis.document) document.documentElement.lang = id; } }
-/** Statické texty v HTML: data-i (text), data-i-ph (placeholder). */
+/** Statické texty v HTML: data-i (text), data-i-ph (placeholder), data-i-aria (popis pro čtečky). */
 function applyI18n(root = document) {
   root.querySelectorAll('[data-i]').forEach((el) => {
     const v = t(el.dataset.i);
     if (globalThis.pxSet && el.matches(globalThis.PX_SEL)) pxSet(el, v); else el.textContent = v;
   });
   root.querySelectorAll('[data-i-ph]').forEach((el) => { el.placeholder = t(el.dataset.iPh); });
+  root.querySelectorAll('[data-i-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.iAria)); });
 }
 function langSwitchHtml() {
   return `<div class="langs" role="group" aria-label="${t('lang')}">${LANGS.map((l) => `<button class="${l.id === LANG ? 'on' : ''}" data-lang="${l.id}">${l.id.toUpperCase()}</button>`).join('')}</div>`;

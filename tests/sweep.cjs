@@ -10,7 +10,7 @@ for (const L of ['cs','en']) {
 await sw.evaluate(async(L)=>{const st=await loadAll(); st.config.onboarded=true; st.config.settings.lang=L; st.config.features.rewards=true; st.config.groups=[newGroup('Social','social',['instagram.com'],'block'),newGroup('Video','video',['youtube.com'],'limit')]; st.stats.stars=1500; await chrome.storage.local.set({config:st.config,stats:st.stats});},L);
 const p=await ctx.newPage();p.on('pageerror',e=>errs.push(L+' '+e.message));p.on('console',m=>m.type()==='error'&&errs.push(L+' '+m.text()));
 for (const h of ['prehled','weby','stavba','nastaveni']) { await p.goto(`chrome-extension://${id}/dashboard.html#${h}`);await p.waitForTimeout(1500); await p.screenshot({path:`${OUT}/sweep/${L}-${h}.png`,fullPage:true}); }
-await p.setViewportSize({width:380,height:700});await p.goto(`chrome-extension://${id}/popup.html`);await p.waitForTimeout(1200);await p.screenshot({path:`${OUT}/sweep/${L}-popup.png`,fullPage:true});
+await p.setViewportSize({width:420,height:700});await p.goto(`chrome-extension://${id}/popup.html`);await p.waitForTimeout(1200);await p.screenshot({path:`${OUT}/sweep/${L}-popup.png`,fullPage:true});
 await p.setViewportSize({width:1280,height:800});await p.goto(`chrome-extension://${id}/welcome.html`);await p.waitForTimeout(1200);await p.screenshot({path:`${OUT}/sweep/${L}-welcome.png`});
 await p.close();}
 console.log('ERR',errs);await ctx.close();})();

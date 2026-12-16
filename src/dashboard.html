@@ -28,15 +28,14 @@
   .head p { color: var(--muted); margin-top: 12px; max-width: 600px; }
   .lock { color: var(--wood); padding: 10px 14px; margin: 2px 2px 24px; --bc: #4d3519; background: #120c05; }
   .hero { position: relative; margin: 2px; }
-  .hero .cap { position: absolute; left: 20px; right: 20px; top: 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; pointer-events: none; text-shadow: 0 2px 0 #000; }
+  /* popisek nad animací, ne přes ni: text se nepřekrývá s měsícem, mraky ani hrází */
+  .hero .cap { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 14px 20px 12px; border-bottom: 3px solid var(--line); }
   .hero .cap > div:first-child { flex: 1; min-width: 0; }
   .hero .cap h2 { font-size: 40px; margin-top: 6px; }
   .hero .cap .ph { font-size: 30px; }
-  /* drobné šedé texty v hlavičce leží přes animovanou oblohu: tmavý podklad, ať jsou čitelné */
-  .hero .cap .label { display: block; width: fit-content; padding: 2px 8px; background: rgba(2, 6, 14, .72); color: #c3d0df; text-shadow: none; }
-  .hero .cap > div:last-child .label { margin-left: auto; margin-top: 4px; }
+  .hero .cap > div:last-child .label { margin-top: 4px; }
   .hero .prog { padding: 12px 0 0; }
-  @media (max-width: 480px) { .hero .cap { flex-direction: column; gap: 2px; left: 14px; right: 14px; top: 12px; } .hero .cap > div:first-child { flex: none; width: 100%; } .hero .cap > div:last-child { text-align: left !important; } .hero .cap > div:last-child .label { margin-left: 0; } .hero .cap h2 { font-size: 30px; } .hero .cap .ph { font-size: 22px; } }
+  @media (max-width: 480px) { .hero .cap { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px 10px; } .hero .cap > div:first-child { flex: none; width: 100%; } .hero .cap > div:last-child { text-align: left !important; } .hero .cap h2 { font-size: 30px; } .hero .cap .ph { font-size: 22px; } }
   .kpis { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 12px; margin-top: 18px; padding: 2px; }
   @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .kpi { padding: 16px 18px; background: var(--panel); }

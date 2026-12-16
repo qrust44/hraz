@@ -35,7 +35,7 @@
   .ext img { display: block; image-rendering: pixelated; }
   .ext .badge { position: absolute; right: -6px; bottom: -6px; background: var(--blue); color: #fff; font-size: 11px; line-height: 1; padding: 3px 4px; min-width: 16px; text-align: center; }
   #frame { display: block; width: 100%; height: 74vh; min-height: 560px; border: 0; background: var(--bg); }
-  .pop { position: absolute; right: 10px; top: 58px; z-index: 10; width: 384px; height: 700px; background: var(--bg); }
+  .pop { position: absolute; right: 10px; top: 58px; z-index: 10; width: 424px; max-width: calc(100% - 20px); height: 640px; background: var(--bg); }
   .pop iframe { width: 100%; height: 100%; border: 0; display: block; }
   .toast { position: fixed; right: 20px; bottom: 20px; background: var(--panel); padding: 14px 18px; max-width: 340px; z-index: 50; }
   .toast b { display: block; margin-bottom: 4px; }
@@ -51,21 +51,25 @@
   .play .ph { font-size: 34px; margin: 0 0 6px; }
   .play-g { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: start; margin-top: 16px; }
   .play-dam { height: 380px; position: relative; overflow: hidden; box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line); }
+  /* hráz zůstává vidět, i když posouváš dlouhý výběr dřev a dekorací */
+  @media (min-width: 861px) { .play-dam { position: sticky; top: 14px; } }
   .play-c .label { margin: 0 0 8px; }
   .play-c .grp { margin-bottom: 18px; }
   .play-c input[type=range] { width: 100%; accent-color: var(--bone); margin: 10px 0 4px; }
   .play-c .seg { flex-wrap: wrap; }
-  .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .pick { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; margin: 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .pick { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; margin: 0; font-size: 12px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; font-weight: 400; color: var(--muted); }
   .pick img { image-rendering: pixelated; }
   .pick.on { color: var(--text); --bc: var(--bone); background: #14202f; }
   .pick:not(.on) img { opacity: .45; }
   .play-more { line-height: 1.5; }
-  .lockrow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .lockrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
   .lockrow > span { display: grid; justify-items: center; gap: 2px; padding: 8px 2px 6px; background: #0a1422; }
   .lockrow img { image-rendering: pixelated; width: 40px; height: 40px; object-fit: contain; }
   .lockrow i { font-style: normal; font-size: 11px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
   .lockrow i + i { color: var(--faint, #5f7896); }
+  .pick span { white-space: normal; max-width: 100%; }
+  @media (max-width: 520px) { .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 420px) { .lockrow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 860px) { .play-g { grid-template-columns: 1fr; } }
 </style>
@@ -111,14 +115,14 @@
   <footer class="site-foot"><div class="credits"><a class="made" href="https://hrot.org/" target="_blank" rel="noopener"><span id="f-made"></span> <img src="app/icons/hrot-star.svg" width="17" height="23" alt=""> Hrot <span id="f-and"></span> Claude</a><a class="btn" id="f-sup" href="../#support"></a></div><span>© 2026 Hraz · <a href="../" id="f-home"></a> · <a href="../privacy.html" id="f-priv"></a></span></footer>
   <div class="toast pxbox hidden" id="toast"></div>
 
-  <script src="version.js?v=aecbce25"></script>
+  <script src="version.js?v=5aeb45d2"></script>
   <script src="shim.js?v=777b80ec"></script>
-  <script src="shell.js?v=acf2ea63"></script>
-  <script src="app/i18n.js?v=09a23b30"></script>
+  <script src="shell.js?v=643fe42d"></script>
+  <script src="app/i18n.js?v=25931fa3"></script>
   <script src="app/shared.js?v=5c903a3a"></script>
   <script src="app/pixel.js?v=2ad65d7d"></script>
   <script src="app/background.js?v=0389c33f"></script>
-  <script src="play.js?v=10df41b9"></script>
+  <script src="play.js?v=58156309"></script>
   <script>startDemo().then(startPlay);</script>
 </body>
 </html>

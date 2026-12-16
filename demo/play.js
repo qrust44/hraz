@@ -1,7 +1,8 @@
 /* Hraz – webová ukázka: pískoviště hráze. Jen tady si můžeš hráz nastavit podle sebe (velikost, pár běžných dřev
    a dekorací). Vzácná dřeva a lepší dekorace jsou jen v rozšíření, za soustředění. Nic se neukládá do dat ukázky. */
-const PLAY_WOODS = ['willow', 'aspen', 'spruce', 'pine', 'birch', 'alder'];
-const PLAY_DECOS = ['reeds', 'lilies', 'duck', 'frog', 'flag-blue', 'lamp-warm', 'clouds', 'shooting', 'scene-dawn'];
+const PLAY_WOODS = ['willow', 'aspen', 'poplar', 'spruce', 'pine', 'birch', 'alder', 'larch', 'beech', 'ash', 'maple', 'oak'];
+const PLAY_DECOS = ['scene-dawn', 'scene-winter', 'flag-blue', 'flag-red', 'flag-leaf', 'flag-check', 'lamp-warm', 'lamp-blue', 'torch',
+  'duck', 'frog', 'fish', 'owl', 'heron', 'kingfisher', 'otter', 'reeds', 'lilies', 'mushrooms', 'flowers', 'clouds', 'shooting', 'fireflies', 'aurora'];
 const PLAY_STEPS = [15, 120, 400, 900, 1800, 3600, 5000]; // jedna hodnota pro každou etapu hráze
 const PLAY_TXT = {
   en: {
@@ -28,7 +29,7 @@ play.logs = Math.max(0, Math.min(5000, +play.logs || 0));
 
 function playSave() { try { localStorage.setItem('hraz-play', JSON.stringify({ logs: play.logs, woods: play.woods, decos: play.decos })); } catch { /* nic */ } }
 function playOpts() {
-  const deco = { flag: null, light: null, critter: [], plant: [], sky: [] };
+  const deco = { scene: null, flag: null, light: null, critter: [], plant: [], sky: [] };
   for (const id of play.decos) {
     const d = DECOS.find((x) => x.id === id);
     if (DECO_SLOTS[d.slot] === 'one') deco[d.slot] = id; else deco[d.slot].push(id);
@@ -43,7 +44,7 @@ function playRender() {
   $p('playWoodsL').textContent = T.woods;
   $p('playDecosL').textContent = T.decos;
   // co v ukázce není: jen siluety se vzácností a počtem klád, ať je na co se těšit
-  const LOCKED = [['w', 'oak'], ['d', 'scene-winter'], ['d', 'fox'], ['d', 'lanterns'], ['d', 'scene-blood'], ['w', 'void']];
+  const LOCKED = [['w', 'cherry'], ['d', 'scene-sunset'], ['d', 'beaver'], ['d', 'lanterns'], ['w', 'lava'], ['d', 'scene-blood'], ['w', 'void'], ['d', 'scene-aurora']];
   $p('playMore').innerHTML = `<span>${escapeHtml(T.more(WOODS.length - PLAY_WOODS.length, DECOS.length - PLAY_DECOS.length))}</span><span class="lockrow">${LOCKED.map(([k, id]) => {
     const it = (k === 'w' ? WOODS : DECOS).find((x) => x.id === id);
     const nm = it.secret ? '???' : t('rarity')[it.rar];
@@ -55,9 +56,9 @@ function playRender() {
   $p('playSteps').innerHTML = LEVELS.map((L, i) => `<button class="${li.index === i ? 'on' : ''}" data-s="${i}" title="${escapeHtml(L.name)}">${i + 1}</button>`).join('');
   $p('playWoods').innerHTML = PLAY_WOODS.map((id) => {
     const w = WOODS.find((x) => x.id === id);
-    return `<button class="pick ${play.woods.includes(id) ? 'on' : ''}" data-w="${id}" aria-pressed="${play.woods.includes(id)}">${woodImg(w, true, 40)}<span>${escapeHtml(woodName(w))}</span></button>`;
+    return `<button class="pick ${play.woods.includes(id) ? 'on' : ''}" data-w="${id}" aria-pressed="${play.woods.includes(id)}">${woodImg(w, true, 32)}<span>${escapeHtml(woodName(w))}</span></button>`;
   }).join('');
-  $p('playDecos').innerHTML = PLAY_DECOS.map((id) => `<button class="pick ${play.decos.includes(id) ? 'on' : ''}" data-d="${id}" aria-pressed="${play.decos.includes(id)}">${decoImg(id, true, 48)}<span>${escapeHtml(t('deco')[id])}</span></button>`).join('');
+  $p('playDecos').innerHTML = PLAY_DECOS.map((id) => `<button class="pick ${play.decos.includes(id) ? 'on' : ''}" data-d="${id}" aria-pressed="${play.decos.includes(id)}">${decoImg(id, true, 36)}<span>${escapeHtml(t('deco')[id])}</span></button>`).join('');
   $p('playSteps').querySelectorAll('[data-s]').forEach((b) => b.onclick = () => playSet(PLAY_STEPS[+b.dataset.s]));
   $p('playWoods').querySelectorAll('[data-w]').forEach((b) => b.onclick = () => { playToggle(play.woods, b.dataset.w); });
   $p('playDecos').querySelectorAll('[data-d]').forEach((b) => b.onclick = () => {
