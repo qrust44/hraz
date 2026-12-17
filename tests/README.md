@@ -13,6 +13,7 @@ Snímky obrazovky se ukládají do `tests/out/` (není v gitu).
 |---|---|
 | keys | texty v EN a CS mají stejné klíče |
 | extension-flow | průvodce, brána, pauza, šťouchnutí, blok, popup, chyby v konzoli |
+| overlay | překryv stránky po vypršení času (bez znovunačtení), volný limit, prodloužení, vlny dýchání |
 | calm, kept, reset | odměny za klidný čas a udržený blok, Postavit hráz znovu a vynulování |
 | share | sdílení: obrázky, okno, tlačítka na kartách, mobil |
 | sweep, overflow, narrow-320 | žádné přetékání stránek rozšíření v různých šířkách |

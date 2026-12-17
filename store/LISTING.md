@@ -41,7 +41,7 @@ Put distracting sites into lists (social media, video, news, shopping, games, or
 
 • Nudge – a gentle question before the site opens: do you really want to go there?
 • Breathe – a short, calm breathing wave first. It gets a little longer with every visit, so the tenth visit of the day costs more than the first.
-• Limit – a time budget per day, week, month or year, or for a custom window like "the last 3 hours" or "the last 7 days". You can also cap the number of visits.
+• Limit – a time budget per day, week, month or year, or for a custom window like "the last 3 hours" or "the last 7 days". Until it runs out, the site opens freely. You can also cap the number of visits.
 • Block – the site is closed completely.
 
 Before you go through, Hraz asks why you are going (reply to a message, find something specific, a short break, or just bored) and how many minutes you want. The overview then shows you what actually pulls you in.
@@ -94,6 +94,7 @@ Hraz collects no data. There is no account, no server, no analytics and no ads. 
 Why the permissions?
 • Read and change data on all websites, declarativeNetRequest – to recognise a distracting site and show the pause page instead.
 • Tabs – to tell which site the current tab is on.
+• Scripting – when your time on a site runs out, to lay the Hraz screen over the open page instead of reloading it, so a video can carry on where it stopped.
 • Storage – to save your settings and statistics locally.
 • Alarms and idle – to count focus time, calm time and limits only while you are active.
 • Notifications – to tell you when a focus session ends.
@@ -129,7 +130,7 @@ Put distracting sites into lists (social media, video, news, shopping, games, or
 
 - **Nudge** – a gentle question before the site opens: do you really want to go there?
 - **Breathe** – a short, calm breathing wave first. It gets a little longer with every visit, so the tenth visit of the day costs more than the first.
-- **Limit** – a time budget per day, week, month or year, or a custom window like "the last 3 hours" or "the last 7 days". You can also cap the number of visits.
+- **Limit** – a time budget per day, week, month or year, or a custom window like "the last 3 hours" or "the last 7 days". Until it runs out, the site opens freely. You can also cap the number of visits.
 - **Block** – the site is closed completely.
 
 Before you go through, Hraz asks why you are going and how many minutes you want. The overview then shows you what actually pulls you in.

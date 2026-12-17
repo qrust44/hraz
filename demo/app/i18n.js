@@ -13,7 +13,7 @@ var I18N = {
 
     'lvl.nudge': 'Nudge', 'lvl.nudge.d': 'Just asks whether you really want to go there.',
     'lvl.pause': 'Breathe', 'lvl.pause.d': 'A few seconds of breathing first. Longer with every visit.',
-    'lvl.limit': 'Limit', 'lvl.limit.d': 'Lets you in for a set time per day, week, month or a custom window, then it is closed.',
+    'lvl.limit': 'Limit', 'lvl.limit.d': 'Lets you in freely for a set time per day, week, month or a custom window. Then it closes, and a mini game can add a few more minutes.',
     'lvl.block': 'Block', 'lvl.block.d': 'The site is closed completely.',
     onlyFocus: 'Blocked only during focus.',
 
@@ -76,7 +76,7 @@ var I18N = {
     /* gate */
     quotes: ['In ten minutes you will thank yourself.', 'Your attention is the most valuable thing you have.', 'Distraction is cheap. Focus pays.', 'One thing at a time. Properly.', 'The site can wait. Your time cannot.', 'A dam is built one log at a time.'],
     intents: { message: 'Reply to a message', find: 'Find something specific', rest: 'A short break', bored: 'Just bored' },
-    'g.before': 'Before you go on', 'g.timeUp': 'Time is up', 'g.in': 'Breathe in', 'g.out': 'Breathe out',
+    'g.before': 'Before you go on', 'g.timeUp': 'Time is up', 'g.in': 'Breathe in', 'g.out': 'Breathe out', 'g.waves': (n, k) => `${n} breaths, because this is visit ${k} today. Each visit adds a little.`,
     'g.dontWant': 'I do not want to go. Close',
     'g.tTimeUp': 'Time is up.', 'g.tFirst': 'Really?', 'g.tAgain': 'Again?',
     'g.lTimeUp': 'The time you gave yourself is over. More, or was that enough?',
@@ -108,7 +108,7 @@ var I18N = {
     'gm.color': 'Ink colour', 'gm.color.d': 'Click the colour the word is written in, not what it says.',
     'gm.words': ['river', 'lumber', 'forest', 'timber', 'stream', 'branch', 'pebble', 'meadow', 'willow', 'harbor'],
     'gm.colors': { red: 'red', blue: 'blue', green: 'green', yellow: 'yellow', purple: 'purple', orange: 'orange' },
-    'd.limSet': 'Limits', 'd.extMin': 'Most minutes to add after a mini game (0 = no games)', 'd.limitRow2': (i) => `Limit ${i} min`,
+    'd.limSet': 'Limits', 'd.extMin': 'Most minutes to add after a mini game (0 = no games)', 'd.extLong': 'Longer extensions', 'd.extLongD': 'Allow up to 240 minutes per extension instead of 15.', 'd.limitRow2': (i) => `Limit ${i} min`,
     'g.lRule': 'This site is blocked for good. You can change that in Hraz settings.',
     'g.backToWork': 'Back to work', 'g.break': (m, n) => `Break ${m} min (${n}× left)`, 'g.noBreaks': 'No breaks left',
     'g.deepNote': 'Deep focus: no breaks, no exceptions.', 'g.good': 'Good call.', 'g.unknown': 'Unknown address.',
@@ -153,7 +153,7 @@ var I18N = {
     'sh.tWood': (n) => `I unlocked ${n} wood for my dam in Hraz.`,
     'sh.tDeco': (n) => `New on my dam in Hraz: ${n}.`,
     'sh.tAch': (n, tier) => `I earned the ${tier} medal “${n}” in Hraz.`,
-    'sh.foot': 'Block distractions, build a dam. Free for Chrome and Firefox.',
+    'sh.foot': 'Block distractions, build a dam. Free for Chrome, Brave, Edge and Firefox.',
     'd.stages': 'Stages', 'd.damReset': 'Build the dam again', 'd.damResetNote': 'Only the picture starts over from the first log. Your logs, woods, decorations and medals stay.',
     'd.damResetQ': 'Build the dam again from the first log? Only the picture changes: your logs, woods, decorations and medals stay.',
     'd.dangerZone': 'Start over', 'd.progressResetLead': 'Sets logs, woods, decorations, medals and focus statistics back to zero. Your lists, limits and settings stay. This cannot be undone, so download a backup first if you might want it back.',
@@ -205,7 +205,7 @@ var I18N = {
 
     'lvl.nudge': 'Připomenutí', 'lvl.nudge.d': 'Jen se zeptá, jestli tam opravdu chceš.',
     'lvl.pause': 'Nádech', 'lvl.pause.d': 'Nejdřív pár vteřin dýcháš. S každým dalším otevřením déle.',
-    'lvl.limit': 'Limit', 'lvl.limit.d': 'Pustí tě jen na určitý čas za den, týden, měsíc nebo vlastní období, pak je zavřeno.',
+    'lvl.limit': 'Limit', 'lvl.limit.d': 'Pustí tě volně na určitý čas za den, týden, měsíc nebo vlastní období. Pak se zavře a minihrou si můžeš přidat pár minut.',
     'lvl.block': 'Blok', 'lvl.block.d': 'Web je zavřený úplně.',
     onlyFocus: 'Blokuje se jen během soustředění.',
 
@@ -265,7 +265,7 @@ var I18N = {
 
     quotes: ['Za deset minut si za to poděkuješ.', 'Pozornost je to nejcennější, co máš.', 'Rozptýlení je levné. Soustředění se vyplatí.', 'Jedna věc najednou. Pořádně.', 'Web počká. Tvůj čas ne.', 'Hráz se staví kláda po kládě.'],
     intents: { message: 'Odpovědět na zprávu', find: 'Najít něco konkrétního', rest: 'Krátký odpočinek', bored: 'Jen tak, z nudy' },
-    'g.before': 'Než půjdeš dál', 'g.timeUp': 'Čas vypršel', 'g.in': 'Nádech', 'g.out': 'Výdech',
+    'g.before': 'Než půjdeš dál', 'g.timeUp': 'Čas vypršel', 'g.in': 'Nádech', 'g.out': 'Výdech', 'g.waves': (n, k) => `${n} ${n < 5 ? 'nádechy' : 'nádechů'}, protože dnes jde o ${k}. otevření. Každé další trochu přidá.`,
     'g.dontWant': 'Nechci tam. Zavřít',
     'g.tTimeUp': 'Čas vypršel.', 'g.tFirst': 'Opravdu tam?', 'g.tAgain': 'Zase sem?',
     'g.lTimeUp': 'Domluvená chvilka skončila. Ještě, nebo stačí?',
@@ -297,7 +297,7 @@ var I18N = {
     'gm.color': 'Barva písma', 'gm.color.d': 'Klikni na barvu, kterou je slovo napsané, ne na tu, kterou znamená.',
     'gm.words': ['potok', 'vydra', 'jezero', 'topol', 'javor', 'louka', 'strom', 'mraky', 'vlna', 'sova'],
     'gm.colors': { red: 'červená', blue: 'modrá', green: 'zelená', yellow: 'žlutá', purple: 'fialová', orange: 'oranžová' },
-    'd.limSet': 'Limity', 'd.extMin': 'Kolik minut si jde po minihře přidat nejvýš (0 = bez miniher)', 'd.limitRow2': (i) => `Limit ${i} min`,
+    'd.limSet': 'Limity', 'd.extMin': 'Kolik minut si jde po minihře přidat nejvýš (0 = bez miniher)', 'd.extLong': 'Delší prodloužení', 'd.extLongD': 'Po minihře jde přidat až 240 minut místo 15.', 'd.limitRow2': (i) => `Limit ${i} min`,
     'g.lRule': 'Tenhle web máš zablokovaný natrvalo. Změnit to jde v nastavení rozšíření Hraz.',
     'g.backToWork': 'Zpátky k práci', 'g.break': (m, n) => `Pauza ${m} min (zbývá ${n}×)`, 'g.noBreaks': 'Pauzy došly',
     'g.deepNote': 'Hluboké soustředění: bez pauz, bez výjimek.', 'g.good': 'Dobrá volba.', 'g.unknown': 'Neznámá adresa.',
@@ -340,7 +340,7 @@ var I18N = {
     'sh.tWood': (n) => `Mám nové dřevo pro svoji hráz v rozšíření Hraz: ${n}.`,
     'sh.tDeco': (n) => `Nově na mé hrázi v rozšíření Hraz: ${n}.`,
     'sh.tAch': (n, tier) => `Nová medaile v rozšíření Hraz: „${n}“ (${tier.toLowerCase()}).`,
-    'sh.foot': 'Zablokuj rozptýlení a postav hráz. Zdarma pro Chrome a Firefox.',
+    'sh.foot': 'Zablokuj rozptýlení a postav hráz. Zdarma pro Chrome, Brave, Edge a Firefox.',
     'd.stages': 'Etapy', 'd.damReset': 'Postavit hráz znovu', 'd.damResetNote': 'Od první klády začne jen obrázek. Klády, dřeva, dekorace a medaile ti zůstanou.',
     'd.damResetQ': 'Postavit hráz znovu od první klády? Změní se jen obrázek: klády, dřeva, dekorace a medaile ti zůstanou.',
     'd.dangerZone': 'Začít od začátku', 'd.progressResetLead': 'Vynuluje klády, dřeva, dekorace, medaile a statistiky soustředění. Seznamy, limity a nastavení zůstanou. Nejde to vrátit, tak si případně nejdřív stáhni zálohu.',

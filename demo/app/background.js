@@ -32,17 +32,48 @@ async function doApplyRules() {
   await schedulePassAlarm(state);
 }
 
-// Karty, které jsou na webu, kam se teď nesmí (vypršela propustka, začalo soustředění…), pošle na bránu.
+// Karty, které jsou na webu, kam se teď nesmí (vypršela propustka, limit, začalo soustředění…):
+// přes stránku se položí brána (překryv), ať se stránka nenačítá znovu a video po prodloužení pokračuje.
+// Když to nejde (stránka překryv nepustí, ukázka na webu), karta se přesměruje na bránu jako dřív.
 async function sweepOpenTabs(state, gate) {
   const tabs = await api.tabs.query({});
   const now = Date.now();
-  for (const t of tabs) {
+  await Promise.all(tabs.map(async (t) => {
     const st = siteStatus(state, hostOf(t.url || ''), now);
-    if (st && !st.passed) {
-      try { await api.tabs.update(t.id, { url: gate + '#!' + t.url }); } catch { /* karta mezitím zmizela */ }
-    }
-  }
+    if (!st || st.passed) return;
+    if (await overlayTab(t)) return;
+    try { await api.tabs.update(t.id, { url: gate + '#!' + t.url }); } catch { /* karta mezitím zmizela */ }
+  }));
 }
+
+/* ---------- překryv stránky (overlay.js) ---------- */
+const OV_WAIT = 3000;
+const ovReady = new Map(); // karta → funkce, která ohlásí, že se brána v překryvu načetla
+async function ovTabs() { return (await api.storage.local.get('ovTabs')).ovTabs || {}; }
+async function setOvTab(id, host) {
+  const o = await ovTabs();
+  if (host) o[id] = host; else delete o[id];
+  await api.storage.local.set({ ovTabs: o });
+}
+async function overlayTab(t) {
+  if (!api.scripting?.executeScript || t.discarded || !/^https?:/i.test(t.url || '')) return false;
+  if ((await ovTabs())[t.id] === hostOf(t.url)) return true; // už je překrytá
+  const ready = new Promise((res) => { ovReady.set(t.id, res); setTimeout(() => res(false), OV_WAIT); });
+  try { await api.scripting.executeScript({ target: { tabId: t.id }, files: ['overlay.js'] }); } catch { ovReady.delete(t.id); return false; }
+  const ok = await ready;
+  ovReady.delete(t.id);
+  if (ok) { await setOvTab(t.id, hostOf(t.url)); return true; }
+  // brána se v překryvu nenačetla (třeba ji stránka zakázala): překryv pryč, karta půjde na bránu
+  try { await api.tabs.sendMessage(t.id, { type: 'hraz-overlay-off' }); } catch { /* nic */ }
+  return false;
+}
+api.tabs.onRemoved?.addListener((id) => { setOvTab(id, null); });
+// karta odešla jinam (jiný web, znovu načtená stránka jde přes bránu): překryv už v ní není
+api.tabs.onUpdated?.addListener(async (id, info) => {
+  if (!info.url && info.status !== 'loading') return;
+  const o = await ovTabs();
+  if (o[id] && (info.status === 'loading' || o[id] !== hostOf(info.url))) await setOvTab(id, null);
+});
 
 async function updateBadge(state) {
   const action = api.action || api.browserAction;
@@ -84,7 +115,8 @@ async function tick() {
     const win = await api.windows.getLastFocused({ populate: true });
     if (idle === 'active' && win?.focused) {
       const tab = win.tabs.find((x) => x.active);
-      const host = hostOf(tab?.url || '');
+      // karta s překryvem: na webu nejsi, díváš se na bránu
+      const host = (await ovTabs())[tab?.id] ? '' : hostOf(tab?.url || '');
       here = host;
       const counted = new Set();
       for (const g of state.config.groups) {
@@ -260,12 +292,31 @@ async function handle(msg) {
       const g = state.config.groups.find((x) => x.id === msg.groupId);
       const st = state.config.settings;
       const m = Math.round(+msg.minutes);
-      if (!g || g.level !== 'limit' || !(m >= 1 && m <= (st.extendMaxMin ?? 15))) return { ok: false };
+      if (!g || g.level !== 'limit' || !(m >= 1 && m <= extendMax(st))) return { ok: false };
       t.extN[g.id] = (t.extN[g.id] || 0) + 1;
       t.ext[g.id] = (t.ext[g.id] || 0) + m;
       addHour(state.stats, 'ext', g.id, m);
       await saveStats(state.stats);
       await applyRules();
+      return { ok: true };
+    }
+    case 'overlay-off': {
+      // brána v překryvu pustila dál: překryv pryč, jen pokud web teď opravdu smí být otevřený
+      const id = msg.tabId, tab = id != null ? await api.tabs.get(id).catch(() => null) : null;
+      const s = tab && siteStatus(state, hostOf(tab.url || ''));
+      if (!tab || (s && !s.passed)) return { ok: false };
+      await setOvTab(id, null);
+      await api.tabs.sendMessage(id, { type: 'hraz-overlay-off' }).catch(() => {});
+      return { ok: true };
+    }
+    case 'overlay-close': {
+      // „zpátky k práci“ v překryvu: karta se zavře (nebo vyprázdní, je-li v okně sama)
+      const id = msg.tabId, tab = id != null ? await api.tabs.get(id).catch(() => null) : null;
+      if (!tab) return { ok: false };
+      await setOvTab(id, null);
+      const others = await api.tabs.query({ windowId: tab.windowId });
+      if (others.length > 1) await api.tabs.remove(id).catch(() => {});
+      else await api.tabs.update(id, { url: 'about:blank' }).catch(() => {});
       return { ok: true };
     }
     case 'pass-end': {
@@ -279,6 +330,9 @@ async function handle(msg) {
 }
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg?.type) return false;
+  // ohlášení překryvu jde mimo frontu: na něj čeká přepočet pravidel, který může frontu zrovna držet
+  if (msg.type === 'overlay-ready') { ovReady.get(sender.tab?.id)?.(true); sendResponse({ ok: true }); return false; }
+  if (msg.type === 'overlay-off' || msg.type === 'overlay-close') msg.tabId = sender.tab?.id;
   serial(() => handle(msg)).then(sendResponse, (e) => sendResponse({ ok: false, error: String(e) }));
   return true;
 });

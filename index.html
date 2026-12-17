@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Hraz is a free browser extension that slows you down before distracting sites, sets limits, blocks and runs focus sessions. Every minute of focus adds a log to your pixel dam.">
 <meta property="og:title" content="Hraz – build a dam against distraction">
-<meta property="og:description" content="A free, private site blocker for Chrome and Firefox. Every minute of focus adds a log to your dam.">
+<meta property="og:description" content="A free, private site blocker for Chrome, Brave, Edge and other Chromium browsers, and for Firefox. Every minute of focus adds a log to your dam.">
 <meta property="og:image" content="https://hraz.hrot.org/store/en/marquee-1400x560.png">
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="560">
@@ -144,8 +144,8 @@
   <div class="coins" id="coins"></div>
 </dialog>
 
-<script src="demo/app/i18n.js?v=25931fa3"></script>
-<script src="demo/app/shared.js?v=5c903a3a"></script>
+<script src="demo/app/i18n.js?v=be9c6290"></script>
+<script src="demo/app/shared.js?v=a1e41a92"></script>
 <script src="demo/app/pixel.js?v=2ad65d7d"></script>
 <script>
 // Odkazy do obchodů jsou v APP.STORE (shared.js). Prázdné = „brzy“.
@@ -155,13 +155,13 @@ const TX = {
     h1: 'Build a dam against distraction.',
     lead: 'Hraz stops you before distracting sites open. It asks, makes you breathe, keeps your limits or closes the site. Every minute of focus adds a log to your pixel dam.',
     chrome: 'Add to Chrome', firefox: 'Add to Firefox', soon: 'soon', demo: 'Try the demo',
-    free: 'Free. No account, no subscription, no tracking.',
+    free: 'Free. No account, no subscription, no tracking. The Chrome version also works in Brave, Edge, Opera, Vivaldi and other Chromium browsers.',
     damCap: 'The icons drifting in from the left are distractions: messages, videos, feeds. While you focus, the dam holds them back.',
     unlT: 'What focus unlocks', unlS: 'Hraz has no shop. Logs cannot be bought, only earned by focusing and resisting, and they slowly unlock 22 woods, 36 medals and 44 decorations and scenes for your dam: from clouds to a winter night or a blood moon. The first ones arrive in your first hour, the rarest take months, and some stay a secret until you get there.',
     levelsT: 'Four levels, your choice', levelsS: 'Put sites into lists and pick how strict Hraz is with each one. During a focus session the lists you pick close completely, whatever their level.',
     f: [['Nudge', 'A gentle question before the site opens: do you really want to go there?'],
         ['Breathe', 'A calm breathing wave first. A little longer with every visit of the day.'],
-        ['Limit', 'A time budget per day, week, month, year, or a custom window like the last 3 hours.'],
+        ['Limit', 'A time budget per day, week, month, year, or a custom window like the last 3 hours. Until it runs out, the site opens freely.'],
         ['Block', 'The site is simply closed. No way around it.']],
     s: [['1-breathe', 'Take a breath first', 'Before a distracting site opens, a slow wave runs across the screen. Often that is all it takes to change your mind.'],
         ['3-decide', 'Decide on purpose', 'Say why you are going and pick how many minutes you want. The overview later shows what really pulls you in.'],
@@ -182,13 +182,13 @@ const TX = {
     h1: 'Postav si hráz proti rozptýlení.',
     lead: 'Hraz tě zastaví dřív, než se otevře rozptylující web. Zeptá se, nechá tě nadechnout, pohlídá limit nebo web zavře. Každá minuta soustředění přidá kládu do tvé pixelové hráze.',
     chrome: 'Přidat do Chromu', firefox: 'Přidat do Firefoxu', soon: 'brzy', demo: 'Vyzkoušet demo',
-    free: 'Zdarma. Bez účtu, bez předplatného, bez sledování.',
+    free: 'Zdarma. Bez účtu, bez předplatného, bez sledování. Verze pro Chrome funguje i v Brave, Edge, Opeře, Vivaldi a dalších prohlížečích na Chromiu.',
     damCap: 'Ikonky, které připlouvají zleva, jsou rozptýlení: zprávy, videa, sociální sítě. Když se soustředíš, hráz je zadrží.',
     unlT: 'Co soustředěním odemkneš', unlS: 'Hraz nemá žádný obchod. Klády se nedají koupit, jen vydělat soustředěním a odoláváním, a postupně odemykají 22 dřev, 36 medailí a 44 dekorací a prostředí pro tvou hráz: od mraků po zimní noc nebo rudý měsíc. První přijdou hned v první hodině, ty nejvzácnější trvají měsíce a některé zůstanou tajemstvím, dokud k nim nedojdeš.',
     levelsT: 'Čtyři stupně, vybíráš ty', levelsS: 'Rozděl weby do seznamů a každému nastav, jak přísný má Hraz být. Během soustředění se vybrané seznamy zavřou úplně, bez ohledu na stupeň.',
     f: [['Připomenutí', 'Jemná otázka před otevřením: opravdu tam chceš jít?'],
         ['Nádech', 'Nejdřív klidná dechová vlna. S každou další návštěvou o něco delší.'],
-        ['Limit', 'Časový rozpočet na den, týden, měsíc, rok nebo vlastní období, třeba poslední 3 hodiny.'],
+        ['Limit', 'Časový rozpočet na den, týden, měsíc, rok nebo vlastní období, třeba poslední 3 hodiny. Dokud nedojde, web se otevře volně.'],
         ['Blok', 'Web je prostě zavřený. Žádná zadní vrátka.']],
     s: [['1-breathe', 'Nejdřív se nadechni', 'Než se rozptylující web otevře, přejede přes obrazovku pomalá vlna. Často to stačí na rozmyšlenou.'],
         ['3-decide', 'Rozhoduj se vědomě', 'Řekni, proč tam jdeš, a vyber, kolik minut chceš. Přehled ti pak ukáže, co tě doopravdy táhne.'],

@@ -453,7 +453,13 @@ function renderSettings() {
   if (st.focusRange === 'any') $('setLong').closest('.sec').querySelector('.adv').open = true;
   $('setLong').onchange = () => { st.focusRange = $('setLong').checked ? (st.focusRange === 'any' ? 'any' : 'long') : 'normal'; saveConfig(cfg); };
   $('setAny').onchange = () => { st.focusRange = $('setAny').checked ? 'any' : $('setLong').checked ? 'long' : 'normal'; saveConfig(cfg); };
-  bind('setExt', 'extendMaxMin', 0, 60);
+  const extTop = st.extendLong ? 240 : 15;
+  $('setExt').max = extTop;
+  bind('setExt', 'extendMaxMin', 0, extTop);
+  $('setExtLong').checked = !!st.extendLong; $('setExtLong').disabled = locked;
+  if (st.extendLong) $('setExtLong').closest('.adv').open = true;
+  // vypnutím se prodloužení vrátí nejvýš na 15 minut
+  $('setExtLong').onchange = () => { st.extendLong = $('setExtLong').checked; if (!st.extendLong) st.extendMaxMin = Math.min(15, st.extendMaxMin); saveConfig(cfg); };
   bind('setGoal', 'dailyGoal', 10, 900); bind('setBreak', 'breakMinutes', 1, 60); bind('setBreaks', 'breaksPerSession', 0, 20);
   $('rerun').disabled = locked;
   renderSupport();

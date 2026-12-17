@@ -98,8 +98,9 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   console.log('ext after pick:', JSON.stringify(extS), 'gate now:', (await yt.textContent('h1')).trim());
   await yt.screenshot({ path: out + 'g-after-extend.png' });
   // časomíra: bez hraní se po 30 s stejně ukáže výběr
-  await sw.evaluate(async () => { const s = (await chrome.storage.local.get('stats')).stats; const c = (await chrome.storage.local.get('config')).config; const g = c.groups.find(x => x.level === 'limit'); today(s).usage[g.id] = 60; await chrome.storage.local.set({ stats: s }); });
-  await sleep(1500);
+  await sw.evaluate(async () => { const s = (await chrome.storage.local.get('stats')).stats; const c = (await chrome.storage.local.get('config')).config; const g = c.groups.find(x => x.level === 'limit'); today(s).usage[g.id] = 60; await chrome.storage.local.set({ stats: s }); await applyRules(); });
+  // po prodloužení web pokračuje; po novém vyčerpání ho brána zase zavře
+  await yt.waitForSelector('#playBtn', { timeout: 10000 });
   await yt.click('#playBtn'); await sleep(500);
   console.log('level kicker:', (await yt.textContent('.kicker')).trim());
   await sleep(31000);

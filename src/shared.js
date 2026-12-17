@@ -91,7 +91,9 @@ function cleanConfig(raw) {
   const settings = { ...st,
     lang: ['en', 'cs'].includes(st.lang) ? st.lang : D.settings.lang,
     focusRange: ['normal', 'long', 'any'].includes(st.focusRange) ? st.focusRange : 'normal',
-    extendMaxMin: Math.round(num(st.extendMaxMin, 0, 60, D.settings.extendMaxMin)), breakMinutes: Math.round(num(st.breakMinutes, 1, 60, D.settings.breakMinutes)),
+    // delší prodloužení než 15 min jen se skrytou volbou (extendLong); kdo si dřív nastavil víc, má ji zapnutou
+    extendLong: typeof st.extendLong === 'boolean' ? st.extendLong : num(st.extendMaxMin, 0, 240, 15) > 15,
+    extendMaxMin: Math.round(num(st.extendMaxMin, 0, 240, D.settings.extendMaxMin)), breakMinutes: Math.round(num(st.breakMinutes, 1, 60, D.settings.breakMinutes)),
     breaksPerSession: Math.round(num(st.breaksPerSession, 0, 20, D.settings.breaksPerSession)), dailyGoal: Math.round(num(st.dailyGoal, 10, 900, D.settings.dailyGoal)),
     breathBase: num(st.breathBase, 0, 60, D.settings.breathBase), breathStep: num(st.breathStep, 0, 30, D.settings.breathStep), breathMax: num(st.breathMax, 1, 120, D.settings.breathMax),
   };
@@ -259,6 +261,10 @@ function addHour(stats, field, gid, v) {
   const old = hourKey(new Date(Date.now() - 8 * 86400000));
   for (const x of Object.keys(stats.hours)) if (x < old) delete stats.hours[x];
 }
+// Kolik minut jde přidat po minihře: běžně nejvýš 15, se skrytou volbou „delší prodloužení“ až 240.
+function extendMax(st) { return Math.max(0, Math.min(st.extendLong ? 240 : 15, Math.round(st.extendMaxMin ?? 15))); }
+// Limit, který ještě není vyčerpaný, pouští na web volně, bez brány (jen s počtem otevření se brána ukáže, aby je spočítala).
+function limitFree(g, eff) { return eff.level === 'limit' && !(g.limitOpens > 0); }
 function limitUsed(state, g) { return sumPeriod(state.stats, g, 'usage'); }
 function limitTotal(state, g) { return g.limitMin + sumPeriod(state.stats, g, 'ext'); }
 function periodLabel(g) { return g.limitPeriod === 'custom' ? t('per.customN', limitN(g), limitUnit(g)) : t(`per.${g.limitPeriod || 'day'}`); }
@@ -302,6 +308,7 @@ function siteStatus(state, host, now = Date.now()) {
     const domain = g.domains.find((d) => hostMatches(host, d));
     if (!domain) continue;
     const eff = groupLevel(state, g, focus);
+    if (limitFree(g, eff)) continue;
     if (!best || LEVEL_RANK[eff.level] > LEVEL_RANK[best.level]) best = { ...eff, group: g, domain };
   }
   if (!best || best.level === 'off') return null;
@@ -317,7 +324,7 @@ function interceptDomains(state, now = Date.now()) {
   const out = new Set();
   for (const g of state.config.groups) {
     const eff = groupLevel(state, g, focus);
-    if (eff.level === 'off') continue;
+    if (eff.level === 'off' || limitFree(g, eff)) continue;
     for (const d of g.domains) {
       if (eff.level !== 'block' && (state.passes[d] || 0) > now) continue;
       out.add(d);

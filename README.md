@@ -12,7 +12,7 @@ Hraz spojuje „zpomalovač“ ve stylu OneSec a tvrdé blokování v jedné apl
 |---|---|
 | **Připomenutí** | Zeptá se, jestli tam opravdu chceš. Pak zavřeš, nebo pokračuješ na 5/15/30 min. |
 | **Nádech** | Nejdřív pár vteřin dýcháš (s každým dalším otevřením ten den déle), pak se rozhodneš a můžeš říct proč. |
-| **Denní limit** | Pustí tě jen na X minut (a případně X otevření) denně, pak je do půlnoci zavřeno. |
+| **Limit** | Pustí tě volně na X minut (případně X otevření) za den, týden, měsíc nebo vlastní období. Pak je zavřeno; minihrou si přidáš pár minut (nejvýš 15 najednou), kolikrát chceš. |
 | **Blok** | Web je zavřený úplně. |
 
 Navíc:
@@ -25,7 +25,7 @@ Navíc:
 - **Soukromí**: všechno zůstává v prohlížeči, nic se nikam neposílá.
 
 ## Instalace
-- **Chrome / Edge / Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc)
+- **Chrome / Brave / Edge / Opera / Vivaldi:** [Chrome Web Store](https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc)
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/)
 
 ## Jak si to vyzkoušet hned (bez obchodu)

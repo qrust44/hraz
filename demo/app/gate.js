@@ -2,6 +2,9 @@
 const app = document.getElementById('app');
 const water = document.getElementById('water');
 let raw = location.hash.slice(1);
+// ?ov=1: brána leží v překryvu přes stránku (overlay.js), stránka pod ní zůstává načtená
+const overlay = new URLSearchParams(location.search).has('ov');
+if (overlay) api.runtime.sendMessage({ type: 'overlay-ready' }).catch(() => {});
 const swept = raw.startsWith('!'); // karta byla přesměrována až během prohlížení (vypršel čas, začalo soustředění)
 if (swept) raw = raw.slice(1);
 let target = raw;
@@ -84,21 +87,28 @@ async function start() {
 }
 
 /* ---------- 1) dýchání: hladina stoupá a klesá ---------- */
+// Dýchá se v celých vlnách (nádech 3 s + výdech 3 s). S každým dalším otevřením ten den jich přibývá;
+// kolik jich je a kolik zbývá, ukazují tečky, ať je jasné, proč vlna stoupá znovu.
+const WAVE = 6;
 function renderBreath() {
+  const waves = Math.max(1, Math.round(breathLeft / WAVE)), opens = today(state.stats).opens[status.group.id] || 0;
   show(`
     <div class="kicker muted fade">${swept ? `${t('g.timeUp')}. ` : ''}${t('g.before')}</div>
+    ${waves > 1 ? `<div class="wdots fade" id="wdots" aria-hidden="true">${'<i></i>'.repeat(waves)}</div><p class="small muted fade">${t('g.waves', waves, opens + 1)}</p>` : ''}
     <div class="ph breath-w fade2" id="ph" data-nowrap>${t('g.in')}</div>
     <div class="actions fade3"><button id="close">${t('g.dontWant')} <span class="kbd">Esc</span></button></div>`);
   document.getElementById('close').onclick = closeIt;
-  const started = Date.now(), total = breathLeft;
-  let inhale = null;
+  const started = Date.now(), total = waves * WAVE;
+  let inhale = null, doneW = -1;
   const step = () => {
     const el = (Date.now() - started) / 1000;
     breathLeft = Math.max(0, Math.ceil(total - el));
     const ph = document.getElementById('ph');
     if (!ph) return clearInterval(breathTimer);
-    const nowIn = (el % 6) < 3; // nádech 3 s, výdech 3 s (celá vlna 6 s)
+    const nowIn = (el % WAVE) < WAVE / 2; // nádech 3 s, výdech 3 s (celá vlna 6 s)
     if (nowIn !== inhale) { inhale = nowIn; pxSet(ph, nowIn ? t('g.in') : t('g.out')); setWater(nowIn ? 'in' : 'out'); }
+    const w = Math.min(waves, Math.floor(el / WAVE));
+    if (w !== doneW) { doneW = w; document.querySelectorAll('#wdots i').forEach((d, i) => { d.className = i < w ? 'f' : i === w ? 'c' : ''; }); }
     if (breathLeft <= 0) { clearInterval(breathTimer); phase = 'decide'; renderDecide(); }
   };
   setWater('out');
@@ -177,7 +187,7 @@ function renderBlock() {
       : (g.limitPeriod || 'day') === 'day' ? t('g.lEnough', limitUsed(state, g), limitTotal(state, g))
       : t('g.lEnoughP', limitUsed(state, g), limitTotal(state, g), reset ? reset.toLocaleDateString(LANG === 'cs' ? 'cs-CZ' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : null);
     // prodloužení za minihru
-    if (!status.opensCap && (state.config.settings.extendMaxMin ?? 15) > 0) extra = `<button class="game-btn" id="playBtn" style="margin-top:28px">${t('g.play')}</button>`;
+    if (!status.opensCap && extendMax(state.config.settings) > 0) extra = `<button class="game-btn" id="playBtn" style="margin-top:28px">${t('g.play')}</button>`;
   } else {
     lead = t('g.lRule');
   }
@@ -234,7 +244,7 @@ function renderGame() {
 }
 function renderPick(won) {
   phase = 'game';
-  const g = status.group, max = Math.max(1, state.config.settings.extendMaxMin ?? 15);
+  const g = status.group, max = Math.max(1, extendMax(state.config.settings));
   let m = Math.min(5, max);
   show(`<div class="kicker muted fade">${won ? t('g.gameWon') : t('g.gameTimeUp')}</div>
     <h1 class="fade">${t('g.pickT')}</h1>
@@ -271,7 +281,11 @@ function addQuote() {
 /* ---------- akce ---------- */
 // Ve webové ukázce se nenaviguje doopravdy, stránky obstará ukázkový „prohlížeč“.
 // Jen na běžné webové adresy; cokoli jiného v odkazu brány (javascript:, data:…) se nepustí.
-function navTo(url) { if (!/^https?:\/\//i.test(url)) return; if (globalThis.hrazDemo) hrazDemo.open(url); else location.replace(url); }
+function navTo(url) {
+  if (!/^https?:\/\//i.test(url)) return;
+  if (overlay) { api.runtime.sendMessage({ type: 'overlay-off' }).catch(() => {}); return; } // stránka pod překryvem pokračuje
+  if (globalThis.hrazDemo) hrazDemo.open(url); else location.replace(url);
+}
 async function closeIt() {
   const res = await api.runtime.sendMessage({ type: 'gate-close', host }).catch(() => ({}));
   if (res?.stars) {
@@ -281,6 +295,7 @@ async function closeIt() {
     await new Promise((r) => setTimeout(r, 900));
   }
   if (globalThis.hrazDemo) { hrazDemo.close(); return; } // webová ukázka
+  if (overlay) { await api.runtime.sendMessage({ type: 'overlay-close' }).catch(() => {}); return; }
   if (!swept && history.length > 1) { history.back(); return; }
   const tab = await api.tabs.getCurrent();
   const others = await api.tabs.query({ windowId: tab.windowId });
