@@ -1,1 +1,1 @@
-var HRAZ_VERSION = '1.0.9';
+var HRAZ_VERSION = '1.0.10';

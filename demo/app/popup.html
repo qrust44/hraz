@@ -5,37 +5,40 @@
 <title>Hraz</title>
 <link rel="stylesheet" href="styles.css?v=a1d2acb6">
 <style>
-  body { width: 420px; }
-  header { display: flex; align-items: center; justify-content: space-between; padding: 7px 16px 6px; }
+  body { width: 560px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px 5px; }
   header .ph { font-size: 22px; }
   .logs { font-size: 15px; font-weight: 600; }
   .dam { position: relative; }
-   /* popisek nad animací, ne přes ni: nic se s ničím nepřekrývá */
-  .dam .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 0 16px 6px; font-size: 14px; color: var(--muted); }
-  .dam .cap b { color: var(--text); flex: none; }
-  .dam .cap span { text-align: right; }
+   /* stav hráze pod animací (ne přes ni, ani hned pod nápisem HRAZ, ať s ním nesplývá) */
+  .dam .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 16px 6px; font-size: 14px; color: var(--muted); background: #08111d; border-top: 2px solid var(--line); }
+  .dam .cap b { color: var(--text); }
+  .dam .cap .stg { flex: none; }
+  .dam .cap span:last-child { text-align: right; }
   section { padding: 10px 16px; border-top: 2px solid var(--line); }
   section > .label { margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
   .timer { font-size: 60px; margin: 2px 0 14px; }
-  .dur { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; margin: 2px 0 6px; min-height: 34px; }
+  .dur { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; margin: 0 0 4px; min-height: 32px; }
   .dur #durLogs { margin-left: auto; text-align: right; }
   .dur .ph { font-size: 30px; color: var(--blue2); }
   .dur input { width: 52px; padding: 5px 6px; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--line); }
-  .stats > div { padding: 8px 16px 7px; }
+  .stats > div { padding: 5px 12px 4px; display: flex; align-items: baseline; justify-content: center; gap: 7px; min-width: 0; }
+  .stats .label { margin: 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .stats > div + div { border-left: 2px solid var(--line); }
-  .stats .ph { font-size: 22px; margin-bottom: 2px; }
+  .stats .ph { font-size: 17px; flex: none; }
   .stats .k-dist .ph { color: #f08a5d; } .stats .k-res .ph { color: var(--ok); } .stats .k-foc .ph { color: var(--blue2); }
-  .foot { padding: 9px 16px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 2px solid var(--line); }
-  .foot button { padding: 9px 10px; font-size: 15px; display: flex; gap: 8px; align-items: center; justify-content: center; }
+  .foot { padding: 7px 16px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 2px solid var(--line); }
+  .foot button { padding: 7px 10px; font-size: 15px; display: flex; gap: 8px; align-items: center; justify-content: center; }
   .foot button svg { flex: none; }
   .chip.paused { text-decoration: line-through; opacity: .6; }
+  #startBtn { padding: 10px 20px; }
   .levels .lvl { padding: 9px 8px 8px; } .levels .nm { font-size: 13px; }
 </style>
 </head>
 <body>
   <header><div class="brand"><span class="ph" data-nowrap>HRAZ</span></div><span class="logs wood" id="logs"></span></header>
-  <div class="dam hidden" id="damWrap"><div class="cap" id="damCap"></div><div id="dam"></div></div>
+  <div class="dam hidden" id="damWrap"><div id="dam"></div><div class="cap" id="damCap"></div></div>
 
   <section class="hidden" id="setup">
     <h2 style="margin-bottom:8px" data-i="p.welcome"></h2>
@@ -52,10 +55,10 @@
     <div class="dur"><div class="ph" id="durVal" data-nowrap>25 min</div>
       <span class="row small hidden" id="durExact"><input type="number" id="durH" min="0" max="24"> h <input type="number" id="durM" min="0" max="59" step="5"> min</span><span class="tiny faint hidden" id="durLogs"></span></div>
     <input type="range" class="slider" id="durRange" min="5" step="5" data-i-aria="p.durations">
-    <div class="label" style="margin:10px 0 6px" data-i="p.lists"></div>
+    <div class="label" style="margin:6px 0 5px" data-i="p.lists"></div>
     <div class="chips" id="groups"></div>
-    <label class="switch" style="margin-top:10px"><span class="small"><b data-i="p.deep"></b> <span class="muted" data-i="p.deepD"></span></span><input type="checkbox" id="deep"></label>
-    <button class="solid big" id="startBtn" style="margin-top:10px" data-i="p.start"></button>
+    <label class="switch" style="margin-top:8px"><span class="small"><b data-i="p.deep"></b> <span class="muted" data-i="p.deepD"></span></span><input type="checkbox" id="deep"></label>
+    <button class="solid big" id="startBtn" style="margin-top:8px" data-i="p.start"></button>
   </section>
 
   <section class="hidden" id="listsOnly">
@@ -78,9 +81,9 @@
   <div class="foot"><button class="solid" id="openDash"><svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor"><rect x="0" y="4" width="2" height="4"/><rect x="3" y="1" width="2" height="7"/><rect x="6" y="3" width="2" height="5"/></svg><span data-i="p.overview"></span></button><button id="openSet"><svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor"><rect x="3" y="0" width="2" height="8"/><rect x="0" y="3" width="8" height="2"/><rect x="1" y="1" width="6" height="6" fill="none" stroke="currentColor"/><rect x="3" y="3" width="2" height="2" fill="var(--panel)"/></svg><span data-i="p.settings"></span></button></div>
 
   <script src="../shim.js?v=777b80ec"></script>
-  <script src="i18n.js?v=be9c6290"></script>
-  <script src="shared.js?v=a1e41a92"></script>
+  <script src="i18n.js?v=3df438a4"></script>
+  <script src="shared.js?v=81f68679"></script>
   <script src="pixel.js?v=2ad65d7d"></script>
-  <script src="popup.js?v=0963e9f6"></script>
+  <script src="popup.js?v=ad585b98"></script>
 </body>
 </html>

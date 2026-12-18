@@ -91,7 +91,7 @@ $('extBtn').onclick = () => {
   const pop = $('pop');
   if (pop.classList.contains('hidden')) { $('popFrame').src = APPDIR + 'popup.html'; pop.classList.remove('hidden'); } else pop.classList.add('hidden');
   // na úzkém displeji se okno rozšíření přizpůsobí šířce (skutečné okno v liště má pevných 420 px)
-  $('popFrame').onload = () => { const d = $('popFrame').contentDocument; if (d && pop.clientWidth < 424) d.body.style.width = '100%'; };
+  $('popFrame').onload = () => { const d = $('popFrame').contentDocument; if (d && pop.clientWidth < 564) d.body.style.width = '100%'; };
 };
 document.addEventListener('click', (e) => { if (!e.target.closest('#pop, #extBtn')) hub.closePopup(); });
 $('reset').onclick = () => {

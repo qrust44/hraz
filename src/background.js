@@ -105,7 +105,7 @@ async function tick() {
 
   if (focus.active && !focus.paused) {
     t.focus += 1;
-    if (state.config.features.rewards) state.stats.stars += focus.deep ? 2 : 1;
+    if (state.config.features.rewards) state.stats.stars += (focus.deep ? 2 : 1) * focusBoost(state.config);
   }
 
   // Kde uživatel právě je (aktivní karta, okno v popředí, není nečinný)?
@@ -180,7 +180,7 @@ function keptDays(state, weak) {
 async function finishSession(state) {
   const s = state.session;
   const minutes = Math.round((s.end - s.start) / 60000);
-  const bonus = state.config.features.rewards ? Math.round(minutes / 5) * (s.deep ? 2 : 1) : 0;
+  const bonus = state.config.features.rewards ? Math.round(minutes / 5) * (s.deep ? 2 : 1) * focusBoost(state.config) : 0;
   state.stats.stars += bonus;
   state.stats.sessionsDone += 1;
   state.stats.longest = Math.max(state.stats.longest || 0, minutes);

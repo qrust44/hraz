@@ -196,7 +196,9 @@
 
   <!-- NASTAVENÍ -->
   <div data-page="nastaveni" class="hidden">
-    <div class="head"><div><h1 data-i="d.setTitle"></h1></div></div>
+    <div class="head"><div><h1 data-i="d.setTitle" id="setTitle"></h1></div></div>
+    <div class="sec hidden" id="codeSec" style="margin-top:0"><div class="label" data-i="d.code"></div>
+      <div class="row wrap-row"><input type="text" id="codeIn" maxlength="24" autocomplete="off" spellcheck="false" style="width:180px;text-transform:uppercase"><button id="codeGo" data-i="d.codeGo"></button><span class="small muted" id="codeMsg"></span></div></div>
     <div class="sec" style="margin-top:0"><div class="label" data-i="lang"></div><div id="langPick"></div></div>
     <div class="sec"><div class="label" data-i="d.features"></div><div id="featureList"></div></div>
     <div class="sec" id="setBreath"><div class="label" data-i="d.breath"></div>

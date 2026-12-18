@@ -71,7 +71,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   await d.screenshot({ path: out + 'build-decos.png' });
   // 4) popup
   const pop = await ctx.newPage();
-  await pop.setViewportSize({ width: 420, height: 760 });
+  await pop.setViewportSize({ width: 560, height: 760 });
   await pop.goto(X('popup.html')); await sleep(1800);
   const box = await pop.evaluate(() => { const b = document.body.getBoundingClientRect(); return { w: Math.ceil(b.width), h: Math.ceil(document.body.scrollHeight) }; });
   await pop.screenshot({ path: out + 'popup.png', clip: { x: 0, y: 0, width: box.w, height: Math.min(760, box.h) } });

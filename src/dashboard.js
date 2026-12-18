@@ -465,6 +465,26 @@ function renderSettings() {
   renderSupport();
 }
 $('rerun').onclick = () => { location.href = 'welcome.html'; };
+// 7× rychle klepnout na nadpis nastavení: ukáže se políčko na kód
+let codeTaps = [];
+$('setTitle').onclick = () => {
+  const now = Date.now();
+  codeTaps = codeTaps.filter((x) => now - x < 3000).concat(now);
+  if (codeTaps.length >= 7) { codeTaps = []; $('codeSec').classList.remove('hidden'); $('codeIn').focus(); }
+};
+const CODE_H = '3ce174e27cb544b7d9ed7d1f37d5e8c4382ee08caac2b2677259162041270e06';
+async function tryCode() {
+  const v = $('codeIn').value.trim().toUpperCase();
+  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  if (h !== CODE_H) { $('codeMsg').textContent = t('d.codeBad'); return; }
+  const cfg = state.config;
+  if (cfg.settings.boost === 4) delete cfg.settings.boost; else cfg.settings.boost = 4;
+  await saveConfig(cfg);
+  $('codeIn').value = '';
+  $('codeMsg').textContent = cfg.settings.boost === 4 ? t('d.codeOn') : t('d.codeOff');
+}
+$('codeGo').onclick = tryCode;
+$('codeIn').onkeydown = (e) => { if (e.key === 'Enter') tryCode(); };
 // Sdílení: hráz, odemčená dřeva, dekorace a medaile (share.js)
 function shareBtn(what) { return `<button class="shr" data-share="${what}" title="${t('sh.share')}" aria-label="${t('sh.share')}">↗</button>`; }
 document.addEventListener('click', (e) => {

@@ -97,6 +97,7 @@ function cleanConfig(raw) {
     breaksPerSession: Math.round(num(st.breaksPerSession, 0, 20, D.settings.breaksPerSession)), dailyGoal: Math.round(num(st.dailyGoal, 10, 900, D.settings.dailyGoal)),
     breathBase: num(st.breathBase, 0, 60, D.settings.breathBase), breathStep: num(st.breathStep, 0, 30, D.settings.breathStep), breathMax: num(st.breathMax, 1, 120, D.settings.breathMax),
   };
+  if (settings.boost !== 4) delete settings.boost;
   if (!isObj(settings.deco)) delete settings.deco;
   if (!Array.isArray(settings.buildWoods)) delete settings.buildWoods;
   const features = {}; for (const k of Object.keys(D.features)) features[k] = typeof f[k] === 'boolean' ? f[k] : D.features[k];
@@ -265,6 +266,8 @@ function addHour(stats, field, gid, v) {
 function extendMax(st) { return Math.max(0, Math.min(st.extendLong ? 240 : 15, Math.round(st.extendMaxMin ?? 15))); }
 // Limit, který ještě není vyčerpaný, pouští na web volně, bez brány (jen s počtem otevření se brána ukáže, aby je spočítala).
 function limitFree(g, eff) { return eff.level === 'limit' && !(g.limitOpens > 0); }
+// Násobič klád za soustředění (skrytá volba v nastavení).
+function focusBoost(cfg) { return cfg?.settings?.boost === 4 ? 4 : 1; }
 function limitUsed(state, g) { return sumPeriod(state.stats, g, 'usage'); }
 function limitTotal(state, g) { return g.limitMin + sumPeriod(state.stats, g, 'ext'); }
 function periodLabel(g) { return g.limitPeriod === 'custom' ? t('per.customN', limitN(g), limitUnit(g)) : t(`per.${g.limitPeriod || 'day'}`); }

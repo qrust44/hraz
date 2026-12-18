@@ -12,6 +12,6 @@ for (const w of [1440, 1024, 700, 420]) for (const u of pages) { await p.setView
 await p.goto(`chrome-extension://${id}/${u}`);await p.waitForTimeout(900);
 const r=await p.evaluate(()=>{const W=document.documentElement.clientWidth;return document.documentElement.scrollWidth>W?[document.documentElement.scrollWidth,[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>W+0.5 && ![...e.children].some(c=>c.getBoundingClientRect().right>W+0.5)).slice(0,4).map(e=>e.tagName+'.'+e.className+'#'+e.id)]:null;});
 if(r) console.log(w,u,JSON.stringify(r)); }
-for (const w of [420]) { await p.setViewportSize({width:w,height:700}); await p.goto(`chrome-extension://${id}/popup.html`);await p.waitForTimeout(900);
+for (const w of [560]) { await p.setViewportSize({width:w,height:700}); await p.goto(`chrome-extension://${id}/popup.html`);await p.waitForTimeout(900);
 console.log('popup',w,await p.evaluate(()=>document.documentElement.scrollWidth)); }
 console.log('ERR',errs);await ctx.close();})();
