@@ -65,8 +65,8 @@ BUILD YOUR DAM
 ━━━━━━━━━━━━━━━━━━━━
 
 The harder a rule is to keep, the more logs it earns:
-• Deep focus: two logs a minute, plus a double bonus when you finish.
-• Normal focus: one log a minute, plus a bonus when you finish.
+• Deep focus: two logs a minute, plus a double bonus when you finish that grows with longer sessions.
+• Normal focus: one log a minute, plus a bonus when you finish that grows with longer sessions.
 • A block kept all day: 40 logs. A limit kept all day: 20 logs (for up to two lists).
 • Calm time: every minute in the browser away from your lists earns part of a log, more for stricter levels (block ½, limit ⅓, breathe ¼, nudge ⅕; up to 4 hours a day).
 • Closing a distracting site instead of opening it: 3 logs (up to 10 times a day).
@@ -145,8 +145,8 @@ Hit your limit but really need a few more minutes? Play a 30-second mini game (q
 
 **Build your dam**
 
-- Deep focus: two logs a minute, plus a double bonus when you finish
-- Normal focus: one log a minute, plus a bonus when you finish
+- Deep focus: two logs a minute, plus a double bonus when you finish that grows with longer sessions
+- Normal focus: one log a minute, plus a bonus when you finish that grows with longer sessions
 - A block kept all day: 40 logs; a limit kept all day: 20 logs (for up to two lists)
 - Calm time away from your lists: part of a log every minute, more for stricter levels (up to 4 hours a day)
 - Closing a distracting site instead of opening it: 3 logs (up to 10 times a day)

@@ -535,6 +535,7 @@ function damLayer(g, set, n, stage) {
  * woods (pevný seznam dřev) a deco (pevné dekorace) – jen pro pískoviště v ukázce
  */
 function mountDam(host, logs, opts = {}) {
+  if (typeof document !== 'undefined' && document.documentElement.hasAttribute('data-calm')) opts = { ...opts, static: true };
   const p = opts.p || 3;
   const canvas = document.createElement('canvas');
   canvas.className = 'dam-c';

@@ -11,8 +11,9 @@ async function render() {
   if (lang !== LANG) { lang = LANG; applyI18n(); }
 
   $('logs').textContent = f.rewards ? fmtLogs(stats.stars) : '';
-  show('damWrap', f.rewards && config.onboarded);
-  if (f.rewards && config.onboarded) {
+  const showDam = f.rewards && config.onboarded && config.settings.popDam;
+  show('damWrap', showDam);
+  if (showDam) {
     const dl = damLogsShown(stats), lvl = levelInfo(dl);
     $('damCap').innerHTML = `<span class="stg">${lvl.index + 1}/${LEVELS.length} · <b>${escapeHtml(lvl.name)}</b></span><span>${lvl.next ? t('toNext', lvl.next.at - dl, lvl.next.name) : t('complete')}</span>`;
     const wk = JSON.stringify([config.settings.buildWoods ?? null, config.settings.deco ?? null]);
@@ -32,6 +33,7 @@ async function render() {
   if (running) renderRunning(focus); else if (f.focus) renderIdle();
 
 
+  show('stats', config.settings.popStats);
   const td = today(stats);
   const cells = [[fmtMin(td.distract), t('st.distract'), 'dist'], [`${td.resisted}×`, t('st.resisted'), 'res']];
   cells.push(f.focus ? [fmtMin(td.focus), t('st.focus'), 'foc'] : [`${td.opened}×`, t('st.continued'), 'dist']);
@@ -84,7 +86,7 @@ function renderDuration() {
   pxSet($('durVal'), fmtMin(picked.minutes));
   $('durExact').classList.toggle('hidden', !any);
   // kolik klád za celé soustředění: minuta = kláda (v hlubokém dvě) + bonus za dokončení, stejně jako v background.js
-  const est = state.config.features.rewards ? (picked.minutes + Math.round(picked.minutes / 5)) * ($('deep').checked ? 2 : 1) * focusBoost(state.config) : 0;
+  const est = state.config.features.rewards ? (picked.minutes * ($('deep').checked ? 2 : 1) + focusBonus(picked.minutes, $('deep').checked)) * focusBoost(state.config) : 0;
   $('durLogs').classList.toggle('hidden', !est);
   if (est) $('durLogs').innerHTML = t('p.estLogs', est);
   if (any && document.activeElement !== $('durH') && document.activeElement !== $('durM')) {

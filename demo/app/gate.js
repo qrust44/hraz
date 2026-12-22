@@ -272,9 +272,10 @@ function renderPick(won) {
 }
 
 function addQuote() {
-  if (!document.querySelector('.quote')) {
+  const st = state.config.settings;
+  if (!document.querySelector('.quote') && (st.gateMsg || st.quotes)) {
     const qs = t('quotes');
-    const q = document.createElement('div'); q.className = 'quote'; q.textContent = qs[Math.floor(quoteIx * qs.length)]; document.body.appendChild(q);
+    const q = document.createElement('div'); q.className = 'quote' + (st.gateMsg ? ' own' : ''); q.textContent = st.gateMsg || qs[Math.floor(quoteIx * qs.length)]; document.body.appendChild(q);
   }
 }
 

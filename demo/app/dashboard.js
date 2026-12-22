@@ -460,11 +460,32 @@ function renderSettings() {
   if (st.extendLong) $('setExtLong').closest('.adv').open = true;
   // vypnutím se prodloužení vrátí nejvýš na 15 minut
   $('setExtLong').onchange = () => { st.extendLong = $('setExtLong').checked; if (!st.extendLong) st.extendMaxMin = Math.min(15, st.extendMaxMin); saveConfig(cfg); };
+  const flag = (id, key) => { const el = $(id); el.checked = !!st[key]; el.disabled = locked; el.onchange = () => { st[key] = el.checked; saveConfig(cfg); }; };
+  flag('setQuotes', 'quotes'); flag('setNotify', 'notify'); flag('setCalm', 'calmAnim'); flag('setPopDam', 'popDam'); flag('setPopStats', 'popStats');
+  const gm = $('setGateMsg');
+  if (document.activeElement !== gm) gm.value = st.gateMsg || '';
+  gm.disabled = locked;
+  gm.onchange = () => { st.gateMsg = gm.value.replace(/\s+/g, ' ').trim().slice(0, 160); saveConfig(cfg); };
+  // co se od výchozího liší, to zůstane v Pokročilém rozbalené, ať to člověk najde
+  const advOpen = (id, on) => { if (on) $(id).closest('.sbox').querySelector('.adv').open = true; };
+  advOpen('bStep', st.breathStep !== DEFAULT_CONFIG.settings.breathStep || st.breathMax !== DEFAULT_CONFIG.settings.breathMax || !!st.gateMsg || !st.quotes);
+  advOpen('setBreak', st.breakMinutes !== DEFAULT_CONFIG.settings.breakMinutes || st.breaksPerSession !== DEFAULT_CONFIG.settings.breaksPerSession || !st.notify);
+  advOpen('setPopDam', !st.popDam || !st.popStats);
+  renderSetNav();
   bind('setGoal', 'dailyGoal', 10, 900); bind('setBreak', 'breakMinutes', 1, 60); bind('setBreaks', 'breaksPerSession', 0, 20);
   $('rerun').disabled = locked;
   renderSupport();
 }
 $('rerun').onclick = () => { location.href = 'welcome.html'; };
+// rozcestník sekcí nahoře: jen ty, které jsou vidět
+function renderSetNav() {
+  const secs = [...document.querySelectorAll('[data-page="nastaveni"] section.sbox')].filter((s) => !s.classList.contains('hidden'));
+  const key = secs.map((s) => s.id).join() + LANG;
+  if ($('setNav').dataset.k === key) return;
+  $('setNav').dataset.k = key;
+  $('setNav').innerHTML = secs.map((s) => `<a href="#nastaveni" data-to="${s.id}" style="--sc:${s.style.getPropertyValue('--sc')}">${escapeHtml(s.querySelector('h2').dataset.text || s.querySelector('h2').textContent)}</a>`).join('');
+  $('setNav').querySelectorAll('a').forEach((a) => a.onclick = (e) => { e.preventDefault(); $(a.dataset.to).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+}
 // 7× rychle klepnout na nadpis nastavení: ukáže se políčko na kód
 let codeTaps = [];
 $('setTitle').onclick = () => {

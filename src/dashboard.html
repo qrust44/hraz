@@ -44,7 +44,7 @@
   .kpi .label { color: color-mix(in srgb, var(--ka) 70%, var(--muted)); }
   .kpi .bar.v i { background: var(--ka); }
   .k-dist { --ka: #f08a5d; --bc: #5a2a17; } .k-res { --ka: var(--ok); --bc: #1d4a2c; } .k-foc { --ka: var(--blue2); --bc: #1b4a78; } .k-str { --ka: var(--wood); --bc: #4d3519; }
-  .sec { margin-top: 36px; }
+  .sec { margin-top: 36px; } .sbox.sec { margin-top: 0; }
   .sec > .label, .sec > .row > .label { margin-bottom: 12px; color: var(--text); font-weight: 600; font-size: 16px; }
   .legend { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
   .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
@@ -121,6 +121,22 @@
   @media (max-width: 1100px) { .goals { grid-template-columns: 1fr; } }
   .adv summary { cursor: pointer; padding: 12px 0; border-top: 2px solid var(--line); list-style: none; } .adv summary::before { content: '▸ '; } .adv[open] summary::before { content: '▾ '; }
   .set { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; border-top: 2px solid var(--line); }
+  .set.col { flex-direction: column; align-items: stretch; gap: 10px; } .set.col input { width: 100%; }
+  /* Nastavení: každá sekce ve vlastním rámečku s barevným pixelovým nadpisem, ať se od sebe dají rozeznat */
+  .sbox { --sc: var(--blue2); background: linear-gradient(var(--sc), var(--sc)) top / 100% 4px no-repeat, linear-gradient(color-mix(in srgb, var(--sc) 7%, var(--panel)), var(--panel) 120px); padding: 22px 24px 10px; margin: 0 2px 18px; scroll-margin-top: 70px; }
+  .sbox > h2 { font-size: 24px; color: var(--sc); margin-bottom: 6px; }
+  .sbox > .sd { color: var(--muted); margin: 0 0 10px; max-width: 680px; }
+  .sbox .adv summary { color: color-mix(in srgb, var(--sc) 65%, var(--muted)); } .sbox .adv summary:hover { color: var(--sc); }
+  .sbox > .label { color: var(--sc); margin-bottom: 12px; font-weight: 600; }
+  .sbox > .sd + .set, .sbox > .sd + .switch, .sbox > h2 + .set { border-top: 0; }
+  .sbox #langPick { padding: 8px 0 14px; }
+  .sbox #featureList > .set:first-child { border-top: 0; }
+  .sbox > .row.wrap-row { margin: 6px 0 4px; }
+  .sbox > details.small { margin-bottom: 12px; }
+  #podporaSec { padding-bottom: 22px; }
+  .setnav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 14px; margin-bottom: 8px; background: var(--bg); }
+  .setnav a { --sc: var(--blue2); font-size: 14px; padding: 6px 10px; color: var(--text); text-decoration: none; background: var(--panel); border-left: 4px solid var(--sc); }
+  .setnav a:hover, .setnav a:focus-visible { background: color-mix(in srgb, var(--sc) 18%, var(--panel)); }
   @media (max-width: 900px) { body { grid-template-columns: minmax(0, 1fr); } aside { position: static; height: auto; } main { padding: 24px; } .stages { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 560px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
@@ -196,40 +212,53 @@
 
   <!-- NASTAVENÍ -->
   <div data-page="nastaveni" class="hidden">
-    <div class="head"><div><h1 data-i="d.setTitle" id="setTitle"></h1></div></div>
-    <div class="sec hidden" id="codeSec" style="margin-top:0"><div class="label" data-i="d.code"></div>
+    <div class="head"><div><h1 data-i="d.setTitle" id="setTitle"></h1><p data-i="d.setLead"></p></div></div>
+    <nav class="setnav" id="setNav" data-i-aria="d.setNav"></nav>
+    <div class="sbox hidden" id="codeSec" style="--sc:#ff7ad9"><div class="label" data-i="d.code"></div>
       <div class="row wrap-row"><input type="text" id="codeIn" maxlength="24" autocomplete="off" spellcheck="false" style="width:180px;text-transform:uppercase"><button id="codeGo" data-i="d.codeGo"></button><span class="small muted" id="codeMsg"></span></div></div>
-    <div class="sec" style="margin-top:0"><div class="label" data-i="lang"></div><div id="langPick"></div></div>
-    <div class="sec"><div class="label" data-i="d.features"></div><div id="featureList"></div></div>
-    <div class="sec" id="setBreath"><div class="label" data-i="d.breath"></div>
+    <section class="sec sbox" id="s-lang" style="--sc:#5aa8ff"><h2 data-i="lang"></h2><div id="langPick"></div></section>
+    <section class="sec sbox" id="s-feat" style="--sc:#6fd6a0"><h2 data-i="d.features"></h2><p class="sd" data-i="d.featuresD"></p><div id="featureList"></div></section>
+    <section class="sec sbox" id="setBreath" style="--sc:#7fd3e6"><h2 data-i="d.breath"></h2><p class="sd" data-i="d.breathD"></p>
       <div class="set"><span data-i="d.bBase"></span><span class="row small"><input type="number" id="bBase" min="0" max="60"> s</span></div>
-      <div class="set"><span data-i="d.bStep"></span><span class="row small"><input type="number" id="bStep" min="0" max="30"> s</span></div>
-      <div class="set"><span data-i="d.bMax"></span><span class="row small"><input type="number" id="bMax" min="1" max="120"> s</span></div>
-    </div>
-    <div class="sec" id="setLimits"><div class="label" data-i="d.limSet"></div>
+      <details class="adv"><summary class="small muted" data-i="d.advanced"></summary>
+        <div class="set"><span data-i="d.bStep"></span><span class="row small"><input type="number" id="bStep" min="0" max="30"> s</span></div>
+        <div class="set"><span data-i="d.bMax"></span><span class="row small"><input type="number" id="bMax" min="1" max="120"> s</span></div>
+        <div class="set col"><span><b data-i="d.gateMsg"></b><br><span class="small muted" data-i="d.gateMsgD"></span></span><input type="text" id="setGateMsg" maxlength="160" data-i-ph="d.gateMsgPh"></div>
+        <label class="switch set"><span><b data-i="d.quotes"></b><br><span class="small muted" data-i="d.quotesD"></span></span><input type="checkbox" id="setQuotes"></label>
+      </details>
+    </section>
+    <section class="sec sbox" id="setLimits" style="--sc:#ffd166"><h2 data-i="d.limSet"></h2><p class="sd" data-i="d.limSetD"></p>
       <div class="set"><span data-i="d.extMin"></span><span class="row small"><input type="number" id="setExt" min="0" max="15"> min</span></div>
       <details class="adv"><summary class="small muted" data-i="d.advanced"></summary>
         <label class="switch set"><span><b data-i="d.extLong"></b><br><span class="small muted" data-i="d.extLongD"></span></span><input type="checkbox" id="setExtLong"></label>
       </details>
-    </div>
-    <div class="sec" id="setFocus"><div class="label" data-i="d.focusSet"></div>
+    </section>
+    <section class="sec sbox" id="setFocus" style="--sc:#8fc7ff"><h2 data-i="d.focusSet"></h2><p class="sd" data-i="d.focusSetD"></p>
       <label class="switch set"><span><b data-i="d.longFocus"></b><br><span class="small muted" data-i="d.longFocusD"></span></span><input type="checkbox" id="setLong"></label>
+      <div class="set"><span data-i="d.goalSet"></span><span class="row small"><input type="number" id="setGoal" min="10" max="900"> min</span></div>
       <details class="adv"><summary class="small muted" data-i="d.advanced"></summary>
         <label class="switch set"><span><b data-i="d.anyFocus"></b><br><span class="small muted" data-i="d.anyFocusD"></span></span><input type="checkbox" id="setAny"></label>
+        <div class="set"><span data-i="d.breakLen"></span><span class="row small"><input type="number" id="setBreak" min="1" max="60"> min</span></div>
+        <div class="set"><span data-i="d.breaksN"></span><span class="row small"><input type="number" id="setBreaks" min="0" max="20"></span></div>
+        <label class="switch set"><span><b data-i="d.notify"></b><br><span class="small muted" data-i="d.notifyD"></span></span><input type="checkbox" id="setNotify"></label>
       </details>
-      <div class="set"><span data-i="d.goalSet"></span><span class="row small"><input type="number" id="setGoal" min="10" max="900"> min</span></div>
-      <div class="set"><span data-i="d.breakLen"></span><span class="row small"><input type="number" id="setBreak" min="1" max="60"> min</span></div>
-      <div class="set"><span data-i="d.breaksN"></span><span class="row small"><input type="number" id="setBreaks" min="0" max="20"></span></div>
-    </div>
-    <div class="sec"><div class="label" data-i="d.data"></div>
+    </section>
+    <section class="sec sbox" id="s-look" style="--sc:#c77dff"><h2 data-i="d.look"></h2><p class="sd" data-i="d.lookD"></p>
+      <label class="switch set"><span><b data-i="d.calm"></b><br><span class="small muted" data-i="d.calmD"></span></span><input type="checkbox" id="setCalm"></label>
+      <details class="adv"><summary class="small muted" data-i="d.advanced"></summary>
+        <label class="switch set"><span><b data-i="d.popDam"></b><br><span class="small muted" data-i="d.popDamD"></span></span><input type="checkbox" id="setPopDam"></label>
+        <label class="switch set"><span><b data-i="d.popStats"></b><br><span class="small muted" data-i="d.popStatsD"></span></span><input type="checkbox" id="setPopStats"></label>
+      </details>
+    </section>
+    <section class="sec sbox" id="s-data" style="--sc:#8aa3bd"><h2 data-i="d.data"></h2><p class="sd" data-i="d.dataD"></p>
       <div class="row wrap-row"><button id="exportBtn" data-i="d.export"></button><label class="btn"><span data-i="d.import"></span><input type="file" id="importFile" accept="application/json" hidden></label><button id="rerun" data-i="d.rerun"></button></div>
       <details class="small" style="margin-top:14px"><summary class="faint" data-i="d.dangerZone"></summary>
         <p class="muted" style="max-width:600px" data-i="d.progressResetLead"></p><button id="progressReset" class="danger" data-i="d.progressReset"></button></details>
-    </div>
-    <div class="sec" id="podporaSec"><div class="label" data-i="d.support"></div>
+    </section>
+    <section class="sec sbox" id="podporaSec" style="--sc:#ff7ad9"><h2 data-i="d.support"></h2>
       <p class="muted" style="max-width:600px;margin-bottom:14px" data-i="d.supportLead"></p>
       <div id="donate"></div>
-    </div>
+    </section>
   </div>
 </main>
 <script src="i18n.js"></script>

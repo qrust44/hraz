@@ -64,7 +64,7 @@ var DEFAULT_CONFIG = {
   features: { friction: true, limits: true, block: true, focus: true, schedules: false, rewards: true },
   groups: [],
   schedules: [],
-  settings: { lang: 'en', focusRange: 'normal', extendMaxMin: 15, breakMinutes: 5, breaksPerSession: 2, dailyGoal: 60, breathBase: 5, breathStep: 3, breathMax: 30 },
+  settings: { lang: 'en', focusRange: 'normal', extendMaxMin: 15, breakMinutes: 5, breaksPerSession: 2, dailyGoal: 60, breathBase: 5, breathStep: 3, breathMax: 30, notify: true, quotes: true, gateMsg: '', calmAnim: false, popDam: true, popStats: true },
 };
 var DEFAULT_STATS = { days: {}, stars: 0, sessionsDone: 0, longest: 0 };
 
@@ -77,6 +77,7 @@ async function loadAll() {
   const s = await api.storage.local.get(['config', 'session', 'stats', 'breakUntil', 'passes']);
   const config = cleanConfig(s.config);
   if (typeof setLang === 'function') setLang(config.settings.lang);
+  if (typeof document !== 'undefined') document.documentElement.toggleAttribute('data-calm', config.settings.calmAnim); // klidnější animace: hráz jako obrázek
   return { config, session: cleanSession(s.session), stats: cleanStats(s.stats), breakUntil: num(s.breakUntil, 0, 1e15, 0), passes: cleanPasses(s.passes) };
 }
 
@@ -96,6 +97,8 @@ function cleanConfig(raw) {
     extendMaxMin: Math.round(num(st.extendMaxMin, 0, 240, D.settings.extendMaxMin)), breakMinutes: Math.round(num(st.breakMinutes, 1, 60, D.settings.breakMinutes)),
     breaksPerSession: Math.round(num(st.breaksPerSession, 0, 20, D.settings.breaksPerSession)), dailyGoal: Math.round(num(st.dailyGoal, 10, 900, D.settings.dailyGoal)),
     breathBase: num(st.breathBase, 0, 60, D.settings.breathBase), breathStep: num(st.breathStep, 0, 30, D.settings.breathStep), breathMax: num(st.breathMax, 1, 120, D.settings.breathMax),
+    notify: st.notify !== false, quotes: st.quotes !== false, popDam: st.popDam !== false, popStats: st.popStats !== false, calmAnim: st.calmAnim === true,
+    gateMsg: typeof st.gateMsg === 'string' ? st.gateMsg.replace(/\s+/g, ' ').trim().slice(0, 160) : '',
   };
   if (settings.boost !== 4) delete settings.boost;
   if (!isObj(settings.deco)) delete settings.deco;
@@ -267,6 +270,14 @@ function extendMax(st) { return Math.max(0, Math.min(st.extendLong ? 240 : 15, M
 // Limit, který ještě není vyčerpaný, pouští na web volně, bez brány (jen s počtem otevření se brána ukáže, aby je spočítala).
 function limitFree(g, eff) { return eff.level === 'limit' && !(g.limitOpens > 0); }
 // Násobič klád za soustředění (skrytá volba v nastavení).
+/* Bonus za dokončené soustředění roste s délkou: do 30 min je to pětina minut, s každým zdvojnásobením
+   délky přibude čtvrtina minuty na každou minutu (v hlubokém víc). Půlhodinovka tak dá skoro totéž co dřív,
+   tříhodinovka zhruba dvojnásobek a celý den v hlubokém asi dvaapůlkrát víc klád za minutu než krátké sezení. */
+function focusBonus(minutes, deep) {
+  const m = Math.max(0, Math.min(minutes, 1440));
+  const rate = 0.2 + (m > 30 ? (deep ? 0.35 : 0.25) * Math.log2(m / 30) : 0);
+  return Math.round(m * rate) * (deep ? 2 : 1);
+}
 function focusBoost(cfg) { return cfg?.settings?.boost === 4 ? 4 : 1; }
 function limitUsed(state, g) { return sumPeriod(state.stats, g, 'usage'); }
 function limitTotal(state, g) { return g.limitMin + sumPeriod(state.stats, g, 'ext'); }

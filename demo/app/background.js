@@ -180,14 +180,14 @@ function keptDays(state, weak) {
 async function finishSession(state) {
   const s = state.session;
   const minutes = Math.round((s.end - s.start) / 60000);
-  const bonus = state.config.features.rewards ? Math.round(minutes / 5) * (s.deep ? 2 : 1) * focusBoost(state.config) : 0;
+  const bonus = state.config.features.rewards ? focusBonus(minutes, s.deep) * focusBoost(state.config) : 0;
   state.stats.stars += bonus;
   state.stats.sessionsDone += 1;
   state.stats.longest = Math.max(state.stats.longest || 0, minutes);
   today(state.stats).sessions += 1;
   state.session = null;
   await api.storage.local.set({ stats: state.stats, session: null, breakUntil: 0 });
-  try {
+  if (state.config.settings.notify) try {
     await api.notifications.create('hraz-done-' + Date.now(), {
       type: 'basic', iconUrl: api.runtime.getURL('icons/icon128.png'),
       title: t('n.title'), message: t('n.body', fmtMin(minutes), bonus),
