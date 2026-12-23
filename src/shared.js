@@ -87,6 +87,8 @@ async function loadAll() {
 function num(v, min, max, d) { v = typeof v === 'string' ? parseFloat(v) : +v; return Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : d; }
 function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
 function cleanHM(v, d) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v ?? '')); return m && +m[1] < 24 && +m[2] < 60 ? `${m[1].padStart(2, '0')}:${m[2]}` : d; }
+// id seznamů a plánů jde do atributů v HTML: z cizí zálohy jen bezpečné znaky
+function okId(v) { return typeof v === 'string' && /^[\w-]{1,64}$/.test(v); }
 function cleanConfig(raw) {
   const c = isObj(raw) ? raw : {}, D = DEFAULT_CONFIG, st = isObj(c.settings) ? c.settings : {}, f = isObj(c.features) ? c.features : {};
   const settings = { ...st,
@@ -106,7 +108,7 @@ function cleanConfig(raw) {
   const features = {}; for (const k of Object.keys(D.features)) features[k] = typeof f[k] === 'boolean' ? f[k] : D.features[k];
   const ids = new Set();
   const groups = (Array.isArray(c.groups) ? c.groups : []).filter(isObj).map((g) => {
-    let id = typeof g.id === 'string' && g.id ? g.id : uid(); if (ids.has(id)) id = uid(); ids.add(id);
+    let id = okId(g.id) ? g.id : uid(); if (ids.has(id)) id = uid(); ids.add(id);
     return { ...g, id, name: (typeof g.name === 'string' ? g.name.slice(0, 80) : '') || (globalThis.I18N?.[settings.lang]?.['d.listDefault'] ?? 'List'),
       domains: [...new Set((Array.isArray(g.domains) ? g.domains : []).map(cleanDomain).filter(Boolean))],
       level: ['off', 'nudge', 'pause', 'limit', 'block'].includes(g.level) ? g.level : 'pause',
@@ -115,7 +117,7 @@ function cleanConfig(raw) {
       limitN: Math.round(num(g.limitN ?? g.limitDays, 1, 365, 7)), limitUnit: LIMIT_UNITS[g.limitUnit] ? g.limitUnit : 'day', limitOpens: Math.round(num(g.limitOpens, 0, 1000, 0)) };
   });
   const schedules = (Array.isArray(c.schedules) ? c.schedules : []).filter(isObj).map((x) => ({ ...x,
-    id: typeof x.id === 'string' && x.id ? x.id : uid(), name: (typeof x.name === 'string' ? x.name.slice(0, 80) : '') || (globalThis.I18N?.[settings.lang]?.['d.schDefault'] ?? 'Schedule'), enabled: x.enabled !== false,
+    id: okId(x.id) ? x.id : uid(), name: (typeof x.name === 'string' ? x.name.slice(0, 80) : '') || (globalThis.I18N?.[settings.lang]?.['d.schDefault'] ?? 'Schedule'), enabled: x.enabled !== false,
     start: cleanHM(x.start, '08:00'), end: cleanHM(x.end, '16:00'), deep: !!x.deep,
     days: [...new Set((Array.isArray(x.days) ? x.days : []).map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))],
     groupIds: (Array.isArray(x.groupIds) ? x.groupIds : []).filter((id) => typeof id === 'string') }));
@@ -269,10 +271,9 @@ function addHour(stats, field, gid, v) {
 function extendMax(st) { return Math.max(0, Math.min(st.extendLong ? 240 : 15, Math.round(st.extendMaxMin ?? 15))); }
 // Limit, který ještě není vyčerpaný, pouští na web volně, bez brány (jen s počtem otevření se brána ukáže, aby je spočítala).
 function limitFree(g, eff) { return eff.level === 'limit' && !(g.limitOpens > 0); }
-// Násobič klád za soustředění (skrytá volba v nastavení).
 /* Bonus za dokončené soustředění roste s délkou: do 30 min je to pětina minut, s každým zdvojnásobením
-   délky přibude čtvrtina minuty na každou minutu (v hlubokém víc). Půlhodinovka tak dá skoro totéž co dřív,
-   tříhodinovka zhruba dvojnásobek a celý den v hlubokém asi dvaapůlkrát víc klád za minutu než krátké sezení. */
+   délky přibude čtvrtina klády na minutu (v hlubokém 0,35 a celé dvakrát). Půlhodinovka dá totéž co dřív,
+   tříhodinovka celkem asi o polovinu víc a celý den v hlubokém asi dvaapůlkrát víc klád za minutu než krátké sezení. */
 function focusBonus(minutes, deep) {
   const m = Math.max(0, Math.min(minutes, 1440));
   const rate = 0.2 + (m > 30 ? (deep ? 0.35 : 0.25) * Math.log2(m / 30) : 0);

@@ -460,8 +460,12 @@ function renderSettings() {
   if (st.extendLong) $('setExtLong').closest('.adv').open = true;
   // vypnutím se prodloužení vrátí nejvýš na 15 minut
   $('setExtLong').onchange = () => { st.extendLong = $('setExtLong').checked; if (!st.extendLong) st.extendMaxMin = Math.min(15, st.extendMaxMin); saveConfig(cfg); };
-  const flag = (id, key) => { const el = $(id); el.checked = !!st[key]; el.disabled = locked; el.onchange = () => { st[key] = el.checked; saveConfig(cfg); }; };
-  flag('setQuotes', 'quotes'); flag('setNotify', 'notify'); flag('setCalm', 'calmAnim'); flag('setPopDam', 'popDam'); flag('setPopStats', 'popStats');
+  const flag = (id, key, after) => { const el = $(id); el.checked = !!st[key]; el.disabled = locked; el.onchange = () => { st[key] = el.checked; after?.(); saveConfig(cfg); }; };
+  flag('setQuotes', 'quotes'); flag('setNotify', 'notify');
+  flag('setCalm', 'calmAnim', () => { // hráz v Přehledu se hned znovu postaví podle volby
+    document.documentElement.toggleAttribute('data-calm', st.calmAnim);
+    if (heroDam) { heroDam = null; $('hero').replaceChildren(); }
+  }); flag('setPopDam', 'popDam'); flag('setPopStats', 'popStats');
   const gm = $('setGateMsg');
   if (document.activeElement !== gm) gm.value = st.gateMsg || '';
   gm.disabled = locked;

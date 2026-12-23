@@ -17,9 +17,10 @@ Hraz spojuje „zpomalovač“ ve stylu OneSec a tvrdé blokování v jedné apl
 
 Navíc:
 - **Soustředění na čas** a **plány** dočasně přepnou vybrané seznamy na Blok. **Hluboké soustředění** nejde ukončit, dát pauzu ani nic měnit.
-- Když vyprší čas, na který tě Hraz pustil, karta se vrátí na bránu („Čas vypršel“).
+- Když vyprší čas, na který tě Hraz pustil, brána („Čas vypršel“) se položí přes otevřenou stránku a pozastaví video; stránka se nenačítá znovu. Kde to stránka nedovolí, karta se vrátí na bránu.
 - **Úvodní průvodce**: vybereš, které funkce chceš (6 možností), weby a stupně. Co nepoužíváš, se schová.
 - **Okno v liště**: soustředění, hráz a dnešní čísla.
+- **Nastavení**: sekce v barevných rámečcích s rozcestníkem nahoře. Základ je hned vidět, jemnější volby jsou pod Pokročilé: délka nádechu, vlastní připomínka na stránce zastavení místo citátu, vypnutí citátů a oznámení, delší prodloužení limitu, libovolná délka soustředění, pauzy, klidnější animace, skrytí hráze nebo dneška v okně v liště.
 - **Statistiky**: čas na rozptylujících webech vs. soustředění, počet odolání, limity podle seznamů.
 - **Stavba hráze (volitelné)**: odměna podle obtížnosti: kláda za každou minutu soustředění (v hlubokém dvě), bonus za dokončení, který roste s délkou (do 30 min pětina minut, s každým zdvojnásobením délky +¼ klády za minutu, v hlubokém +0,35 a celé dvojnásob; strop 24 h: např. 30 min +6, 3 h +152, 24 h hluboké +6 206); mimo soustředění klidný čas v prohlížeči bez rozptylujících webů podle nejpřísnějšího stupně (blok ½, limit ⅓, nádech ¼, připomenutí ⅕ klády za minutu, max. 4 hodiny denně); celý den udržený blok +40 a limit +20 (nejvýš 2 seznamy, jen když byl člověk aspoň 30 min u počítače a pravidlo během dne nezmírnil); +3 klády za každé zavření na bráně (max. 10× denně). V Stavbě jde hráz postavit znovu (jen vzhled), v Nastavení → Data vynulovat celý postup. Hráz je z klád naskládaných do vazby jako hranice dřeva (z boku jsou vidět jejich čela). Každá kláda je z některého odemčeného dřeva a v Stavbě si vybereš, ze kterých stavět. S dalšími stupni přibudou kůly, lávka a zábradlí; vlajky, světla, zvířata, rostliny a obloha jsou odemykatelné dekorace. Nové klády do ní padají, když přibudou.
 - **Soukromí**: všechno zůstává v prohlížeči, nic se nikam neposílá.

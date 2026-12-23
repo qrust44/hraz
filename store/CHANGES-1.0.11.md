@@ -8,6 +8,7 @@ Firefox Add-ons: anglickou část vlož do pole **Release notes**. Chrome Web St
 - The estimate under the focus slider shows the new total.
 - Settings are easier to find your way around: every section has its own coloured heading and frame, and a row of links at the top jumps straight to it.
 - New options, tucked away under Advanced so they do not get in the way: your own reminder on the stop page instead of a random quote, quotes on or off, a notification when focus ends on or off, and hiding the dam or today's numbers in the popup. Under Appearance there is also a new switch for calmer animations, which keeps the dam scene still.
+- A loaded backup is checked more strictly, so a damaged or foreign file cannot break the Sites or Settings pages.
 
 ## Česky
 
@@ -15,3 +16,4 @@ Firefox Add-ons: anglickou část vlož do pole **Release notes**. Chrome Web St
 - Odhad pod posuvníkem délky ukazuje nový součet.
 - Nastavení je přehlednější: každá sekce má vlastní barevný nadpis a rámeček a odkazy nahoře na ni rovnou skočí.
 - Nové volby, schované pod Pokročilé, ať nepřekážejí: vlastní připomínka na stránce zastavení místo náhodného citátu, vypnutí citátů, vypnutí oznámení na konci soustředění a skrytí hráze nebo dneška v okně v liště. Ve Vzhledu přibyl i přepínač klidnějších animací, se kterým scéna s hrází stojí.
+- Nahraná záloha se kontroluje přísněji, takže poškozený nebo cizí soubor nerozbije stránku Weby ani Nastavení.

@@ -54,6 +54,14 @@ const check = (ok, what) => { if (!ok) errs.push(what); console.log(ok ? 'ok  ' 
   await g.waitForSelector('#go', { timeout: 20000 }); await sleep(300);
   check(!(await g.$('.quote')), 'no quote when quotes are off');
 
+  // záloha z cizího zdroje: id seznamů a plánů jen z bezpečných znaků, názvy se nevloží jako HTML
+  await sw.evaluate(async () => { const st = await loadAll(); await chrome.storage.local.set({ config: cleanConfig({ ...st.config,
+    groups: [{ id: '"><img id=pwn>', name: '<b id=pwn2>x</b>', level: 'block', domains: ['instagram.com', 'javascript:alert(1)'] }],
+    schedules: [{ id: 'x" onclick="y', name: '<i id=pwn3>', start: '08:00', end: '09:00', days: [1] }] }) }); });
+  const bad = await sw.evaluate(async () => { const c = (await loadAll()).config; return [c.groups[0].id, c.schedules[0].id, c.groups[0].domains.join()]; });
+  check(/^[\w-]+$/.test(bad[0]) && /^[\w-]+$/.test(bad[1]) && bad[2] === 'instagram.com', 'unsafe ids and domains cleaned ' + JSON.stringify(bad));
+  for (const h of ['weby', 'prehled']) { await p.goto(`chrome-extension://${id}/dashboard.html#${h}`); await sleep(1000); check(!(await p.$('#pwn, #pwn2, #pwn3')), `no injected html on #${h}`); }
+
   // bonus roste s délkou; oznámení vypnuté nic nerozbije
   const r = await sw.evaluate(async () => {
     const out = [];
