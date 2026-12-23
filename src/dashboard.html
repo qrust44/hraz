@@ -116,6 +116,23 @@
   .stage.locked .txt { color: var(--faint); }
   .stage.cur { --bc: var(--wood); }
   .woods { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 2px; }
+  /* Stavba: sbírka vlevo po 6, 3 nebo 2 sloupcích (řádky vždy plné), vpravo náhled hráze, který jede s obrazovkou */
+  .build-main { container-type: inline-size; min-width: 0; }
+  .build-main .woods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @container (min-width: 720px) { .build-main .woods { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } .build-main .woodc { padding-left: 10px; padding-right: 10px; } .build-main .woodc .use { padding: 6px 4px; font-size: 12px; } }
+  @container (max-width: 459px) { .build-main .woods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .more-row { display: flex; justify-content: center; margin-top: 14px; } .more-row:empty { display: none; }
+  .build-prev { padding: 14px 16px 12px; margin: 2px; background: var(--panel); }
+  .build-prev .bp-dam { margin: 10px -16px 8px; background: #08111d; }
+  .build-prev.pulse { box-shadow: 0 -2px 0 var(--wood), 0 2px 0 var(--wood), -2px 0 0 var(--wood), 2px 0 0 var(--wood); }
+  .build-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .build-grid .build-prev { order: -1; position: sticky; top: 0; z-index: 6; margin-top: 30px; }
+  @media (min-width: 1200px) {
+    main.wide { max-width: 1640px; }
+    .build-grid { grid-template-columns: minmax(0, 1fr) clamp(280px, 28%, 460px); gap: 28px; align-items: start; }
+    .build-grid .build-prev { order: 0; top: 16px; margin-top: 36px; }
+  }
+  @media (max-width: 700px) { .build-grid .build-prev { position: static; } }
   .woodc { padding: 16px 14px; background: var(--panel); position: relative; }
   .woodc .nm { font-size: 18px; font-weight: 600; margin-top: 10px; }
   .woodc.locked { color: var(--faint); }
@@ -206,8 +223,11 @@
     <div class="goals" id="goals"></div>
     <div class="sec"><div class="label" data-i="d.stages"></div><div class="stages" id="stages"></div>
       <div class="row wrap-row small" style="margin-top:12px"><button id="shareDam2" data-i="sh.dam"></button><button id="damReset" data-i="d.damReset"></button><span class="faint" data-i="d.damResetNote"></span></div></div>
-    <div class="sec" id="sec-woods"><div class="row spread"><div class="label" data-i="d.woods"></div><span class="label" id="woodCount"></span></div><p class="small muted" style="margin:-4px 0 12px" data-i="d.woodsNote"></p><div class="woods" id="woods"></div></div>
-    <div class="sec" id="sec-decos"><div class="row spread"><div class="label" data-i="d.decos"></div><span class="label" id="decoCount"></span></div><p class="small muted" style="margin:-4px 0 12px" data-i="d.decosNote"></p><div id="decos"></div></div>
+    <div class="build-grid"><div class="build-main">
+    <div class="sec" id="sec-woods"><div class="row spread"><div class="label" data-i="d.woods"></div><span class="label" id="woodCount"></span></div><p class="small muted" style="margin:-4px 0 12px" data-i="d.woodsNote"></p><div class="woods" id="woods"></div><div class="more-row" id="woodMoreRow"></div></div>
+    <div class="sec" id="sec-decos"><div class="row spread"><div class="label" data-i="d.decos"></div><span class="label" id="decoCount"></span></div><p class="small muted" style="margin:-4px 0 12px" data-i="d.decosNote"></p><div id="decos"></div><div class="more-row" id="decoMoreRow"></div></div>
+    </div>
+    <div class="build-prev pxbox" id="buildPrev"><div class="row spread"><span class="label" data-i="d.preview"></span><span class="tiny faint" id="buildPrevStage"></span></div><div class="bp-dam" id="buildDam"></div><p class="tiny faint" data-i="d.previewD"></p></div></div>
     <div class="sec" id="sec-ach"><div class="row spread"><div class="label" data-i="d.ach"></div><span class="label" id="achCount"></span></div><p class="small muted" style="margin:-4px 0 12px;max-width:720px" id="achLead"></p><div class="achs" id="achs"></div></div>
   </div>
 

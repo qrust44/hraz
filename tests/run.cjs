@@ -5,7 +5,7 @@ const { spawnSync } = require('child_process');
 const path = require('path'), fs = require('fs');
 const HRAZ = path.resolve(__dirname, '..');
 const ALL = ['keys', 'extension-flow', 'calm', 'kept', 'reset', 'share', 'sweep', 'overflow', 'narrow-320', 'kpi-fit',
-  'overlay', 'settings', 'landing', 'landing-lang', 'footer', 'demo', 'demo-mobile', 'playground', 'pixel-text'];
+  'overlay', 'settings', 'build-page', 'landing', 'landing-lang', 'footer', 'demo', 'demo-mobile', 'playground', 'pixel-text'];
 const pick = process.argv.slice(2);
 const list = pick.length ? pick : ALL;
 const bad = /(ERR(?:ORS)?:?|errs":|missing in (?:cs|en):)\s*\[\s*[^\]\s]/;

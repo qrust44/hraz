@@ -2,7 +2,7 @@
    a dekorací). Vzácná dřeva a lepší dekorace jsou jen v rozšíření, za soustředění. Nic se neukládá do dat ukázky. */
 const PLAY_WOODS = ['willow', 'aspen', 'poplar', 'spruce', 'pine', 'birch', 'alder', 'larch', 'beech', 'ash', 'maple', 'oak'];
 const PLAY_DECOS = ['scene-dawn', 'scene-winter', 'flag-blue', 'flag-red', 'flag-leaf', 'flag-check', 'lamp-warm', 'lamp-blue', 'torch',
-  'duck', 'frog', 'fish', 'owl', 'heron', 'kingfisher', 'otter', 'reeds', 'lilies', 'mushrooms', 'flowers', 'clouds', 'shooting', 'fireflies', 'aurora'];
+  'duck', 'frog', 'fish', 'owl', 'heron', 'kingfisher', 'otter', 'reeds', 'lilies', 'mushrooms', 'flowers', 'clouds', 'shooting', 'fireflies', 'dragonfly'];
 const PLAY_STEPS = [15, 120, 400, 900, 1800, 3600, 5000]; // jedna hodnota pro každou etapu hráze
 const PLAY_TXT = {
   en: {

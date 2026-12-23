@@ -832,6 +832,10 @@ const DSP = {
   'flag-pirate': { rows: ['kkkkkk', 'kwwwwk', 'kwkkwk', 'kkwwkk', 'kwkkwk'], pal: { k: '#141414', w: '#f2f2f2' } },
   'flag-rainbow': { rows: ['rrrrrr', 'oooooo', 'yyyyyy', 'gggggg', 'bbbbbb'], pal: { r: '#ff5a6a', o: '#ff9f43', y: '#ffd166', g: '#6fd6a0', b: '#5aa8ff' } },
   'flag-star': { rows: ['nnnynnn', 'nnyyynn', 'yyyyyyy', 'nyyyyyn', 'nyynyyn'], pal: { n: '#1a2a5a', y: '#ffd34d' } },
+  'flag-sun': { rows: ['bbbbbb', 'bbyybb', 'byyyyb', 'bbyybb'], pal: { b: '#4a90d9', y: '#ffd166' } },
+  'flag-wave': { rows: ['BBBBBB', 'wbwbwb', 'bwbwbw', 'BBBBBB'], pal: { B: '#163f6e', b: '#2a70b6', w: '#bfe6ff' } },
+  'flag-moon': { rows: ['nnnyynn', 'nnyynnn', 'nnyynwn', 'nnnyynn'], pal: { n: '#14244a', y: '#f2efc8', w: '#ffffff' } },
+  'flag-fire': { rows: ['rrrrrr', 'rorrro', 'oyoroy', 'yyoyoy', 'yyyyyy'], pal: { r: '#c0302a', o: '#ff8c2a', y: '#ffd166' } },
   'flag-galaxy': { rows: ['vvvvvv', 'vwvvpv', 'vvpvvw', 'vpvvvv'], pal: { v: '#2a1a5e', p: '#b77dff', w: '#ffffff' } },
   'lamp-warm': { rows: ['..k..', '.kkk.', 'kyYyk', 'kYyYk', 'kyYyk', '.kkk.'], pal: { k: '#2a1c12', y: '#ffe28a', Y: '#e0a030' }, glow: '#ffd34d' },
   'lamp-blue': { rows: ['..k..', '.kkk.', 'kcCck', 'kCcCk', 'kcCck', '.kkk.'], pal: { k: '#1c2430', c: '#bfe6ff', C: '#3a8ad6' }, glow: '#7cc4ff' },
@@ -845,6 +849,8 @@ const DSP = {
   heron: { rows: ['...gg..', '..kgkyy', '...g...', '...g...', '..gg...', '.gggg..', 'GGggg..', '..GG...', '...l...', '...l...'], pal: { g: '#b8c4d2', G: '#6e7c8c', k: '#111111', y: '#ffd34d', l: '#c9a060' } },
   otter: { rows: ['.....bb.', '....bbkb', 'tbbbbbwk', '.bbbbbb.'], pal: { b: '#6b4a30', t: '#4a3221', w: '#c8a682', k: '#111111' } },
   fox: { rows: ['.d.d....', '.ooo....', 'kwko....', '.wooo...', '.woooooo', '.d.d.oow'], pal: { o: '#e07a2f', d: '#5a2a10', w: '#f2f2f2', k: '#111111' } },
+  dragonfly: { rows: ['w.w..', '.bbbb', 'w.w..'], pal: { w: '#cfeaff', b: '#2ea8e0' } },
+  turtle: { rows: ['...GGG....', '..GgLgG.hk', '.GgLgLgGhh', '.d.....d..'], pal: { G: '#2f5a24', g: '#5f9a44', L: '#86c060', h: '#9cc27a', k: '#111111', d: '#3f6a2e' } },
   fish: { rows: ['.sss..t', 'swssstt', '.SSS..t'], pal: { s: '#a9cfe8', S: '#5f86b3', w: '#111111', t: '#7cc4ff' } },
   kingfisher: { rows: ['......', 'tbBbbk', '.oooo.', '...w..'], pal: { t: '#1f5fa0', b: '#2ea8e0', B: '#8ae6ff', k: '#2a2a2a', o: '#ff8c2a', w: '#2ea8e0' } },
   beaver: { rows: ['....bbb..', '...bbbkb.', 'TTbbbbbbn', 'TTbbbbbw.', '...d..d..'], pal: { b: '#7a5232', T: '#3b2a1c', k: '#111111', n: '#2a1a10', w: '#f2e6c8', d: '#4a3221' } },
@@ -857,9 +863,7 @@ const DSP = {
   crystals: { rows: ['..C..', 'c.Cc.', 'cCCcc', 'dCccd'], pal: { c: '#9b6bff', C: '#e2d2ff', d: '#5a3aa0' }, glow: '#b77dff' },
   shooting: { rows: ['.......w', '......wW', '....bww.', '..bb....', 'bb......'], pal: { w: '#ffffff', W: '#ffe28a', b: '#5f86b3' } },
   fireflies: { rows: ['.g.....', 'gyg..g.', '.g..gyg', '..g..g.', '.gyg...', '..g....'], pal: { y: '#d8ff5d', g: '#4a6a1e' } },
-  aurora: { rows: ['.....pp', '...ppgg', '.ppggtg', 'pggtgtg', 'gtgt.t.', 't.t....'], pal: { g: '#6fd6a0', t: '#5ee0e0', p: '#b77dff' } },
   bigmoon: { rows: ['.mmmm.', 'mmmMmm', 'mMmmmS', 'mmmmMS', 'mmmmSS', '.mSSS.'], pal: { m: '#e3ecf5', M: '#b9cadb', S: '#8ea5bd' } },
-  meteors: { rows: ['r...w', '.r.w.', '..y..'], pal: { r: '#ff7ad9', w: '#ffffff', y: '#ffd166' } },
   comet: { rows: ['......Ww', '...tttWW', 'tt......'], pal: { w: '#ffffff', W: '#bfe6ff', t: '#5f86b3' } },
   clouds: { rows: ['...cc...', '..cCCc.c', '.cCCCCcC', 'cCCCCCCc', '.cccccc.'], pal: { c: '#8aa0bb', C: '#c9d6e3' } },
   lanterns: { rows: ['.oo.....', 'oyyo..o.', 'oyyo.oyo', '.rr..oyo', '......r.'], pal: { o: '#ff9f43', y: '#ffe28a', r: '#c96a24' } },
@@ -877,6 +881,8 @@ DSP['scene-aurora'] = {
   pal: { a: SCENE_PAL.aurora.sky[0], b: SCENE_PAL.aurora.sky[3], p: '#c77dff', g: '#6ff0a8', t: '#5ee0e0', s: '#eafff8', T: SCENE_PAL.aurora.far2, w: SCENE_PAL.aurora.water[3], W: SCENE_PAL.aurora.water[1], v: SCENE_PAL.aurora.water[5] },
 };
 for (const sp of Object.values(DSP)) sp.u = Object.fromEntries(Object.entries(sp.pal).map(([k, v]) => [k, hexU32(v)]));
+const TURTLE_IN = { rows: ['...GGG....', '..GgLgG...', '.GgLgLgG..', '.d.....d..'], u: DSP.turtle.u }; // želva se schovanou hlavou
+const DF_UP = { rows: ['.w.w.', '.bbbb', '.w.w.'], u: DSP.dragonfly.u }; // vážka s křídly jinde
 const KF_UP = { rows: ['.w....', 'tbBbbk', '.oooo.'], u: DSP.kingfisher.u }; // ledňáček s křídlem nahoře
 function spPut(frame, g, sp, x, y, opts = {}) {
   const { W, H } = g;
@@ -929,7 +935,6 @@ function drawAurora(frame, g, now, big) {
 function drawSky(frame, g, sky, now) {
   if (!sky?.length) return;
   const { W } = g, has = (id) => sky.includes(id);
-  if (has('aurora') && !DC.aurora) drawAurora(frame, g, now, 0);
   if (has('bigmoon') && g.moon) {
     const mr = Math.round(g.moon.r * 1.8), mx = g.moon.x, my = Math.round(g.H * 0.15);
     for (let y = -mr - 2; y <= mr + 2; y++) for (let x = -mr - 2; x <= mr + 2; x++) {
@@ -989,7 +994,6 @@ function drawSky(frame, g, sky, now) {
     }
   }
   if (has('shooting')) streak(4300, 7, ['#ffffff']);
-  if (has('meteors')) { streak(1300, 11, ['#ff7ad9', '#ffd166', '#7cc4ff']); streak(1700, 23, ['#ffffff', '#b77dff']); }
 }
 // Zimní noc: drobné vločky padají pomalu a šikmo přes celý obraz.
 function drawSnow(frame, g, now) {
@@ -1008,7 +1012,8 @@ function drawDecos(frame, g, L, deco, now, yw, yd, leftEdge) {
   const topAt = (x) => (x >= 0 && x < W ? Math.min(top[x], g.y0) : g.y0);
   const right = L.x1 + 3;
   // Vlevo je rozbouřená voda s rozptýlením, vpravo za hrází klidná čistá voda jen pro hezké věci.
-  const R0 = right + 4, R1 = W - 2, calm = R1 - R0 >= 34; // je za hrází dost místa?
+  const turtleOn = (deco.critter || []).includes('turtle'), TW = DSP.turtle.rows[0].length;
+  const R0 = right + 4 + (turtleOn ? TW + 1 : 0), R1 = W - 2, calm = R1 - R0 >= 34; // je za hrází dost místa? (želva sedí hned za kůlem)
   const heronOn = (deco.critter || []).includes('heron');
   const calmEnd = R1 - (heronOn ? (DSP.heron.rows[0].length + 3) : 0);
   const pole = (x, yb, h) => { for (let k = 0; k < h; k++) { const Y = yb - k; if (x >= 0 && x < W && Y >= 0) frame[Y * W + x] = k === h - 1 ? DCU.rock[4] : hexU32('#6b4c32'); } };
@@ -1052,6 +1057,7 @@ function drawDecos(frame, g, L, deco, now, yw, yd, leftEdge) {
         if (X >= W || Y < 0) continue;
         let c = sp.u[row[rx]];
         if (deco.flag === 'flag-galaxy' && row[rx] === 'w' && ((tick + rx) % 4) > 1) c = sp.u.v;
+        if (deco.flag === 'flag-fire' && row[rx] === 'y' && ((tick + rx + ry) % 3) === 0) c = sp.u.o; // plameny se mihotají
         frame[Y * W + X] = c;
       }
     });
@@ -1131,6 +1137,18 @@ function drawDecos(frame, g, L, deco, now, yw, yd, leftEdge) {
         const r = Math.round((t0 - 1) * 8), cx = bx + 11; // kruhy na hladině po dopadu
         for (const dx of [-r, r]) { const xx = cx + dx; if (xx >= 0 && xx < W) frame[yb * W + xx] = DCU.water[1]; }
       }
+    } else if (id === 'dragonfly') {
+      // vážka poletuje nad kalnou vodou před hrází: chvíli visí, pak popoletí
+      const span = Math.max(8, leftEdge - w - 12), ph = now / 2600;
+      const x = Math.round(6 + (Math.sin(ph) * 0.5 + 0.5) * span + Math.sin(now / 410) * 1.5);
+      const y = Math.round(yw - 11 + Math.sin(now / 700) * 2);
+      spPut(frame, g, (tick % 2) ? DF_UP : sp, x, y, { flip: Math.cos(ph) < 0 });
+    } else if (id === 'turtle') {
+      // želva se vyhřívá na patě hráze u klidné vody vpravo (vlevo se u hráze hromadí rozptýlení); občas schová hlavu
+      const x = right + 2, y = yd - h + 1;
+      if (x + w >= W) continue;
+      const hide = (Math.floor(now / 5200) % 3) === 1;
+      spPut(frame, g, hide ? TURTLE_IN : sp, x, y, { under: yd });
     } else if (id === 'kingfisher') {
       // ledňáček občas přeletí nízko nad vodou zleva doprava
       const per = 15000, t0 = ((now + 4000) % per) / 3200;

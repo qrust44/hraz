@@ -14,6 +14,7 @@ Snímky obrazovky se ukládají do `tests/out/` (není v gitu).
 | keys | texty v EN a CS mají stejné klíče |
 | extension-flow | průvodce, brána, pauza, šťouchnutí, blok, popup, chyby v konzoli |
 | settings | Nastavení: rozcestník sekcí, volby v Pokročilém (připomínka na bráně, citáty, oznámení, klidné animace, okno v liště), rostoucí bonus za soustředění |
+| build-page | Stavba: plné řádky po šesti, zamčené kusy za „Zobrazit více“, náhled hráze, který jede s obrazovkou, stará záloha s odstraněnými dekoracemi |
 | overlay | překryv stránky po vypršení času (bez znovunačtení), volný limit, prodloužení, vlny dýchání |
 | calm, kept, reset | odměny za klidný čas a udržený blok, Postavit hráz znovu a vynulování |
 | share | sdílení: obrázky, okno, tlačítka na kartách, mobil |

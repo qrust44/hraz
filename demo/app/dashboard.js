@@ -32,6 +32,7 @@ function route() {
   if (!visible.some((p) => p.id === page)) page = 'prehled';
   $('nav').innerHTML = visible.map((p) => `<a href="#${p.id}" class="${p.id === page ? 'on' : ''}" style="--nc:${NAV_ICON[p.id]?.[0] || 'var(--blue2)'}">${navIcon(p.id)}<span>${t(`nav.${p.id}`)}</span></a>`).join('');
   document.querySelectorAll('[data-page]').forEach((el) => el.classList.toggle('hidden', el.dataset.page !== page));
+  document.querySelector('main').classList.toggle('wide', page === 'stavba'); // Stavba je širší kvůli náhledu hráze
   pxAll();
   if (toSupport) requestAnimationFrame(() => $('podporaSec').scrollIntoView({ block: 'start' }));
 }
@@ -332,7 +333,8 @@ function renderRewards() {
     if (seenBase == null) { const v = +localStorage.getItem(SEEN_KEY); seenBase = localStorage.getItem(SEEN_KEY) == null ? logs : v; }
     localStorage.setItem(SEEN_KEY, String(logs));
   }
-  const wk = `${seenBase}|${got}|${LANG}|${logs}|${dl}|${ach.map((x) => x.s.v).join(',')}|${JSON.stringify(state.config.settings.buildWoods ?? null)}|${JSON.stringify(state.config.settings.deco ?? null)}`;
+  const wk = `${seenBase}|${got}|${LANG}|${logs}|${dl}|${ach.map((x) => x.s.v).join(',')}|${JSON.stringify(state.config.settings.buildWoods ?? null)}|${JSON.stringify(state.config.settings.deco ?? null)}|${moreOpen.woods}|${moreOpen.decos}`;
+  renderBuildPreview(logs); // náhled i když se sbírka nepřekresluje (např. po přechodu na Stavbu)
   if ($('woods').dataset.k === wk) return;
   $('woods').dataset.k = wk;
 
@@ -368,9 +370,9 @@ function renderRewards() {
 
   $('woodCount').textContent = `${got} / ${WOODS.length}`;
   const using = new Set(buildWoods(state.config, logs).map((w) => w.id));
-  // zamčená dřeva: vidět jsou jen dvě nejbližší, zbytek po rozbalení
-  // všechna dřeva včetně zamčených: ať je vidět, co všechno se dá získat (nejvzácnější jen jako „???“)
-  $('woods').innerHTML = WOODS.map((w) => {
+  // odemčená dřeva jsou vidět vždy, ze zamčených jen bližší polovina (na celé řádky), zbytek po „Zobrazit více“
+  const woodsN = moreOpen.woods ? WOODS.length : collapsedCount(WOODS, logs);
+  $('woods').innerHTML = WOODS.slice(0, woodsN).map((w) => {
     const on = logs >= w.cost, prev = WOODS[WOODS.indexOf(w) - 1]?.cost || 0, nw = isNew(w.cost, logs);
     return `<div class="woodc pxbox ${on ? '' : 'locked'} ${w === nextWood ? 'next' : ''} ${nw ? 'fresh' : ''}" style="--rc:${RARITY[w.rar]}">${newBadge(w.cost, logs)}${woodImg(w, on, 72)}
       <div class="rar">${t('rarity')[w.rar]}</div><div class="nm">${woodLabel(w, logs)}</div>
@@ -379,6 +381,7 @@ function renderRewards() {
       <div class="small faint">${on ? t('d.woodFrom', w.cost) : t('d.woodLeft', w.cost - logs)}</div>
       ${on ? '' : `<div class="bar w"><i style="width:${Math.max(0, Math.min(1, (logs - prev) / (w.cost - prev))) * 100}%"></i></div>`}</div>`;
   }).join('');
+  moreButton('woodMoreRow', 'woods', WOODS.length - collapsedCount(WOODS, logs));
   document.querySelectorAll('[data-use]').forEach((b) => b.onclick = () => {
     const st = state.config.settings, cur = new Set(buildWoods(state.config, logs).map((w) => w.id));
     cur.has(b.dataset.use) ? cur.delete(b.dataset.use) : cur.add(b.dataset.use);
@@ -390,6 +393,33 @@ function renderRewards() {
   pxAll();
 }
 
+// Zamčené kusy: vidět je zhruba bližší polovina, doplněná na celé řádky po šesti (sedí i na 3 a 2 sloupce);
+// odemčené jsou vidět vždy. Zbytek ukáže tlačítko „Zobrazit více“.
+const moreOpen = { woods: false, decos: false };
+function collapsedCount(items, logs) {
+  const got = items.filter((x) => logs >= x.cost).length;
+  return Math.min(items.length, Math.ceil((got + Math.ceil((items.length - got) / 2)) / 6) * 6);
+}
+function moreButton(rowId, key, hidden) {
+  const row = $(rowId);
+  if (hidden <= 0) { row.innerHTML = ''; return; }
+  row.innerHTML = `<button class="sm" data-more="${key}">${moreOpen[key] ? t('d.showLess') : t('d.showMore', hidden)}</button>`;
+  row.querySelector('button').onclick = () => { moreOpen[key] = !moreOpen[key]; renderRewards(); };
+}
+// Náhled hráze vedle sbírky: jede s obrazovkou a hned ukáže vybraná dřeva a dekorace.
+let buildDam = null, buildKey = '';
+function renderBuildPreview(logs) {
+  const dl = damLogsShown(state.stats), lvl = levelInfo(dl);
+  $('buildPrevStage').textContent = `${lvl.index + 1}/${LEVELS.length} · ${lvl.name}`;
+  const key = JSON.stringify([state.config.settings.buildWoods ?? null, state.config.settings.deco ?? null]);
+  if (!buildDam && $('buildDam').clientWidth) { buildDam = mountDam($('buildDam'), dl, { p: 2, h: 250, cx: 0.6, key: 'hraz-dam-seen-build' }); buildKey = key; return; }
+  if (!buildDam) return;
+  buildDam.set(dl);
+  if (key !== buildKey) {
+    buildKey = key; buildDam.refresh();
+    const el = $('buildPrev'); el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); setTimeout(() => el.classList.remove('pulse'), 600);
+  }
+}
 // Dekorace: po skupinách (vlajka, světlo, zvířata, rostliny, obloha), u každé vzácnost a přepínač.
 function renderDecos(logs) {
   const ch = chosenDecos(state.config, logs);
@@ -398,7 +428,7 @@ function renderDecos(logs) {
   // všechny dekorace: zamčené jen jako silueta bez jména, nejvzácnější (mýtické) jen jako otazník
   $('decos').innerHTML = Object.keys(DECO_SLOTS).map((slot) => {
     const items = DECOS.filter((d) => d.slot === slot), one = DECO_SLOTS[slot] === 'one';
-    const shown = items, gotS = items.filter((d) => logs >= d.cost).length;
+    const shown = moreOpen.decos ? items : items.slice(0, collapsedCount(items, logs)), gotS = items.filter((d) => logs >= d.cost).length;
     return `<div class="dslot"><div class="label">${t('decoSlot')[slot]} <span class="faint">${gotS} / ${items.length} ${one ? t('d.pickOne') : t('d.pickMany')}</span></div><div class="woods">${shown.map((d) => {
       const on = logs >= d.cost, used = one ? ch[slot] === d.id : ch[slot].includes(d.id), prev = DECOS[DECOS.indexOf(d) - 1]?.cost || 0, nw = isNew(d.cost, logs);
       return `<div class="woodc pxbox ${on ? '' : 'locked'} ${nw ? 'fresh' : ''}" style="--rc:${RARITY[d.rar]}">${newBadge(d.cost, logs)}${decoImg(d.id, on, 72)}
@@ -409,6 +439,7 @@ function renderDecos(logs) {
         ${on ? '' : `<div class="bar w"><i style="width:${Math.max(0, Math.min(1, (logs - prev) / (d.cost - prev))) * 100}%"></i></div>`}</div>`;
     }).join('')}</div></div>`;
   }).join('');
+  moreButton('decoMoreRow', 'decos', Object.keys(DECO_SLOTS).reduce((a, slot) => { const it = DECOS.filter((d) => d.slot === slot); return a + it.length - collapsedCount(it, logs); }, 0));
   document.querySelectorAll('[data-deco]').forEach((b) => b.onclick = () => {
     const d = DECOS.find((x) => x.id === b.dataset.deco), st = state.config.settings, pick = st.deco ??= {};
     if (DECO_SLOTS[d.slot] === 'one') pick[d.slot] = ch[d.slot] === d.id ? 'none' : d.id;
