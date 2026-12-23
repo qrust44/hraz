@@ -79,7 +79,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   await sw.evaluate(async () => { const s = (await chrome.storage.local.get('stats')).stats; const c = (await chrome.storage.local.get('config')).config; s.days[dayKey()].usage[c.groups[1].id] = 45; await chrome.storage.local.set({ stats: s }); });
   const yt = await ctx.newPage();
   await yt.setViewportSize({ width: 1280, height: 800 });
-  await nav(yt, 'https://www.youtube.com/'); await sleep(1500);
+  await nav(yt, X('gate.html#https://www.youtube.com/')); await sleep(1500);   // the page Hraz redirects to, so no network is needed
   await yt.screenshot({ path: out + 'gate-limit.png' });
   await yt.click('#playBtn'); await sleep(300);
   await yt.evaluate(() => { const el = document.getElementById('game'); el.innerHTML = ''; GAME_IMPL.dots(el, () => {}, 2); pxSet(document.getElementById('gTitle'), t('gm.dots')); document.getElementById('gLead').textContent = t('gm.dots.d'); });
