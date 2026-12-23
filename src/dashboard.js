@@ -137,7 +137,7 @@ function renderOverview() {
     const isToday = i === 6;
     const bw = 3 * S + 2 * G;
     return `${f.focus ? col(cx - bw - 3, x.a, DIST) + col(cx + 3, x.b, FOC) : col(cx - bw / 2, x.a, FOC)}
-      <text x="${cx}" y="${H - 6}" text-anchor="middle" fill="${isToday ? '#dde8f3' : '#4a6481'}" font-family="Pixel" font-size="20">${isToday ? t('d.today') : t('days')[x.d.getDay()]}</text>`;
+      <text x="${cx}" y="${H - 6}" text-anchor="middle" fill="${isToday ? '#dde8f3' : '#6f86a3'}" font-family="Pixel" font-size="20">${isToday ? t('d.today') : t('days')[x.d.getDay()]}</text>`;
   }).join('');
   $('week').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" shape-rendering="crispEdges" role="img" aria-label="${t('d.week')}">${bars}</svg>`;
   $('legend').innerHTML = f.focus ? `<span><i style="background:${DIST}"></i>${t('d.legDist')}</span><span><i style="background:${FOC}"></i>${t('d.legFocus')}</span>` : `<span><i style="background:${FOC}"></i>${t('d.legDist')}</span>`;
@@ -155,7 +155,7 @@ function renderOverview() {
 }
 // Proč člověk chodí na rozptylující weby: důvody z brány (u stupně Pauza) za posledních N dní.
 let whyDays = 30;
-const WHY_COL = { message: '#5aa8ff', find: '#6fd6a0', rest: '#ffd166', bored: '#ff7a5c', skip: '#4a6481' };
+const WHY_COL = { message: '#5aa8ff', find: '#6fd6a0', rest: '#ffd166', bored: '#ff7a5c', skip: '#6f86a3' };
 function renderWhy() {
   const { stats, config } = state;
   const sum = {}, byG = {};

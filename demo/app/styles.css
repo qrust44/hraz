@@ -15,7 +15,7 @@
   --text: #dde8f3;
   --bone: #dde8f3;
   --muted: #7d97b3;
-  --faint: #4a6481;
+  --faint: #6f86a3;
   --blue: #2a78d6;
   --blue-hi: #3d8deb;
   --blue2: #7cc4ff;
@@ -42,6 +42,8 @@ p { margin: 0; }
 a { color: var(--blue2); }
 canvas.pxt { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
 .center .pxt { margin: 0 auto; }
+/* <main class="lm">: a landmark for screen readers that changes nothing in the layout */
+.lm { display: contents; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .label { font-size: 15px; color: var(--muted); }
@@ -74,9 +76,9 @@ button, .btn {
 button:hover, .btn:hover { --bc: var(--muted); }
 button:active, .btn:active { transform: translateY(1px); }
 button:disabled { opacity: .4; cursor: not-allowed; transform: none; }
-button.solid { background: var(--blue); color: #fff; --bc: #0d3d78;
+button.solid { background: #2468c2; color: #fff; --bc: #0d3d78;
   box-shadow: 0 -2px 0 0 var(--bc), 0 2px 0 0 var(--bc), -2px 0 0 0 var(--bc), 2px 0 0 0 var(--bc), inset 0 -4px 0 0 #1b5aa8, inset 0 2px 0 0 #6fb0ff; }
-button.solid:hover { background: var(--blue-hi); --bc: #0d3d78; }
+button.solid:hover { background: #2672cf; --bc: #0d3d78; }
 button.light { background: var(--bone); color: #04101e; --bc: #6f8aa6;
   box-shadow: 0 -2px 0 0 var(--bc), 0 2px 0 0 var(--bc), -2px 0 0 0 var(--bc), 2px 0 0 0 var(--bc), inset 0 -4px 0 0 #aebfd1, inset 0 2px 0 0 #fff; }
 button.text { box-shadow: none; background: none; padding: 6px 0; color: var(--muted); font-weight: 400; }

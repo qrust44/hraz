@@ -1,6 +1,6 @@
-# Hraz 1.0.11 – texty a obrázky do obchodů
+# Hraz 1.0.12 – texty a obrázky do obchodů
 
-Všechno v angličtině (obchody mají jen anglický zápis). Ověřeno proti kódu verze 1.0.11 (počty dřev a dekorací, minihry, oprávnění). Obrázky ve `store/en/` a `store/cs/` jsou nafocené z 1.0.11 (`store/tools/`).
+Všechno v angličtině (obchody mají jen anglický zápis). Ověřeno proti kódu verze 1.0.11 (1.0.12 mění jen kontrast barev) (počty dřev a dekorací, minihry, oprávnění). Obrázky ve `store/en/` a `store/cs/` jsou nafocené z 1.0.11 (`store/tools/`).
 
 ## Obrázky (složka `store/en/`)
 

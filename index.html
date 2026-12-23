@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://hraz.hrot.org/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="demo/app/icons/toolbar32.png">
-<link rel="stylesheet" href="demo/app/styles.css?v=a1d2acb6">
+<link rel="stylesheet" href="demo/app/styles.css?v=e33a8a52">
 <style>
   body { margin: 0; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
@@ -28,11 +28,11 @@
   .hero .lead { font-size: 20px; color: var(--muted); line-height: 1.55; margin: 0 0 28px; }
   .hero .dam { height: 340px; position: relative; box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line); overflow: hidden; }
   .damfig { margin: 0; }
-  .damfig figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--faint, #6f86a3); }
+  .damfig figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--faint); }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
   .cta a { text-decoration: none; }
   .cta .soon { opacity: .55; pointer-events: none; }
-  .note { margin-top: 14px; font-size: 14px; color: var(--faint, #6f86a3); }
+  .note { margin-top: 14px; font-size: 14px; color: var(--faint); }
   section { padding: 56px 0; border-top: 2px solid var(--line); }
   section h2 { font-size: 40px; margin: 0 0 10px; }
   section .sub { color: var(--muted); font-size: 18px; max-width: 760px; line-height: 1.55; margin: 0 0 30px; }
@@ -101,6 +101,7 @@
     <span class="seg sm langsw"><button data-l="en">EN</button><button data-l="cs">CS</button></span>
   </header>
 
+<main class="lm">
   <div class="hero">
     <div>
       <h1 data-t="h1"></h1>
@@ -134,6 +135,8 @@
     </div>
   </section>
 
+</main>
+
   <footer>
     <div class="credits"><a class="made" href="https://hrot.org/" target="_blank" rel="noopener"><span data-t="madeBy"></span> <img src="demo/app/icons/hrot-star.svg" width="17" height="23" alt=""> Hrot <span data-t="and"></span> Claude</a><button data-sup data-t="supBtn"></button></div>
     <span>© 2026 Hraz · <a href="privacy.html" data-t="privacy"></a> · <a href="https://hrot.org/contact.html" data-t="contact"></a> · <a href="demo/" data-t="demo"></a></span>
@@ -147,7 +150,7 @@
   <div class="coins" id="coins"></div>
 </dialog>
 
-<script src="demo/version.js?v=020d56d4"></script>
+<script src="demo/version.js?v=36b2146b"></script>
 <script>addEventListener("DOMContentLoaded",()=>{const v=document.getElementById("verN");if(v&&window.HRAZ_VERSION)v.textContent=HRAZ_VERSION;});</script>
 <script src="demo/app/i18n.js?v=55a95c29"></script>
 <script src="demo/app/shared.js?v=5dd76958"></script>

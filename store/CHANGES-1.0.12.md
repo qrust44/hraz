@@ -1,4 +1,6 @@
-# Hraz 1.0.11: co je nového (proti 1.0.10)
+# Hraz 1.0.12: co je nového (proti 1.0.10)
+
+1.0.11 se do obchodů nedostala, takže tady je všechno od 1.0.10. Nahraj rovnou 1.0.12 (`dist/hraz-chrome-1.0.12.zip`, `dist/hraz-firefox-1.0.12.zip`).
 
 Firefox Add-ons: anglickou část vlož do pole **Release notes**. Chrome Web Store poznámky k verzi nemá. Žádné nové oprávnění.
 
@@ -9,6 +11,7 @@ Firefox Add-ons: anglickou část vlož do pole **Release notes**. Chrome Web St
 - Settings are easier to find your way around: every section has its own coloured heading and frame, and a row of links at the top jumps straight to it.
 - New options, tucked away under Advanced so they do not get in the way: your own reminder on the stop page instead of a random quote, quotes on or off, a notification when focus ends on or off, and hiding the dam or today's numbers in the popup. Under Appearance there is also a new switch for calmer animations, which keeps the dam scene still.
 - A loaded backup is checked more strictly, so a damaged or foreign file cannot break the Sites or Settings pages.
+- Easier to read: the quieter grey-blue text and the blue buttons have more contrast, and screen readers find the main part of the popup straight away.
 
 ## Česky
 
@@ -17,3 +20,4 @@ Firefox Add-ons: anglickou část vlož do pole **Release notes**. Chrome Web St
 - Nastavení je přehlednější: každá sekce má vlastní barevný nadpis a rámeček a odkazy nahoře na ni rovnou skočí.
 - Nové volby, schované pod Pokročilé, ať nepřekážejí: vlastní připomínka na stránce zastavení místo náhodného citátu, vypnutí citátů, vypnutí oznámení na konci soustředění a skrytí hráze nebo dneška v okně v liště. Ve Vzhledu přibyl i přepínač klidnějších animací, se kterým scéna s hrází stojí.
 - Nahraná záloha se kontroluje přísněji, takže poškozený nebo cizí soubor nerozbije stránku Weby ani Nastavení.
+- Lépe se čte: tlumený šedomodrý text a modrá tlačítka mají větší kontrast a čtečka obrazovky v okně v liště hned najde hlavní část.
