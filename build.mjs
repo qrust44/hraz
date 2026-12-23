@@ -40,6 +40,13 @@ for (const f of readdirSync('demo/app').filter((x) => x.endsWith('.html'))) {
   writeFileSync(p, readFileSync(p, 'utf8').replace('<script src="i18n.js"></script>', '<script src="../shim.js"></script>\n  <script src="i18n.js"></script>'));
 }
 writeFileSync('demo/version.js', `var HRAZ_VERSION = '${base.version}';\n`);
+// version.json: hrot.org/projects.html reads it. A new version is dated today and marked as on its way to the stores;
+// once the stores have it, set "state" to "in-store" by hand (and the footer text "state" in index.html).
+{
+  let vj = {}; try { vj = JSON.parse(readFileSync('version.json', 'utf8')); } catch {}
+  if (vj.version !== base.version) Object.assign(vj, { version: base.version, state: 'store-pending', updated: new Date().toISOString().slice(0, 10) });
+  writeFileSync('version.json', JSON.stringify({ name: 'Hraz', url: 'https://hraz.hrot.org/', code: 'https://github.com/qrust44/hraz', ...vj }, null, 2) + '\n');
+}
 // Web: ke skriptům a stylům otisk obsahu (?v=…), aby prohlížeč po nasazení nevzal starou verzi z mezipaměti
 // (nová stránka se starým shared.js = stránka spadne a nic se nevykreslí).
 const stamp = (page) => {
