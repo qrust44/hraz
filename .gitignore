@@ -2,3 +2,10 @@ dist/chrome/
 dist/firefox/
 tests/out/
 store/tools/work/
+
+# screenshots the tests leave in the root
+/fd.png
+/fl.png
+/fp.png
+/land-*.png
+/lang.png
