@@ -2,9 +2,12 @@
    Data jsou v localStorage, „pozadí“ běží v hlavní stránce ukázky (index.html). */
 (() => {
   const P = 'hraz-demo:';
-  const isTop = window === window.top;
+  // Nejvyšší okno z hraz.hrot.org. Ukázka může být vložená i na jiné stránce (hrot.org/web-development.html),
+  // a tam je window.top cizí web, na který se sahat nesmí.
+  const ROOT = (() => { let w = window; try { while (w.parent !== w && w.parent.location.origin === location.origin) w = w.parent; } catch (e) {} return w; })();
+  const isTop = window === ROOT;
   const APPDIR = isTop ? new URL('app/', location.href).href : new URL('.', location.href).href;
-  const hub = () => window.top.__hrazHub;
+  const hub = () => ROOT.__hrazHub;
   const listeners = [];
   const read = (k) => { const v = localStorage.getItem(P + k); return v == null ? undefined : JSON.parse(v); };
   const fire = (changes) => setTimeout(() => listeners.forEach((fn) => { try { fn(changes, 'local'); } catch (e) { console.error(e); } }), 0);
