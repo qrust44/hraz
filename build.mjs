@@ -37,7 +37,7 @@ cpSync('src', 'demo/app', { recursive: true });
 rmSync('demo/app/_locales', { recursive: true, force: true });
 for (const f of readdirSync('demo/app').filter((x) => x.endsWith('.html'))) {
   const p = `demo/app/${f}`;
-  writeFileSync(p, readFileSync(p, 'utf8').replace('<script src="i18n.js"></script>', '<script src="../shim.js"></script>\n  <script src="i18n.js"></script>'));
+  writeFileSync(p, readFileSync(p, 'utf8').replace('<script src="i18n.js"></script>', '<script src="../version.js"></script>\n  <script src="../shim.js"></script>\n  <script src="i18n.js"></script>'));
 }
 writeFileSync('demo/version.js', `var HRAZ_VERSION = '${base.version}';\n`);
 // version.json: hrot.org/projects.html reads it. A new version is dated today and marked as on its way to the stores;

@@ -12,6 +12,7 @@ Firefox Add-ons: anglickou část vlož do pole **Release notes**. Chrome Web St
 - New options, tucked away under Advanced so they do not get in the way: your own reminder on the stop page instead of a random quote, quotes on or off, a notification when focus ends on or off, and hiding the dam or today's numbers in the popup. Under Appearance there is also a new switch for calmer animations, which keeps the dam scene still.
 - A loaded backup is checked more strictly, so a damaged or foreign file cannot break the Sites or Settings pages.
 - Easier to read: the quieter grey-blue text and the blue buttons have more contrast, and screen readers find the main part of the popup straight away.
+- The current version is shown at the bottom of the Hraz pages (Overview, Sites, The dam, Settings).
 
 ## Česky
 
@@ -21,3 +22,4 @@ Firefox Add-ons: anglickou část vlož do pole **Release notes**. Chrome Web St
 - Nové volby, schované pod Pokročilé, ať nepřekážejí: vlastní připomínka na stránce zastavení místo náhodného citátu, vypnutí citátů, vypnutí oznámení na konci soustředění a skrytí hráze nebo dneška v okně v liště. Ve Vzhledu přibyl i přepínač klidnějších animací, se kterým scéna s hrází stojí.
 - Nahraná záloha se kontroluje přísněji, takže poškozený nebo cizí soubor nerozbije stránku Weby ani Nastavení.
 - Lépe se čte: tlumený šedomodrý text a modrá tlačítka mají větší kontrast a čtečka obrazovky v okně v liště hned najde hlavní část.
+- Aktuální verze je vidět dole na stránkách Hrazu (Přehled, Weby, Stavba, Nastavení).

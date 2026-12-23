@@ -59,6 +59,7 @@ async function render() {
   renderGroups();
   renderRewards();
   renderSettings();
+  renderVersion();
   pxAll();
 }
 async function renderLight() {
@@ -430,6 +431,7 @@ function medalSvg(tier) {
 window.addEventListener('hashchange', () => state && renderLight());
 
 /* ---------- Nastavení ---------- */
+function renderVersion() { $('appVer').textContent = t('d.ver', api.runtime.getManifest().version); }
 function renderSettings() {
   const cfg = state.config, f = cfg.features, st = cfg.settings;
   const dis = locked ? 'disabled' : '';

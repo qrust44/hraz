@@ -37,6 +37,7 @@
     storage,
     runtime: {
       getURL: (p) => APPDIR + p,
+      getManifest: () => ({ version: globalThis.HRAZ_VERSION || '' }),
       sendMessage: (msg) => hub().message(msg),
       onMessage: ev('msgListeners'),
       onInstalled: ev('installed'),
