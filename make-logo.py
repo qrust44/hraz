@@ -1,4 +1,4 @@
-# Vyrobí ikony Hráze: písmeno H ze dvou klád a příčky na modrém čtverci (kreslené ručně na mřížce 16×16).
+# Vyrobí ikony Hrazu: písmeno H ze dvou klád a příčky na modrém čtverci (kreslené ručně na mřížce 16×16).
 # python3 make-logo.py src  (potřebuje Pillow)
 # Do lišty prohlížeče toolbar16/32/48, pro obchody a stránku rozšíření icon48 a icon128
 # (128 = 96 px kresby + 16 px průhledný okraj, jak radí Chrome Web Store).

@@ -57,11 +57,18 @@
   .two .pxbox { padding: 24px; }
   .two h3 { font-size: 26px; margin: 0 0 10px; }
   .two p { color: var(--muted); line-height: 1.6; margin: 0 0 16px; }
-  footer { border-top: 2px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+  /* footer: authors left, support in the middle, version and code right; anything else on a line below */
+  footer { border-top: 2px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 14px 20px; }
+  footer .credits { display: contents; }
+  footer .made { justify-self: start; }
+  footer .ver { justify-self: end; text-align: right; }
+  footer .ver a { white-space: nowrap; }
+  footer .fx { grid-column: 1 / -1; font-size: 13px; }
+  @media (max-width: 720px) { footer { grid-template-columns: minmax(0,1fr); } footer > *, footer [data-sup], footer .ver { justify-self: start; text-align: left; } }
   footer a { color: var(--muted); }
   .langsw button { padding: 6px 12px; }
   footer { align-items: center; }
-  .ver { flex-basis: 100%; font-size: 13px; }
+  .ver { font-size: 13px; }
   .ver .st { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 5px; vertical-align: 1px; }
   .credits { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
   .made { display: inline-flex; align-items: center; gap: 0 5px; color: var(--muted); text-decoration: none; }
@@ -139,8 +146,8 @@
 
   <footer>
     <div class="credits"><a class="made" href="https://hrot.org/" target="_blank" rel="noopener"><span data-t="madeBy"></span> <img src="demo/app/icons/hrot-star.svg" width="17" height="23" alt=""> Hrot <span data-t="and"></span> Claude</a><button data-sup data-t="supBtn"></button></div>
-    <span>© 2026 Hraz · <a href="privacy.html" data-t="privacy"></a> · <a href="https://hrot.org/contact.html" data-t="contact"></a> · <a href="demo/" data-t="demo"></a></span>
     <span class="ver"><span data-t="verL"></span> <span id="verN"></span> · <i class="st"></i><span data-t="state"></span> · <a href="https://github.com/qrust44/hraz" target="_blank" rel="noopener" data-t="srcGh"></a></span>
+    <span class="fx">© 2026 Hraz · <a href="privacy.html" data-t="privacy"></a> · <a href="https://hrot.org/contact.html" data-t="contact"></a> · <a href="demo/" data-t="demo"></a></span>
   </footer>
 </div>
 
