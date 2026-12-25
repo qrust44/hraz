@@ -65,7 +65,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   // 3) stavba: dřeva a dekorace
   await d.goto(X('dashboard.html#stavba')); await sleep(2500);
   await d.screenshot({ path: out + 'build-top.png' });
-  await d.evaluate(() => { const el = document.querySelectorAll('#woods .woodc')[10]; el.scrollIntoView({ block: 'start' }); scrollBy(0, -20); }); await sleep(700);
+  await d.evaluate(() => { const el = document.querySelectorAll('#woods .woodc')[16]; el.scrollIntoView({ block: 'start' }); scrollBy(0, -20); }); await sleep(700);
   await d.screenshot({ path: out + 'build-woods.png' });
   await d.evaluate(() => { const el = document.getElementById('decos'); el.scrollIntoView({ block: 'start' }); scrollBy(0, -60); }); await sleep(700);
   await d.screenshot({ path: out + 'build-decos.png' });
