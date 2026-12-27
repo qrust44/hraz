@@ -51,3 +51,7 @@ Stránka, ukázka a zásady běží na **https://hraz.hrot.org/** (GitHub Pages 
 - Ikony: `python3 make-logo.py src` (potřebuje Pillow). Všude stejné H ze dvou klád a příčky, kreslené na mřížce 16×16: do lišty (`toolbar16/32/48`) i do obchodů (`icon48`, `icon128` = 96 px kresby + 16 px okraj).
 - Verze: `version` v `manifest.base.json`.
 - Testy: `node tests/run.cjs` (Playwright, sestaví rozšíření a projde rozšíření, web i ukázku). Popis v `tests/README.md`.
+
+## Licence
+Vlastní kód, texty a obrázky: [MIT](LICENSE), © Hrot. Cizí části mají dál svou licenci:
+- písma v `src/fonts/` a `demo/app/fonts/`: SIL OFL
