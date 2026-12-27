@@ -1,3 +1,4 @@
+import vm from 'node:vm';
 // Sestaví rozšíření pro Chrome (a Edge, Operu, Brave) i Firefox do složky dist/ a zabalí je do .zip.
 import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -45,6 +46,10 @@ writeFileSync('demo/version.js', `var HRAZ_VERSION = '${base.version}';\n`);
 {
   let vj = {}; try { vj = JSON.parse(readFileSync('version.json', 'utf8')); } catch {}
   if (vj.version !== base.version) Object.assign(vj, { version: base.version, state: 'store-pending', updated: new Date().toISOString().slice(0, 10) });
+  // facts: the numbers hrot.org writes about Hraz, counted from the code so they never go stale
+  { const ctx = { window: {}, self: {}, console, navigator: {} }; vm.createContext(ctx);
+    vm.runInContext(readFileSync('src/shared.js', 'utf8') + ';this.__f = { woods: WOODS.length, decorations: DECOS.length, stages: LEVELS.length };', ctx);
+    vj.facts = ctx.__f; }
   writeFileSync('version.json', JSON.stringify({ name: 'Hraz', url: 'https://hraz.hrot.org/', code: 'https://github.com/qrust44/hraz', ...vj }, null, 2) + '\n');
 }
 // Web: ke skriptům a stylům otisk obsahu (?v=…), aby prohlížeč po nasazení nevzal starou verzi z mezipaměti

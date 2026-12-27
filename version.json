@@ -4,5 +4,10 @@
   "code": "https://github.com/qrust44/hraz",
   "version": "1.0.13",
   "state": "store-pending",
-  "updated": "2026-12-23"
+  "updated": "2026-12-23",
+  "facts": {
+    "woods": 24,
+    "decorations": 48,
+    "stages": 7
+  }
 }

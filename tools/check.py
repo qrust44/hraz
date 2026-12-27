@@ -3,6 +3,7 @@
   - verze sedí všude: v aplikaci, v offline kopii (sw.js) a ve version.json, ze kterého čte hrot.org/projects.html
   - version.json má platný stav a datum
   - offline kopie (CORE v sw.js) a odkazy v index.html míří jen na soubory, které existují
+  - čísla ve version.json (facts: dřeva, dekorace, fáze hráze), která píše hrot.org, sedí s kódem
   - jediná Bitcoin adresa je ta z CLAUDE.md"""
 import json, os, re, subprocess, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -18,6 +19,14 @@ for path, rx in SOURCES:
     m = re.search(rx, read(path))
     if not m: bad(f"{path}: verze nenalezena"); continue
     if m.group(1) != vj["version"]: bad(f"{path} má verzi {m.group(1)}, ale version.json {vj['version']}")
+
+# čísla, která hrot.org píše o Hrazu (facts ve version.json, zapisuje je build.mjs), musí sedět s kódem
+try:
+    have = json.loads(subprocess.run(["node", "-e", "const vm=require('vm'),fs=require('fs');const c={window:{},self:{},console,navigator:{}};vm.createContext(c);"
+        "vm.runInContext(fs.readFileSync('src/shared.js','utf8')+';this.f=JSON.stringify({woods:WOODS.length,decorations:DECOS.length,stages:LEVELS.length})',c);console.log(c.f)"],
+        capture_output=True, text=True, check=True).stdout)
+    if vj.get("facts") != have: bad(f"version.json: facts jsou {vj.get('facts')}, ale v kódu {have} (spusť node build.mjs)")
+except Exception as e: bad(f"nepodařilo se spočítat dřeva a dekorace (node): {e}")
 
 if os.path.exists("sw.js"):
     s = read("sw.js")
