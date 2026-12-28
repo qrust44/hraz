@@ -59,12 +59,19 @@ function siteCatalog() {
   return Object.entries(SITE_CATALOG).map(([id, c]) => ({ id, name: t(`cat.${id}`), sites: [...(c.all || []), ...(c[LANG] || c.en || [])] }));
 }
 
+// Jazyk při prvním spuštění: čeština, když je prohlížeč česky, jinak angličtina. Pak platí, co si člověk vybere.
+function browserLang() {
+  let l = '';
+  try { l = globalThis.chrome?.i18n?.getUILanguage?.() || globalThis.browser?.i18n?.getUILanguage?.() || ''; } catch { /* nic */ }
+  l = String(l || globalThis.navigator?.language || 'en').toLowerCase();
+  return l.startsWith('cs') ? 'cs' : 'en';
+}
 var DEFAULT_CONFIG = {
   onboarded: false,
   features: { friction: true, limits: true, block: true, focus: true, schedules: false, rewards: true },
   groups: [],
   schedules: [],
-  settings: { lang: 'en', focusRange: 'normal', extendMaxMin: 15, breakMinutes: 5, breaksPerSession: 2, dailyGoal: 60, breathBase: 5, breathStep: 3, breathMax: 30, notify: true, quotes: true, gateMsg: '', calmAnim: false, popDam: true, popStats: true },
+  settings: { lang: browserLang(), season: true, focusRange: 'normal', extendMaxMin: 15, breakMinutes: 5, breaksPerSession: 2, dailyGoal: 60, breathBase: 5, breathStep: 3, breathMax: 30, notify: true, quotes: true, gateMsg: '', calmAnim: false, popDam: true, popStats: true },
 };
 var DEFAULT_STATS = { days: {}, stars: 0, sessionsDone: 0, longest: 0 };
 
@@ -99,7 +106,7 @@ function cleanConfig(raw) {
     extendMaxMin: Math.round(num(st.extendMaxMin, 0, 240, D.settings.extendMaxMin)), breakMinutes: Math.round(num(st.breakMinutes, 1, 60, D.settings.breakMinutes)),
     breaksPerSession: Math.round(num(st.breaksPerSession, 0, 20, D.settings.breaksPerSession)), dailyGoal: Math.round(num(st.dailyGoal, 10, 900, D.settings.dailyGoal)),
     breathBase: num(st.breathBase, 0, 60, D.settings.breathBase), breathStep: num(st.breathStep, 0, 30, D.settings.breathStep), breathMax: num(st.breathMax, 1, 120, D.settings.breathMax),
-    notify: st.notify !== false, quotes: st.quotes !== false, popDam: st.popDam !== false, popStats: st.popStats !== false, calmAnim: st.calmAnim === true,
+    notify: st.notify !== false, quotes: st.quotes !== false, popDam: st.popDam !== false, popStats: st.popStats !== false, calmAnim: st.calmAnim === true, season: st.season !== false,
     gateMsg: typeof st.gateMsg === 'string' ? st.gateMsg.replace(/\s+/g, ' ').trim().slice(0, 160) : '',
   };
   if (settings.boost !== 4) delete settings.boost;

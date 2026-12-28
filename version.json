@@ -2,9 +2,9 @@
   "name": "Hraz",
   "url": "https://hraz.hrot.org/",
   "code": "https://github.com/qrust44/hraz",
-  "version": "1.0.13",
-  "state": "in-store",
-  "updated": "2026-12-23",
+  "version": "1.0.14",
+  "state": "store-pending",
+  "updated": "2026-12-28",
   "facts": {
     "woods": 24,
     "decorations": 48,

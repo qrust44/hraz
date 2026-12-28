@@ -274,6 +274,9 @@ function usePal(id) {
   return P;
 }
 usePal('night');
+// Roční období podle data (severní polokoule). Mění jen výchozí noc; odemčená prostředí zůstávají, jak jsou.
+function seasonNow(d = new Date()) { const m = d.getMonth(); return m === 11 || m < 2 ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn'; }
+const SEASON_TREES = { autumn: ['#3b1a0c', '#4c2410', '#2d1709', '#55300f'], spring: ['#0b2219', '#0d281c'], summer: ['#06201a', '#082619'] };
 const sceneOf = (deco) => (deco?.scene ? deco.scene.replace(/^scene-/, '') : 'night');
 
 // Rozptýlení, která hráz zadržuje: ikonky notifikací plovoucí ve vodě nad hrází.
@@ -458,6 +461,7 @@ function damBackground(g) {
   trees(g.horizon, DCU.far, 4, Math.max(6, H * 0.16), 4);
   trees(g.horizon + 2, DCU.far2, 6, Math.max(8, H * 0.22), 6);
   for (let y = g.horizon; y < g.y0; y++) for (let x = 0; x < W; x++) buf[y * W + x] = y < g.horizon + 2 ? DCU.far2 : DCU.bank;
+  if (g.season) seasonBackground(buf, g, r);
   // dno s oblázky
   for (let y = g.y0; y < H; y++) for (let x = 0; x < W; x++) {
     const n = hash2(x, y);
@@ -583,7 +587,8 @@ function mountDam(host, logs, opts = {}) {
     const { W, H } = g;
     const deco = opts.deco || (typeof chosenDecos === 'function' ? chosenDecos(DAM_CFG, target) : null);
     const scene = usePal(sceneOf(deco)).id;
-    if (!bg || g.scene !== scene) { bg = damBackground(g); g.scene = scene; }
+    const season = scene === 'night' && DAM_CFG?.settings?.season !== false ? opts.season || seasonNow() : '';
+    if (!bg || g.scene !== scene || g.season !== season) { g.season = season; bg = damBackground(g); g.scene = scene; }
     // klacky, které už dopadly
     while (queue.length && now >= queue[0].start + 380) {
       const q = queue.shift();
@@ -688,6 +693,7 @@ function mountDam(host, logs, opts = {}) {
     if (!layer.empty) drawDecos(frame, g, layer, deco, now, yw, yd, leftEdge);
     if (!opts.calm) drawFloaters(now, yw, yd, damTop, leftEdge);
     if (DC.snow) drawSnow(frame, g, now);
+    else if (g.season) drawSeason(frame, g, now);
     // padající klacky
     for (const q of queue) {
       if (now < q.start) break;
@@ -994,6 +1000,58 @@ function drawSky(frame, g, sky, now) {
     }
   }
   if (has('shooting')) streak(4300, 7, ['#ffffff']);
+}
+// Roční období na pozadí: v zimě sníh na špičkách stromů a na břehu, na podzim rezavé modříny,
+// na jaře a v létě zelenější les a na jaře tu a tam rozkvetlý strom.
+function seasonBackground(buf, g, r) {
+  const { W, H } = g, isTree = (c) => c === DCU.far || c === DCU.far2, top = Math.max(0, g.horizon - Math.ceil(H * 0.24));
+  if (g.season === 'winter') {
+    const snow = hexU32('#9db1c7'), snow2 = hexU32('#64788f'), body = hexU32('#0d1a2b'), body2 = hexU32('#15263b');
+    for (let x = 0; x < W; x++) {
+      let first = true;
+      for (let y = top; y < g.horizon + 2; y++) {
+        const c = buf[y * W + x]; if (!isTree(c)) { first = true; continue; }
+        if (first && hash2(x, 1) < 0.7) buf[y * W + x] = snow; else if (hash2(x, y) < 0.12) buf[y * W + x] = snow2; else buf[y * W + x] = c === DCU.far2 ? body2 : body; first = false;
+      }
+    }
+    for (let y = g.horizon; y < Math.min(g.y0, g.horizon + 3); y++) for (let x = 0; x < W; x++) if (hash2(x, y + 5) < (y === g.horizon ? 0.9 : 0.45)) buf[y * W + x] = y === g.horizon ? snow2 : snow;
+    return;
+  }
+  const pal = SEASON_TREES[g.season].map(hexU32), bloom = g.season === 'spring' ? [hexU32('#d79bbd'), hexU32('#f1c6da')] : null;
+  for (let x = 0; x < W; x++) {
+    const tint = pal[Math.floor(hash2(Math.floor(x / 5), 9) * pal.length)], bl = bloom && hash2(Math.floor(x / 6), 13) < 0.1;
+    for (let y = top; y < g.horizon + 2; y++) {
+      const i = y * W + x; if (buf[i] !== DCU.far2 && !(g.season === 'autumn' && buf[i] === DCU.far && hash2(x, 3) < 0.35)) continue;
+      buf[i] = bl && hash2(x, y) < 0.3 ? bloom[hash2(y, x) < 0.5 ? 0 : 1] : tint;
+    }
+  }
+  void r;
+}
+// Částice podle ročního období: v zimě sníh, na podzim padající listí, na jaře okvětní lístky, v létě světlušky.
+function drawSeason(frame, g, now) {
+  const { W, H } = g;
+  if (g.season === 'winter') return drawSnow(frame, g, now);
+  if (g.season === 'summer') {
+    const n = Math.max(4, Math.round(W / 14)), c = [255, 236, 120];
+    for (let i = 0; i < n; i++) {
+      const on = Math.sin(now / (500 + hash2(i, 3) * 700) + i * 2.1); if (on < 0.2) continue;
+      const X = Math.floor((hash2(i, 5) * W + Math.sin(now / 2300 + i) * 6 + W) % W), Y = Math.floor(g.horizon - 4 + hash2(i, 7) * (g.y0 - g.horizon) * 0.8 + Math.cos(now / 1900 + i) * 3);
+      if (Y < 0 || Y >= H) continue;
+      blendPx(frame, W, X, Y, c, Math.min(1, on));
+      if (on > 0.7) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) blendPx(frame, W, X + dx, Y + dy, c, 0.25);
+    }
+    return;
+  }
+  const cols = g.season === 'autumn' ? [[214, 106, 40], [232, 160, 52], [170, 60, 34]] : [[241, 190, 214], [255, 226, 238]];
+  const n = Math.round(W * H / (g.season === 'autumn' ? 700 : 1100));
+  for (let i = 0; i < n; i++) {
+    const sp = 0.004 + hash2(i, 51) * 0.005;
+    const Y = Math.floor((hash2(i, 53) * H + now * sp) % H);
+    const X = Math.floor((hash2(i, 57) * W + now * sp * 0.6 + Math.sin(now / 700 + i * 1.7) * 3 + W) % W);
+    const c = cols[i % cols.length];
+    blendPx(frame, W, X, Y, c, 0.9);
+    if (hash2(i, 59) > 0.5 && X + 1 < W) blendPx(frame, W, X + (Math.sin(now / 300 + i) > 0 ? 1 : -1), Y, c, 0.6);
+  }
 }
 // Zimní noc: drobné vločky padají pomalu a šikmo přes celý obraz.
 function drawSnow(frame, g, now) {

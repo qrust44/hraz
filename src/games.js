@@ -1,7 +1,7 @@
 /* Minihry na prodloužení limitu. Každá zabere do půl minuty: není to žádná dřina,
    ale ani jedno kliknutí. Čím víc her ten den, tím jsou těžší (lv 0–6): delší řady,
    větší čísla, víc teček. Po dohrání (nebo po 30 s) si člověk vybere, kolik minut přidat. */
-const GAMES = ['math', 'avg', 'dots', 'seq', 'memory', 'odd', 'sort', 'reverse', 'color'];
+const GAMES = ['math', 'avg', 'dots', 'seq', 'memory', 'odd', 'sort', 'reverse', 'color', 'pairs', 'count', 'bigger'];
 
 function gRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 function gShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -14,7 +14,7 @@ function answerRounds(el, rounds, make, onDone, type = 'number') {
     if (r === rounds) return onDone();
     cur = make(r);
     el.innerHTML = `${rounds > 1 ? `<div class="label">${r + 1} / ${rounds}</div>` : ''}
-      <div class="ph gq" data-nowrap>${cur.q}</div>
+      ${cur.pre || ''}<div class="ph gq" data-nowrap>${cur.q}</div>
       <form class="row gap8 gform"><input type="text" inputmode="${type === 'number' ? 'numeric' : 'text'}" autocomplete="off" class="grow" id="gAns"><button class="solid">OK</button></form>`;
     pxAll(el);
     const inp = el.querySelector('#gAns');
@@ -149,6 +149,49 @@ const GAME_IMPL = {
         <div class="gcol">${gShuffle([...ids]).map((id) => `<button data-c="${id}">${names[id]}</button>`).join('')}</div>`;
       pxAll(el);
       el.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { if (b.dataset.c === ink) { r++; next(); } else gShake(b); });
+    };
+    next();
+  },
+  // pexeso: otoč dvě karty, stejné zůstanou otočené
+  pairs(el, done, lv = 0) {
+    const SYM = ['★', '♣', '◆', '♠', '▲', '●', '■', '♥', '✚', '◐'], n = 4 + Math.min(4, Math.ceil(lv / 2));
+    const cards = gShuffle([...gShuffle([...SYM]).slice(0, n)].flatMap((s) => [s, s]));
+    let open = [], got = 0, busy = false;
+    el.innerHTML = `<div class="gpairs">${cards.map((s, i) => `<button data-i="${i}" aria-label="?">?</button>`).join('')}</div>`;
+    el.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => {
+      if (busy || b.classList.contains('on') || open.includes(b)) return;
+      b.textContent = cards[+b.dataset.i]; b.setAttribute('aria-label', cards[+b.dataset.i]); b.classList.add('up'); open.push(b);
+      if (open.length < 2) return;
+      const [x, y] = open;
+      if (x.textContent === y.textContent) { x.classList.add('on'); y.classList.add('on'); open = []; if (++got === n) setTimeout(done, 300); return; }
+      busy = true;
+      setTimeout(() => { for (const z of [x, y]) { z.textContent = '?'; z.setAttribute('aria-label', '?'); z.classList.remove('up'); } open = []; busy = false; }, 650);
+    });
+  },
+  // kolikrát je v mřížce daný znak
+  count(el, done, lv = 0) {
+    const SYM = ['★', '●', '▲', '■', '◆'];
+    answerRounds(el, 2, () => {
+      const pool = SYM.slice(0, 3 + Math.min(2, Math.floor(lv / 2))), want = pool[gRand(0, pool.length - 1)], N = 24 + lv * 4;
+      const grid = Array.from({ length: N }, () => pool[gRand(0, pool.length - 1)]), a = grid.filter((s) => s === want).length;
+      return { pre: `<div class="gcnt"><b>${want}</b><span>${grid.join(' ')}</span></div>`, q: '?', a };
+    }, done);
+  },
+  // které číslo je větší: klikni na větší ze dvou výrazů
+  bigger(el, done, lv = 0) {
+    const R = 4 + (lv >= 3 ? 1 : 0);
+    let r = 0;
+    const expr = () => {
+      const k = gRand(0, lv >= 2 ? 2 : 1);
+      if (k === 0) { const a = gRand(6, 40 + lv * 10), b = gRand(6, 40 + lv * 10); return [`${a} + ${b}`, a + b]; }
+      if (k === 1) { const a = gRand(3, 12 + lv), b = gRand(3, 9 + lv); return [`${a} × ${b}`, a * b]; }
+      const a = gRand(60, 150 + lv * 20), b = gRand(5, 50); return [`${a} − ${b}`, a - b];
+    };
+    const next = () => {
+      if (r === R) return done();
+      let x, y; do { x = expr(); y = expr(); } while (x[1] === y[1]);
+      el.innerHTML = `<div class="label">${r + 1} / ${R}</div><div class="gbig">${[x, y].map((e, i) => `<button data-b="${e[1] > (i ? x : y)[1] ? 1 : 0}">${e[0]}</button>`).join('')}</div>`;
+      el.querySelectorAll('[data-b]').forEach((b) => b.onclick = () => { if (b.dataset.b === '1') { r++; next(); } else gShake(b); });
     };
     next();
   },

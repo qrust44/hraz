@@ -498,7 +498,7 @@ function renderSettings() {
   flag('setCalm', 'calmAnim', () => { // hráz v Přehledu se hned znovu postaví podle volby
     document.documentElement.toggleAttribute('data-calm', st.calmAnim);
     if (heroDam) { heroDam = null; $('hero').replaceChildren(); }
-  }); flag('setPopDam', 'popDam'); flag('setPopStats', 'popStats');
+  }); flag('setSeason', 'season', () => { if (heroDam) { heroDam = null; $('hero').replaceChildren(); } }); flag('setPopDam', 'popDam'); flag('setPopStats', 'popStats');
   const gm = $('setGateMsg');
   if (document.activeElement !== gm) gm.value = st.gateMsg || '';
   gm.disabled = locked;

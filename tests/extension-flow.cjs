@@ -76,12 +76,12 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   console.log('limit reached view title:', await yt.textContent('h1'));
   // minihra za prodloužení
   await yt.click('#playBtn'); await sleep(700); await yt.screenshot({ path: out + 'g-game.png' });
-  for (const id of ['math', 'avg', 'dots', 'seq', 'memory', 'odd', 'sort', 'reverse', 'color']) {
+  for (const id of ['math', 'avg', 'dots', 'seq', 'memory', 'odd', 'sort', 'reverse', 'color', 'pairs', 'count', 'bigger']) {
     await yt.evaluate((id) => { const el = document.getElementById('game'); el.innerHTML = ''; GAME_IMPL[id](el, () => { document.title = 'won-' + id; }); pxSet(document.getElementById('gTitle'), t('gm.' + id)); document.getElementById('gLead').textContent = t('gm.' + id + '.d'); }, id);
     await sleep(400); await yt.screenshot({ path: out + `game-${id}.png` });
   }
   // těžší úroveň (5. hra dne)
-  for (const id of ['math', 'dots', 'sort', 'color']) {
+  for (const id of ['math', 'dots', 'sort', 'color', 'pairs', 'count']) {
     await yt.evaluate((id) => { const el = document.getElementById('game'); el.innerHTML = ''; GAME_IMPL[id](el, () => {}, 5); }, id);
     await sleep(300); await yt.screenshot({ path: out + `game-${id}-lv5.png` });
   }
