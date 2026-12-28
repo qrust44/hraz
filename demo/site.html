@@ -14,10 +14,11 @@
 </style>
 </head>
 <body>
-  <div id="c"></div>
+  <main id="c"></main>
   <script>
     const host = decodeURIComponent(location.hash.slice(1));
     const cs = (navigator.language || '').startsWith('cs') || localStorage.getItem('hraz-demo:config')?.includes('"lang":"cs"');
+    document.documentElement.lang = cs ? 'cs' : 'en';
     document.getElementById('c').innerHTML = host
       ? `<div class="label">${cs ? 'Ukázková stránka (skutečné weby se v ukázce otevřít nedají)' : 'Placeholder page (real sites cannot open inside the demo)'}</div>
          <div class="ph" data-nowrap>${host.replace(/[<>&"]/g, '')}</div>

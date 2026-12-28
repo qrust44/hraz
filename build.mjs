@@ -42,7 +42,7 @@ for (const f of readdirSync('demo/app').filter((x) => x.endsWith('.html'))) {
 }
 writeFileSync('demo/version.js', `var HRAZ_VERSION = '${base.version}';\n`);
 // version.json: hrot.org/projects.html reads it. A new version is dated today and marked as on its way to the stores;
-// once the stores have it, set "state" to "in-store" by hand (and the footer text "state" in index.html).
+// once the stores have it, set "state" to "in-store" by hand and take the state out of the footer in index.html.
 {
   let vj = {}; try { vj = JSON.parse(readFileSync('version.json', 'utf8')); } catch {}
   if (vj.version !== base.version) Object.assign(vj, { version: base.version, state: 'store-pending', updated: new Date().toISOString().slice(0, 10) });

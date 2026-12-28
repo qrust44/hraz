@@ -10,6 +10,8 @@
   const hub = () => ROOT.__hrazHub;
   const listeners = [];
   const read = (k) => { const v = localStorage.getItem(P + k); return v == null ? undefined : JSON.parse(v); };
+  // První návštěva ukázky: čeština podle jazyka prohlížeče (stejně jako všude jinde), jinak angličtina.
+  try { if (isTop && localStorage.getItem(P + 'config') == null) localStorage.setItem(P + 'config', JSON.stringify({ settings: { lang: /^(cs|sk)\b/i.test(navigator.language || '') ? 'cs' : 'en' } })); } catch (e) {}
   const fire = (changes) => setTimeout(() => listeners.forEach((fn) => { try { fn(changes, 'local'); } catch (e) { console.error(e); } }), 0);
   // změny z ostatních rámů (popup, brána, přehled)
   addEventListener('storage', (e) => {

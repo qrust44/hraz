@@ -32,6 +32,9 @@
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
   .cta a { text-decoration: none; }
   .cta .soon { opacity: .55; pointer-events: none; }
+  .cta .onpc { flex-basis: 100%; padding: 18px; }
+  .cta .onpc h3 { margin: 0 0 6px; }
+  .cta .onpc p { margin: 0 0 14px; }
   .note { margin-top: 14px; font-size: 14px; color: var(--faint); }
   section { padding: 56px 0; border-top: 2px solid var(--line); }
   section h2 { font-size: 40px; margin: 0 0 10px; }
@@ -170,7 +173,7 @@ const TX = {
   en: {
     h1: 'Build a dam against distraction.',
     lead: 'Hraz stops you before distracting sites open. It asks, makes you breathe, keeps your limits or closes the site. Every minute of focus adds a log to your pixel dam.',
-    chrome: 'Add to Chrome', firefox: 'Add to Firefox', soon: 'soon', demo: 'Try the demo',
+    chrome: 'Add to Chrome', firefox: 'Add to Firefox', soon: 'soon', demo: 'Try the demo', pcT: 'Hraz is for computers.', pcP: 'It is a browser extension for Chrome, Brave, Edge and Firefox on a computer. Send yourself the link and add it there.', send: 'Send the link', copied: 'Link copied',
     free: 'Free. No account, no subscription, no tracking. The Chrome version also works in Brave, Edge, Opera, Vivaldi and other Chromium browsers.',
     damCap: 'The icons drifting in from the left are distractions: messages, videos, feeds. While you focus, the dam holds them back.',
     unlT: 'What focus unlocks', unlS: 'Hraz has no shop. Logs cannot be bought, only earned by focusing and resisting, and they slowly unlock 24 woods, 36 medals and 48 decorations and scenes for your dam: from clouds to a winter night or a blood moon. The first ones arrive in your first hour, the rarest take months, and some stay a secret until you get there.',
@@ -197,7 +200,7 @@ const TX = {
   cs: {
     h1: 'Postav si hráz proti rozptýlení.',
     lead: 'Hraz tě zastaví dřív, než se otevře rozptylující web. Zeptá se, nechá tě nadechnout, pohlídá limit nebo web zavře. Každá minuta soustředění přidá kládu do tvé pixelové hráze.',
-    chrome: 'Přidat do Chromu', firefox: 'Přidat do Firefoxu', soon: 'brzy', demo: 'Vyzkoušet demo',
+    chrome: 'Přidat do Chromu', firefox: 'Přidat do Firefoxu', soon: 'brzy', demo: 'Vyzkoušet demo', pcT: 'Hraz je na počítač.', pcP: 'Je to rozšíření do prohlížeče Chrome, Brave, Edge a Firefox na počítači. Pošli si odkaz a přidej si ho tam.', send: 'Poslat odkaz', copied: 'Odkaz zkopírovaný',
     free: 'Zdarma. Bez účtu, bez předplatného, bez sledování. Verze pro Chrome funguje i v Brave, Edge, Opeře, Vivaldi a dalších prohlížečích na Chromiu.',
     damCap: 'Ikonky, které připlouvají zleva, jsou rozptýlení: zprávy, videa, sociální sítě. Když se soustředíš, hráz je zadrží.',
     unlT: 'Co soustředěním odemkneš', unlS: 'Hraz nemá žádný obchod. Klády se nedají koupit, jen vydělat soustředěním a odoláváním, a postupně odemykají 24 dřev, 36 medailí a 48 dekorací a prostředí pro tvou hráz: od mraků po zimní noc nebo rudý měsíc. První přijdou hned v první hodině, ty nejvzácnější trvají měsíce a některé zůstanou tajemstvím, dokud k nim nedojdeš.',
@@ -222,6 +225,7 @@ const TX = {
     privacy: 'Soukromí', contact: 'Kontakt',
   },
 };
+const PHONE = /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function render(L) {
   const T = TX[L];
@@ -231,7 +235,11 @@ function render(L) {
   const btn = (id, cls) => STORE[id]
     ? `<a class="btn ${cls}" href="${STORE[id]}" target="_blank" rel="noopener">${T[id]}</a>`
     : `<span class="btn ${cls} soon">${T[id]} · ${T.soon}</span>`;
-  document.getElementById('cta').innerHTML = btn('chrome', 'solid') + btn('firefox', '') + `<a class="btn" href="demo/">${T.demo}</a>`;
+  // A phone can't install a browser extension: offer to send the link to a computer instead.
+  document.getElementById('cta').innerHTML = PHONE
+    ? `<div class="pxbox onpc"><h3>${T.pcT}</h3><p>${T.pcP}</p><button class="btn solid" type="button" id="send">${T.send}</button></div><a class="btn" href="demo/">${T.demo}</a>`
+    : btn('chrome', 'solid') + btn('firefox', '') + `<a class="btn" href="demo/">${T.demo}</a>`;
+  document.getElementById('send')?.addEventListener('click', async (e) => { const url = 'https://hraz.hrot.org/'; try { if (navigator.share) await navigator.share({ title: 'Hraz', url }); else { await navigator.clipboard.writeText(url); e.target.textContent = T.copied; } } catch { /* closed without sending */ } });
   document.getElementById('feat').innerHTML = T.f.map(([h, p], i) => `<div class="pxbox"><h3>${h}</h3><p>${p}</p></div>`).join('');
   renderSupport(T);
   // ochutnávka odměn: první barevně, vzácnější jen jako siluety, nejvzácnější jako otazník
